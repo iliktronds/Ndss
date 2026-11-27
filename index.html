@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NOUR PHONE STOCK PRO — إدارة الهواتف المستعملة</title>
+  <title>NOUR PHONE STOCK PRO — إدارة الهواتف والإصلاحات</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Inter:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <script>
@@ -23,57 +23,115 @@
   </script>
   <style>
     * { box-sizing: border-box; }
+
+    /* THEME VARIABLES */
+    :root, [data-theme="sky"] {
+      --bg-grad: radial-gradient(circle at 12% 10%, rgba(56, 189, 248, 0.25) 0%, transparent 42%),
+                 radial-gradient(circle at 88% 15%, rgba(52, 211, 153, 0.22) 0%, transparent 44%),
+                 radial-gradient(circle at 50% 90%, rgba(167, 139, 250, 0.18) 0%, transparent 45%),
+                 linear-gradient(155deg, #f0f9ff 0%, #f8fafc 50%, #ecfdf5 100%);
+      --card-bg: rgba(255, 255, 255, 0.84);
+      --card-border: rgba(255, 255, 255, 0.96);
+      --header-bg: rgba(255, 255, 255, 0.9);
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --input-bg: rgba(255, 255, 255, 0.96);
+      --input-border: #cbd5e1;
+      --accent-grad: linear-gradient(135deg, #0284c7 0%, #0d9488 100%);
+      --accent-shadow: rgba(2, 132, 199, 0.45);
+      --soft-bg: #ffffff;
+      --soft-border: #e2e8f0;
+      --soft-text: #334155;
+    }
+
+    [data-theme="mint"] {
+      --bg-grad: radial-gradient(circle at 15% 15%, rgba(16, 185, 129, 0.25) 0%, transparent 45%),
+                 radial-gradient(circle at 85% 20%, rgba(45, 212, 191, 0.24) 0%, transparent 45%),
+                 linear-gradient(155deg, #ecfdf5 0%, #f0fdfa 55%, #f0fdf4 100%);
+      --card-bg: rgba(255, 255, 255, 0.86);
+      --card-border: rgba(209, 250, 229, 0.95);
+      --header-bg: rgba(255, 255, 255, 0.92);
+      --text-main: #064e3b;
+      --text-muted: #047857;
+      --input-bg: #ffffff;
+      --input-border: #a7f3d0;
+      --accent-grad: linear-gradient(135deg, #059669 0%, #0d9488 100%);
+      --accent-shadow: rgba(5, 150, 105, 0.45);
+      --soft-bg: #ffffff;
+      --soft-border: #d1fae5;
+      --soft-text: #065f46;
+    }
+
+    [data-theme="sunset"] {
+      --bg-grad: radial-gradient(circle at 15% 10%, rgba(251, 146, 60, 0.24) 0%, transparent 45%),
+                 radial-gradient(circle at 85% 20%, rgba(244, 114, 182, 0.24) 0%, transparent 45%),
+                 linear-gradient(155deg, #fff7ed 0%, #fdf2f8 50%, #faf5ff 100%);
+      --card-bg: rgba(255, 255, 255, 0.86);
+      --card-border: rgba(254, 215, 170, 0.85);
+      --header-bg: rgba(255, 255, 255, 0.92);
+      --text-main: #1e1b4b;
+      --text-muted: #6b21a8;
+      --input-bg: #ffffff;
+      --input-border: #fbcfe8;
+      --accent-grad: linear-gradient(135deg, #ea580c 0%, #db2777 100%);
+      --accent-shadow: rgba(219, 39, 119, 0.4);
+      --soft-bg: #ffffff;
+      --soft-border: #fce7f3;
+      --soft-text: #831843;
+    }
+
+    [data-theme="venom"] {
+      --bg-grad: radial-gradient(circle at 15% 15%, rgba(6, 182, 212, 0.22) 0%, transparent 45%),
+                 radial-gradient(circle at 85% 80%, rgba(124, 58, 237, 0.24) 0%, transparent 45%),
+                 linear-gradient(160deg, #04060c 0%, #0b0f1c 50%, #05070e 100%);
+      --card-bg: rgba(17, 24, 39, 0.78);
+      --card-border: rgba(56, 189, 248, 0.24);
+      --header-bg: rgba(9, 13, 24, 0.9);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --input-bg: rgba(15, 23, 42, 0.9);
+      --input-border: rgba(148, 163, 184, 0.3);
+      --accent-grad: linear-gradient(135deg, #06b6d4 0%, #7c3aed 100%);
+      --accent-shadow: rgba(6, 182, 212, 0.45);
+      --soft-bg: rgba(30, 41, 59, 0.85);
+      --soft-border: rgba(148, 163, 184, 0.25);
+      --soft-text: #e2e8f0;
+    }
+
     body {
       margin: 0;
       min-height: 100vh;
       font-family: 'Cairo', 'Inter', system-ui, sans-serif;
-      color: #0f172a;
-      background:
-        radial-gradient(circle at 12% 10%, rgba(56, 189, 248, 0.24) 0%, transparent 42%),
-        radial-gradient(circle at 88% 15%, rgba(52, 211, 153, 0.22) 0%, transparent 44%),
-        radial-gradient(circle at 50% 90%, rgba(167, 139, 250, 0.18) 0%, transparent 45%),
-        linear-gradient(155deg, #f0f9ff 0%, #f8fafc 48%, #ecfdf5 100%);
+      color: var(--text-main);
+      background: var(--bg-grad);
       background-attachment: fixed;
       overflow-x: hidden;
     }
 
     .glass-card {
-      background: rgba(255, 255, 255, 0.82);
+      background: var(--card-bg);
       backdrop-filter: blur(20px);
       -webkit-backdrop-filter: blur(20px);
-      border: 1px solid rgba(255, 255, 255, 0.95);
-      box-shadow:
-        0 14px 34px -12px rgba(15, 23, 42, 0.10),
-        0 4px 12px -4px rgba(14, 165, 233, 0.08),
-        inset 0 1px 0 rgba(255, 255, 255, 1);
+      border: 1px solid var(--card-border);
+      box-shadow: 0 14px 34px -12px rgba(15, 23, 42, 0.14);
       transition: transform 0.22s ease, box-shadow 0.22s ease;
     }
 
-    .glass-card:hover {
-      box-shadow:
-        0 20px 42px -14px rgba(14, 165, 233, 0.16),
-        0 6px 16px -6px rgba(15, 23, 42, 0.08);
-    }
-
     .glass-header {
-      background: rgba(255, 255, 255, 0.88);
+      background: var(--header-bg);
       backdrop-filter: blur(22px);
       -webkit-backdrop-filter: blur(22px);
-      border-bottom: 1px solid rgba(226, 232, 240, 0.9);
-      box-shadow: 0 8px 24px -14px rgba(15, 23, 42, 0.08);
+      border-bottom: 1px solid var(--soft-border);
+      box-shadow: 0 8px 24px -14px rgba(15, 23, 42, 0.12);
     }
 
     .btn-primary {
-      background: linear-gradient(135deg, #0284c7 0%, #0d9488 100%);
+      background: var(--accent-grad);
       color: #ffffff;
-      box-shadow: 0 10px 22px -8px rgba(2, 132, 199, 0.5);
+      box-shadow: 0 10px 22px -8px var(--accent-shadow);
       transition: all 0.2s ease;
     }
-    .btn-primary:hover {
-      transform: translateY(-1px);
-      filter: brightness(1.06);
-      box-shadow: 0 14px 28px -8px rgba(13, 148, 136, 0.55);
-    }
+    .btn-primary:hover { transform: translateY(-1px); filter: brightness(1.07); }
 
     .btn-whatsapp {
       background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
@@ -81,33 +139,29 @@
       box-shadow: 0 8px 20px -8px rgba(22, 163, 74, 0.55);
       transition: all 0.2s ease;
     }
-    .btn-whatsapp:hover {
-      transform: translateY(-1px);
-      filter: brightness(1.07);
-    }
+    .btn-whatsapp:hover { transform: translateY(-1px); filter: brightness(1.07); }
 
     .btn-soft {
-      background: #ffffff;
-      border: 1px solid #e2e8f0;
-      color: #334155;
+      background: var(--soft-bg);
+      border: 1px solid var(--soft-border);
+      color: var(--soft-text);
       transition: all 0.18s ease;
     }
-    .btn-soft:hover {
-      background: #f1f5f9;
-      border-color: #cbd5e1;
-    }
+    .btn-soft:hover { filter: brightness(0.96); }
 
     .input-bright {
-      background: rgba(255, 255, 255, 0.95);
-      border: 1.5px solid #cbd5e1;
-      color: #0f172a;
+      background: var(--input-bg);
+      border: 1.5px solid var(--input-border);
+      color: var(--text-main);
       transition: border-color 0.18s ease, box-shadow 0.18s ease;
     }
     .input-bright:focus {
       outline: none;
       border-color: #0284c7;
-      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15);
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.18);
     }
+
+    .text-muted-theme { color: var(--text-muted); }
 
     .ltr-num {
       direction: ltr;
@@ -115,123 +169,266 @@
       font-family: 'Inter', 'Cairo', sans-serif;
     }
 
-    .tab-pill {
-      transition: all 0.2s ease;
-    }
+    .tab-pill { transition: all 0.2s ease; }
     .tab-pill.active {
-      background: linear-gradient(135deg, #0284c7 0%, #0d9488 100%);
+      background: var(--accent-grad);
       color: #ffffff;
-      box-shadow: 0 8px 18px -6px rgba(2, 132, 199, 0.45);
+      box-shadow: 0 8px 18px -6px var(--accent-shadow);
     }
+
+    /* =====================================================================
+       3D VENOM SYMBIOTE LOCK SCREEN
+       ===================================================================== */
+    #venomLockScreen {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background:
+        radial-gradient(circle at 50% 15%, rgba(14, 165, 233, 0.18) 0%, transparent 45%),
+        radial-gradient(circle at 20% 85%, rgba(124, 58, 237, 0.22) 0%, transparent 45%),
+        radial-gradient(circle at 80% 80%, rgba(225, 29, 72, 0.16) 0%, transparent 45%),
+        linear-gradient(165deg, #020307 0%, #070912 45%, #020205 100%);
+      overflow-y: auto;
+    }
+
+    .venom-card {
+      position: relative;
+      width: 100%;
+      max-width: 390px;
+      border-radius: 34px;
+      padding: 28px 24px 24px;
+      background: linear-gradient(155deg, rgba(16, 19, 30, 0.94) 0%, rgba(6, 7, 12, 0.97) 60%, rgba(14, 10, 24, 0.96) 100%);
+      border: 1.5px solid rgba(56, 189, 248, 0.35);
+      box-shadow:
+        0 32px 70px -15px rgba(0, 0, 0, 0.95),
+        0 0 45px -10px rgba(56, 189, 248, 0.32),
+        0 0 28px -8px rgba(139, 92, 246, 0.32),
+        inset 0 2px 1px rgba(255, 255, 255, 0.18),
+        inset 0 -10px 25px rgba(0, 0, 0, 0.7);
+      transform-style: preserve-3d;
+      overflow: hidden;
+    }
+
+    .venom-eye-glow {
+      filter: drop-shadow(0 0 12px rgba(255, 255, 255, 0.9)) drop-shadow(0 0 24px rgba(56, 189, 248, 0.75));
+      animation: venomPulse 3s ease-in-out infinite;
+    }
+
+    @keyframes venomPulse {
+      0%, 100% { transform: scale(1); opacity: 0.95; }
+      50% { transform: scale(1.04); opacity: 1; }
+    }
+
+    .venom-dot {
+      width: 18px;
+      height: 18px;
+      border-radius: 9999px;
+      border: 2px solid rgba(148, 163, 184, 0.45);
+      background: rgba(15, 23, 42, 0.8);
+      box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.8);
+      transition: all 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .venom-dot.filled {
+      border-color: #38bdf8;
+      background: radial-gradient(circle at 35% 35%, #ffffff 0%, #38bdf8 55%, #7c3aed 100%);
+      box-shadow: 0 0 16px rgba(56, 189, 248, 0.9), 0 0 28px rgba(124, 58, 237, 0.7);
+      transform: scale(1.18);
+    }
+    .venom-dot.error {
+      border-color: #fb7185;
+      background: #e11d48;
+      box-shadow: 0 0 18px rgba(244, 63, 94, 0.9);
+    }
+
+    .venom-key {
+      position: relative;
+      height: 58px;
+      border-radius: 18px;
+      background: linear-gradient(160deg, #1b2135 0%, #0b0e18 55%, #05070d 100%);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      color: #f8fafc;
+      font-size: 22px;
+      font-weight: 800;
+      font-family: 'Inter', sans-serif;
+      box-shadow:
+        0 8px 0 #020307,
+        0 12px 20px rgba(0, 0, 0, 0.75),
+        inset 0 1px 1px rgba(255, 255, 255, 0.22);
+      transition: transform 0.1s ease, box-shadow 0.1s ease, border-color 0.2s ease;
+      cursor: pointer;
+    }
+    .venom-key:hover {
+      border-color: rgba(56, 189, 248, 0.7);
+      box-shadow:
+        0 8px 0 #020307,
+        0 0 20px rgba(56, 189, 248, 0.38),
+        inset 0 1px 1px rgba(255, 255, 255, 0.32);
+    }
+    .venom-key:active {
+      transform: translateY(5px);
+      box-shadow:
+        0 3px 0 #020307,
+        0 4px 10px rgba(56, 189, 248, 0.5),
+        inset 0 1px 1px rgba(255, 255, 255, 0.25);
+    }
+
+    @keyframes venomShake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-10px); }
+      40% { transform: translateX(10px); }
+      60% { transform: translateX(-8px); }
+      80% { transform: translateX(8px); }
+    }
+    .shake-venom { animation: venomShake 0.38s ease; }
   </style>
 </head>
-<body>
+<body data-theme="sky">
   <!-- Toast Container -->
-  <div id="toastContainer" class="fixed top-4 left-4 z-[120] flex flex-col gap-2 max-w-sm"></div>
+  <div id="toastContainer" class="fixed top-4 left-4 z-[250] flex flex-col gap-2 max-w-sm"></div>
 
-  <!-- PIN LOGIN / LOCK OVERLAY -->
-  <div id="pinModalOverlay" class="fixed inset-0 bg-slate-900/45 backdrop-blur-md z-[100] hidden items-center justify-center p-4">
-    <div class="glass-card rounded-3xl p-6 sm:p-8 w-full max-w-sm text-center space-y-5">
-      <div class="w-16 h-16 mx-auto rounded-2xl btn-primary flex items-center justify-center">
-        <i data-lucide="key-round" class="w-8 h-8 text-white"></i>
+  <!-- 3D VENOM SYMBIOTE PIN LOCK SCREEN (AUTO-UNLOCKS IMMEDIATELY ON MATCH) -->
+  <div id="venomLockScreen">
+    <div id="venomCard" class="venom-card text-center space-y-5">
+      <!-- Symbiote Organic Tendrils SVG Background -->
+      <svg class="absolute inset-0 w-full h-full opacity-35 pointer-events-none" viewBox="0 0 400 560" fill="none">
+        <path d="M-20,60 C60,90 90,10 170,40 C240,65 290,15 420,55" stroke="url(#vg1)" stroke-width="3" />
+        <path d="M-20,500 C90,450 130,520 230,480 C300,450 340,510 420,470" stroke="url(#vg2)" stroke-width="3" />
+        <path d="M30,-10 C45,120 -10,190 35,310 C60,380 10,460 40,580" stroke="url(#vg1)" stroke-width="2" />
+        <path d="M370,-10 C340,140 395,220 355,340 C330,420 385,490 360,580" stroke="url(#vg2)" stroke-width="2" />
+        <defs>
+          <linearGradient id="vg1" x1="0" y1="0" x2="400" y2="560" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#38bdf8" /><stop offset="1" stop-color="#7c3aed" />
+          </linearGradient>
+          <linearGradient id="vg2" x1="400" y1="0" x2="0" y2="560" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#e11d48" /><stop offset="1" stop-color="#38bdf8" />
+          </linearGradient>
+        </defs>
+      </svg>
+
+      <!-- 3D Venom Eyes Emblem -->
+      <div class="relative pt-1">
+        <svg class="w-36 h-16 mx-auto venom-eye-glow" viewBox="0 0 220 90" fill="none">
+          <!-- Left Symbiote Eye -->
+          <path d="M18,24 C45,14 78,28 96,56 C76,66 44,64 26,48 C18,40 12,30 18,24 Z" fill="#ffffff" />
+          <path d="M24,28 C46,20 72,32 88,52 C72,58 46,56 32,44 Z" fill="#e0f2fe" />
+          <!-- Right Symbiote Eye -->
+          <path d="M202,24 C175,14 142,28 124,56 C144,66 176,64 194,48 C202,40 208,30 202,24 Z" fill="#ffffff" />
+          <path d="M196,28 C174,20 148,32 132,52 C148,58 174,56 188,44 Z" fill="#e0f2fe" />
+          <!-- Subtle Web/Vein Accent -->
+          <path d="M98,66 L110,78 L122,66" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <h1 class="text-xl font-black tracking-wide text-white mt-1">NOUR PHONE STOCK</h1>
+        <p class="text-[11px] text-sky-300/90 font-semibold mt-0.5">أدخل الكود الرقمي — يفتح الموقع تلقائياً فور إكمال الكود</p>
       </div>
-      <div>
-        <h2 class="text-xl font-black text-slate-900">دخول المدير (كود رقمي)</h2>
-        <p class="text-xs text-slate-500 mt-1">أدخل الكود الرقمي لتفعيل صلاحيات التعديل، تصحيح الأخطاء، والحذف</p>
-      </div>
-      <form id="pinLoginForm" class="space-y-4">
-        <input id="pinInput" type="password" inputmode="numeric" pattern="[0-9]*" autocomplete="off" required
-          class="input-bright w-full rounded-2xl px-4 py-3.5 text-center text-2xl font-black tracking-[0.45em] ltr-num"
-          placeholder="••••" />
-        <div id="pinError" class="hidden text-xs font-bold text-rose-600 bg-rose-50 border border-rose-200 rounded-xl p-2.5"></div>
-        <div class="grid grid-cols-3 gap-2 ltr-num" id="pinKeypad">
-          <button type="button" data-digit="1" class="btn-soft py-3 rounded-xl font-bold text-lg">1</button>
-          <button type="button" data-digit="2" class="btn-soft py-3 rounded-xl font-bold text-lg">2</button>
-          <button type="button" data-digit="3" class="btn-soft py-3 rounded-xl font-bold text-lg">3</button>
-          <button type="button" data-digit="4" class="btn-soft py-3 rounded-xl font-bold text-lg">4</button>
-          <button type="button" data-digit="5" class="btn-soft py-3 rounded-xl font-bold text-lg">5</button>
-          <button type="button" data-digit="6" class="btn-soft py-3 rounded-xl font-bold text-lg">6</button>
-          <button type="button" data-digit="7" class="btn-soft py-3 rounded-xl font-bold text-lg">7</button>
-          <button type="button" data-digit="8" class="btn-soft py-3 rounded-xl font-bold text-lg">8</button>
-          <button type="button" data-digit="9" class="btn-soft py-3 rounded-xl font-bold text-lg">9</button>
-          <button type="button" id="pinClearBtn" class="btn-soft py-3 rounded-xl font-bold text-sm text-rose-600">مسح</button>
-          <button type="button" data-digit="0" class="btn-soft py-3 rounded-xl font-bold text-lg">0</button>
-          <button type="submit" class="btn-primary py-3 rounded-xl font-bold text-sm">دخول</button>
+
+      <!-- Glowing 4-Digit PIN Dots -->
+      <div class="relative py-2">
+        <div id="venomDots" class="flex items-center justify-center gap-4 ltr-num">
+          <span class="venom-dot"></span>
+          <span class="venom-dot"></span>
+          <span class="venom-dot"></span>
+          <span class="venom-dot"></span>
         </div>
-      </form>
-      <div class="flex items-center justify-between pt-2 border-t border-slate-200 text-xs">
-        <span class="text-slate-400">الكود الافتراضي: <strong class="text-sky-700 ltr-num">1234</strong></span>
-        <button type="button" id="continueEmployeeBtn" class="text-teal-700 font-bold hover:underline">متابعة كموظف</button>
+        <div id="venomStatusMsg" class="text-[11px] font-bold text-slate-400 mt-3 h-4"></div>
+      </div>
+
+      <!-- 3D Metallic Venom Keypad -->
+      <div id="venomKeypad" class="relative grid grid-cols-3 gap-3 ltr-num pt-1">
+        <button type="button" data-vdigit="1" class="venom-key">1</button>
+        <button type="button" data-vdigit="2" class="venom-key">2</button>
+        <button type="button" data-vdigit="3" class="venom-key">3</button>
+        <button type="button" data-vdigit="4" class="venom-key">4</button>
+        <button type="button" data-vdigit="5" class="venom-key">5</button>
+        <button type="button" data-vdigit="6" class="venom-key">6</button>
+        <button type="button" data-vdigit="7" class="venom-key">7</button>
+        <button type="button" data-vdigit="8" class="venom-key">8</button>
+        <button type="button" data-vdigit="9" class="venom-key">9</button>
+        <button type="button" id="venomClearBtn" class="venom-key !text-sm !text-rose-400">مسح</button>
+        <button type="button" data-vdigit="0" class="venom-key">0</button>
+        <button type="button" id="venomBackBtn" class="venom-key !text-base !text-sky-300">⌫</button>
+      </div>
+
+      <div class="relative pt-3 border-t border-slate-800/90 flex items-center justify-between text-[11px] text-slate-400">
+        <span>المدير: <strong class="text-sky-300 ltr-num">1234</strong></span>
+        <span>الموظف: <strong class="text-emerald-300 ltr-num">0000</strong></span>
       </div>
     </div>
   </div>
 
-  <!-- TOP NAVIGATION BAR -->
-  <header class="sticky top-0 z-40 glass-header">
-    <div class="max-w-6xl mx-auto px-3.5 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
-      <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-2xl btn-primary flex items-center justify-center shrink-0">
-          <i data-lucide="smartphone" class="w-5 h-5 text-white"></i>
-        </div>
-        <div>
-          <h1 class="text-base sm:text-lg font-black text-slate-900 leading-tight">NOUR PHONE STOCK</h1>
-          <div class="flex items-center gap-2 text-[11px]">
-            <span id="roleStatusBadge" class="font-bold text-teal-700">وضع الموظف</span>
-            <span class="text-slate-300">•</span>
-            <span id="syncStatusBadge" class="font-semibold text-slate-500">حفظ محلي آمن</span>
+  <!-- MAIN APP CONTAINER (HIDDEN UNTIL PIN UNLOCKED) -->
+  <div id="appRoot" class="hidden min-h-screen flex flex-col">
+    <!-- TOP HEADER -->
+    <header class="sticky top-0 z-40 glass-header">
+      <div class="max-w-6xl mx-auto px-3.5 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-2xl btn-primary flex items-center justify-center shrink-0">
+            <i data-lucide="smartphone" class="w-5 h-5 text-white"></i>
+          </div>
+          <div>
+            <h1 class="text-base sm:text-lg font-black leading-tight">NOUR PHONE STOCK</h1>
+            <div class="flex items-center gap-2 text-[11px]">
+              <span id="roleStatusBadge" class="font-extrabold"></span>
+              <span class="opacity-40">•</span>
+              <span id="syncStatusBadge" class="font-semibold text-muted-theme">☁️ مرتبط بـ Firebase ✓</span>
+            </div>
           </div>
         </div>
+
+        <div class="flex items-center gap-2 flex-wrap">
+          <!-- Theme Switcher -->
+          <button id="cycleThemeBtn" class="btn-soft px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5" title="تغيير ثيم الموقع">
+            <i data-lucide="palette" class="w-4 h-4 text-pink-500"></i>
+            <span id="themeNameLabel" class="hidden sm:inline">سماوي مشرق</span>
+          </button>
+
+          <button id="openSyncBtn" class="btn-soft px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 text-sky-600">
+            <i data-lucide="cloud" class="w-4 h-4"></i>
+            <span class="hidden sm:inline">مزامنة</span>
+          </button>
+
+          <button id="adminSettingsBtn" class="hidden btn-soft px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 text-amber-600">
+            <i data-lucide="settings" class="w-4 h-4"></i>
+            <span class="hidden sm:inline">إعدادات المدير</span>
+          </button>
+
+          <button id="lockAppBtn" class="btn-soft px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 text-rose-600">
+            <i data-lucide="lock" class="w-4 h-4"></i>
+            <span>قفل</span>
+          </button>
+        </div>
       </div>
 
-      <div class="flex items-center gap-2 flex-wrap">
-        <button id="openAddPhoneBtn" class="btn-primary px-3.5 py-2 rounded-xl text-xs font-extrabold flex items-center gap-1.5">
-          <i data-lucide="plus" class="w-4 h-4"></i>
-          <span>إضافة هاتف</span>
+      <!-- Streamlined 3-Tab Navigation -->
+      <div class="max-w-6xl mx-auto px-3.5 sm:px-6 pb-3 flex items-center gap-2 overflow-x-auto">
+        <button data-tab="customers" class="tab-pill active px-4 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap flex items-center gap-1.5">
+          <i data-lucide="users" class="w-4 h-4"></i>
+          <span>ملفات الزبناء والسلع</span>
         </button>
-        <button id="openSyncBtn" class="btn-soft px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 text-sky-700">
-          <i data-lucide="cloud" class="w-4 h-4"></i>
-          <span class="hidden sm:inline">مزامنة بين الهواتف</span>
+        <button data-tab="repairs" class="tab-pill btn-soft px-4 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap flex items-center gap-1.5">
+          <i data-lucide="wrench" class="w-4 h-4 text-orange-500"></i>
+          <span>إصلاحات الزبائن (الحرفيين)</span>
         </button>
-        <button id="adminToggleBtn" class="btn-soft px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5">
-          <i data-lucide="lock" class="w-4 h-4 text-amber-600"></i>
-          <span id="adminToggleText">دخول المدير</span>
-        </button>
-        <button id="adminSettingsBtn" class="hidden btn-soft p-2 rounded-xl text-slate-700" title="إعدادات المدير وتغيير الكود">
-          <i data-lucide="settings" class="w-4 h-4"></i>
+        <button data-tab="aiAssistant" class="tab-pill btn-soft px-4 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap flex items-center gap-1.5">
+          <i data-lucide="sparkles" class="w-4 h-4 text-violet-500"></i>
+          <span>المساعد الذكي (AI)</span>
         </button>
       </div>
-    </div>
+    </header>
 
-    <!-- Clean View Switcher Tabs -->
-    <div class="max-w-6xl mx-auto px-3.5 sm:px-6 pb-3 flex items-center gap-2 overflow-x-auto">
-      <button data-tab="customers" class="tab-pill active px-4 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap flex items-center gap-1.5">
-        <i data-lucide="users" class="w-4 h-4"></i>
-        <span>ملفات الزبناء وتقارير واتساب</span>
-      </button>
-      <button data-tab="phones" class="tab-pill btn-soft px-4 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap flex items-center gap-1.5">
-        <i data-lucide="smartphone" class="w-4 h-4"></i>
-        <span>قائمة الهواتف والتجريب</span>
-      </button>
-      <button data-tab="quickBatch" class="tab-pill btn-soft px-4 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap flex items-center gap-1.5">
-        <i data-lucide="zap" class="w-4 h-4 text-amber-500"></i>
-        <span>إدخال سريع (دفعة هواتف لزبون)</span>
-      </button>
-      <button data-tab="aiAssistant" class="tab-pill btn-soft px-4 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap flex items-center gap-1.5">
-        <i data-lucide="sparkles" class="w-4 h-4 text-violet-600"></i>
-        <span>المساعد الذكي (AI)</span>
-      </button>
-    </div>
-  </header>
-
-  <!-- MAIN WORKSPACE -->
-  <main id="mainWorkspace" class="max-w-6xl mx-auto px-3.5 sm:px-6 py-5 space-y-5"></main>
+    <!-- MAIN WORKSPACE -->
+    <main id="mainWorkspace" class="max-w-6xl mx-auto px-3.5 sm:px-6 py-5 space-y-5 w-full flex-1"></main>
+  </div>
 
   <!-- GENERAL MODAL -->
-  <div id="modalOverlay" class="fixed inset-0 bg-slate-900/45 backdrop-blur-sm z-[90] hidden items-center justify-center p-3 sm:p-5 overflow-y-auto">
+  <div id="modalOverlay" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-[150] hidden items-center justify-center p-3 sm:p-5 overflow-y-auto">
     <div id="modalBox" class="glass-card rounded-3xl w-full max-w-2xl max-h-[90vh] flex flex-col overflow-hidden my-auto">
-      <div class="px-5 py-4 border-b border-slate-200/80 flex items-center justify-between gap-3 bg-white/70">
-        <h3 id="modalTitle" class="text-base font-black text-slate-900"></h3>
-        <button id="closeModalBtn" class="btn-soft p-2 rounded-xl text-slate-600" aria-label="إغلاق">
+      <div class="px-5 py-4 border-b border-slate-200/40 flex items-center justify-between gap-3">
+        <h3 id="modalTitle" class="text-base font-black"></h3>
+        <button id="closeModalBtn" class="btn-soft p-2 rounded-xl" aria-label="إغلاق">
           <i data-lucide="x" class="w-4 h-4"></i>
         </button>
       </div>
@@ -241,11 +438,12 @@
 
   <script>
     // =========================================================================
-    // NOUR PHONE STOCK PRO — BRIGHT LIGHT GLASSMORPHISM & WHATSAPP ENGINE
+    // NOUR PHONE STOCK PRO — VENOM 3D PIN + REPAIRS + THEMES + FIREBASE + AI
     // =========================================================================
     const STORAGE_KEY = 'nour_phone_stock_bright_v2';
     const CLOUD_CONFIG_KEY = 'nour_phone_stock_cloud_cfg_v2';
     const AI_KEY_STORAGE = 'nour_phone_stock_gemini_key_v2';
+    const THEME_STORAGE_KEY = 'nour_phone_stock_theme_v2';
 
     const DEFAULT_CLOUD_CONFIG = {
       firebaseUrl: 'https://nour-phone-stock1-default-rtdb.europe-west1.firebasedatabase.app',
@@ -253,6 +451,13 @@
       syncSecret: 'nour_stock_pro_2026',
       enabled: true
     };
+
+    const THEMES = [
+      { id: 'sky',    label: 'سماوي مشرق' },
+      { id: 'mint',   label: 'نعناعي صافي' },
+      { id: 'sunset', label: 'مرجاني مشرق' },
+      { id: 'venom',  label: 'فينوم داكن 3D' }
+    ];
 
     const DEAL_STATUS = {
       testing:  { label: 'قيد التجريب',    badge: 'bg-sky-100 text-sky-800 border-sky-200' },
@@ -264,22 +469,27 @@
     function createEmptyState() {
       return {
         adminPin: '1234',
+        employeePin: '0000',
         updatedAt: new Date().toISOString(),
-        customers: [], // { id, name, phone, createdAt }
-        phones: []     // { id, customerId, model, condition, wholesalePrice, sellingPrice, possession: 'with_me'|'returned', dealStatus: 'testing'|'bought'|'sold'|'returned', tested: boolean, createdAt, updatedAt }
+        customers: [],
+        phones: [],
+        repairs: [] // { id, customerName, customerPhone, phoneModel, issue, price, repaired: bool, pickedUp: bool, createdAt, createdTime }
       };
     }
 
     let state = loadLocalState();
     let cloudConfig = loadCloudConfig();
-    let isAdmin = false;
+    let currentRole = null; // null (locked) | 'admin' | 'employee'
     let activeTab = 'customers';
-    let selectedCustomerId = null; // When drilling into a specific customer (e.g. Ayoub's 20 phones)
+    let selectedCustomerId = null;
     let searchQuery = '';
-    let filterDeal = 'all';
-    let filterTested = 'all';
+    let repairSearch = '';
+    let repairFilter = 'all';
+    let currentTheme = loadTheme();
+    let pinBuffer = '';
+
+    // AI Draft State
     let aiParsedDraft = [];
-    let aiCommandResult = '';
     let aiDraftCustName = '';
     let aiDraftCustPhone = '';
     let aiDraftRawText = '';
@@ -291,6 +501,8 @@
           const parsed = JSON.parse(raw);
           if (parsed && Array.isArray(parsed.phones) && Array.isArray(parsed.customers)) {
             if (!parsed.adminPin) parsed.adminPin = '1234';
+            if (!parsed.employeePin) parsed.employeePin = '0000';
+            if (!Array.isArray(parsed.repairs)) parsed.repairs = [];
             return parsed;
           }
         }
@@ -315,6 +527,23 @@
       updateSyncBadge();
     }
 
+    function loadTheme() {
+      try {
+        const t = localStorage.getItem(THEME_STORAGE_KEY);
+        if (THEMES.some(x => x.id === t)) return t;
+      } catch (e) {}
+      return 'sky';
+    }
+
+    function applyTheme(themeId) {
+      currentTheme = themeId;
+      document.body.setAttribute('data-theme', themeId);
+      const found = THEMES.find(x => x.id === themeId) || THEMES[0];
+      const lbl = document.getElementById('themeNameLabel');
+      if (lbl) lbl.textContent = found.label;
+      try { localStorage.setItem(THEME_STORAGE_KEY, themeId); } catch (e) {}
+    }
+
     function saveState() {
       state.updatedAt = new Date().toISOString();
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
@@ -323,83 +552,13 @@
       }
     }
 
-    function updateSyncBadge(textOverride = null) {
-      const badge = document.getElementById('syncStatusBadge');
-      if (!badge) return;
-      if (textOverride) {
-        badge.textContent = textOverride;
-        return;
-      }
-      if (cloudConfig.enabled && cloudConfig.firebaseUrl) {
-        badge.innerHTML = '<span class="text-emerald-600 font-bold">☁️ مرتبط بـ Firebase ✓</span>';
-      } else {
-        badge.innerHTML = '<span class="text-slate-500">حفظ محلي على هذا الجهاز</span>';
-      }
-    }
+    function isAdmin() { return currentRole === 'admin'; }
 
-    function getCandidateCloudUrls() {
-      const urls = [];
-      if (cloudConfig.firebaseUrl) urls.push(cloudConfig.firebaseUrl.replace(/\/+$/, ''));
-      if (cloudConfig.fallbackUrl && !urls.includes(cloudConfig.fallbackUrl)) {
-        urls.push(cloudConfig.fallbackUrl.replace(/\/+$/, ''));
-      }
-      if (DEFAULT_CLOUD_CONFIG.fallbackUrl && !urls.includes(DEFAULT_CLOUD_CONFIG.fallbackUrl)) {
-        urls.push(DEFAULT_CLOUD_CONFIG.fallbackUrl);
-      }
-      return urls;
-    }
-
-    async function pushToCloud() {
-      if (!cloudConfig.firebaseUrl) return;
-      const key = (cloudConfig.syncSecret || 'nour_stock_pro_2026').replace(/[^a-zA-Z0-9_-]/g, '');
-      const candidates = getCandidateCloudUrls();
-      for (const base of candidates) {
-        try {
-          const res = await fetch(`${base}/nour_stock_${key}.json`, {
-            method: 'PUT',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(state)
-          });
-          if (res.ok) {
-            if (cloudConfig.firebaseUrl !== base) {
-              saveCloudConfig({ ...cloudConfig, firebaseUrl: base });
-            }
-            updateSyncBadge('☁️ تم الحفظ فـ Firebase ✓');
-            return;
-          }
-        } catch (e) { /* try next candidate */ }
-      }
-      updateSyncBadge('⚠️ محفوظ محلياً (تحقق من النت)');
-    }
-
-    async function pullFromCloud(showNotification = false) {
-      if (!cloudConfig.firebaseUrl) return false;
-      const key = (cloudConfig.syncSecret || 'nour_stock_pro_2026').replace(/[^a-zA-Z0-9_-]/g, '');
-      const candidates = getCandidateCloudUrls();
-      for (const base of candidates) {
-        try {
-          const res = await fetch(`${base}/nour_stock_${key}.json`);
-          if (!res.ok) continue;
-          const remote = await res.json();
-          if (cloudConfig.firebaseUrl !== base) {
-            saveCloudConfig({ ...cloudConfig, firebaseUrl: base });
-          }
-          if (remote && Array.isArray(remote.phones) && Array.isArray(remote.customers)) {
-            state = remote;
-            if (!state.adminPin) state.adminPin = '1234';
-            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
-            updateSyncBadge('☁️ متزامن مع Firebase ✓');
-            if (showNotification) showToast('تم جلب أحدث البيانات من Firebase بنجاح! ✓', 'success');
-            renderWorkspace();
-            return true;
-          }
-          updateSyncBadge('☁️ مرتبط بـ Firebase ✓');
-          if (showNotification) showToast('Firebase مرتبط وجاهز — أي هاتف تضيفو غيتسجل فالسحابة مباشرة ✓', 'info');
-          return true;
-        } catch (e) { /* try next candidate */ }
-      }
-      if (showNotification) showToast('تعذر الاتصال بـ Firebase. تأكد من الإنترنت أو صلاحيات Rules.', 'error');
-      return false;
+    function nowDateTime() {
+      const d = new Date();
+      const date = d.toLocaleDateString('fr-FR');
+      const time = d.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
+      return `${date} — ${time}`;
     }
 
     function uid(prefix) {
@@ -408,20 +567,12 @@
 
     function esc(str) {
       return String(str ?? '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;');
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     }
 
     function fmtMAD(n) {
-      const num = Number(n) || 0;
-      return `${num.toLocaleString('en-US')} د.م.`;
-    }
-
-    function todayDate() {
-      return new Date().toLocaleDateString('fr-FR');
+      return `${(Number(n) || 0).toLocaleString('en-US')} د.م.`;
     }
 
     function showToast(msg, type = 'success') {
@@ -440,13 +591,160 @@
         el.style.opacity = '0';
         el.style.transform = 'translateY(-8px)';
         setTimeout(() => el.remove(), 260);
-      }, 3200);
+      }, 3000);
     }
 
     // =========================================================================
-    // WHATSAPP REPORT GENERATOR (MODERN & CLEAR ARABIC FORMAT)
+    // FIREBASE CLOUD SYNC
     // =========================================================================
-    function formatMoroccanWhatsAppNumber(phone) {
+    function updateSyncBadge(textOverride = null) {
+      const badge = document.getElementById('syncStatusBadge');
+      if (!badge) return;
+      if (textOverride) { badge.textContent = textOverride; return; }
+      if (cloudConfig.enabled && cloudConfig.firebaseUrl) {
+        badge.innerHTML = '<span class="text-emerald-600 font-bold">☁️ مرتبط بـ Firebase ✓</span>';
+      } else {
+        badge.innerHTML = 'حفظ محلي على هذا الجهاز';
+      }
+    }
+
+    function getCandidateCloudUrls() {
+      const urls = [];
+      if (cloudConfig.firebaseUrl) urls.push(cloudConfig.firebaseUrl.replace(/\/+$/, ''));
+      if (cloudConfig.fallbackUrl && !urls.includes(cloudConfig.fallbackUrl)) urls.push(cloudConfig.fallbackUrl.replace(/\/+$/, ''));
+      if (DEFAULT_CLOUD_CONFIG.fallbackUrl && !urls.includes(DEFAULT_CLOUD_CONFIG.fallbackUrl)) urls.push(DEFAULT_CLOUD_CONFIG.fallbackUrl);
+      return urls;
+    }
+
+    async function pushToCloud() {
+      if (!cloudConfig.firebaseUrl) return;
+      const key = (cloudConfig.syncSecret || 'nour_stock_pro_2026').replace(/[^a-zA-Z0-9_-]/g, '');
+      for (const base of getCandidateCloudUrls()) {
+        try {
+          const res = await fetch(`${base}/nour_stock_${key}.json`, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(state)
+          });
+          if (res.ok) {
+            if (cloudConfig.firebaseUrl !== base) saveCloudConfig({ ...cloudConfig, firebaseUrl: base });
+            updateSyncBadge('☁️ تم الحفظ فـ Firebase ✓');
+            return;
+          }
+        } catch (e) {}
+      }
+      updateSyncBadge('⚠️ محفوظ محلياً (تحقق من النت)');
+    }
+
+    async function pullFromCloud(showNotification = false) {
+      if (!cloudConfig.firebaseUrl) return false;
+      const key = (cloudConfig.syncSecret || 'nour_stock_pro_2026').replace(/[^a-zA-Z0-9_-]/g, '');
+      for (const base of getCandidateCloudUrls()) {
+        try {
+          const res = await fetch(`${base}/nour_stock_${key}.json`);
+          if (!res.ok) continue;
+          const remote = await res.json();
+          if (cloudConfig.firebaseUrl !== base) saveCloudConfig({ ...cloudConfig, firebaseUrl: base });
+          if (remote && Array.isArray(remote.phones) && Array.isArray(remote.customers)) {
+            state = remote;
+            if (!state.adminPin) state.adminPin = '1234';
+            if (!state.employeePin) state.employeePin = '0000';
+            if (!Array.isArray(state.repairs)) state.repairs = [];
+            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+            updateSyncBadge('☁️ متزامن مع Firebase ✓');
+            if (showNotification) showToast('تم جلب أحدث البيانات من Firebase ✓');
+            if (currentRole) renderWorkspace();
+            return true;
+          }
+          updateSyncBadge('☁️ مرتبط بـ Firebase ✓');
+          if (showNotification) showToast('Firebase مرتبط وجاهز ✓', 'info');
+          return true;
+        } catch (e) {}
+      }
+      if (showNotification) showToast('تعذر الاتصال بـ Firebase.', 'error');
+      return false;
+    }
+
+    // =========================================================================
+    // 3D VENOM PIN LOCK LOGIC (AUTO-UNLOCKS WITHOUT PRESSING LOGIN!)
+    // =========================================================================
+    function renderVenomDots(isErr = false) {
+      const targetLen = Math.max(String(state.adminPin).length, String(state.employeePin).length, 4);
+      const box = document.getElementById('venomDots');
+      box.innerHTML = Array.from({ length: targetLen }).map((_, i) => {
+        let cls = 'venom-dot';
+        if (isErr) cls += ' error';
+        else if (i < pinBuffer.length) cls += ' filled';
+        return `<span class="${cls}"></span>`;
+      }).join('');
+    }
+
+    function handleVenomDigit(digit) {
+      const maxLen = Math.max(String(state.adminPin).length, String(state.employeePin).length, 4);
+      if (pinBuffer.length >= maxLen) return;
+      pinBuffer += digit;
+      document.getElementById('venomStatusMsg').textContent = '';
+      renderVenomDots(false);
+
+      // Instant auto-unlock as soon as code matches Admin or Employee!
+      if (pinBuffer === String(state.adminPin)) {
+        unlockAsRole('admin');
+        return;
+      }
+      if (pinBuffer === String(state.employeePin)) {
+        unlockAsRole('employee');
+        return;
+      }
+
+      if (pinBuffer.length >= maxLen) {
+        renderVenomDots(true);
+        const card = document.getElementById('venomCard');
+        card.classList.remove('shake-venom');
+        void card.offsetWidth;
+        card.classList.add('shake-venom');
+        document.getElementById('venomStatusMsg').innerHTML = '<span class="text-rose-400">كود غير صحيح — حاول مرة أخرى</span>';
+        setTimeout(() => {
+          pinBuffer = '';
+          renderVenomDots(false);
+        }, 480);
+      }
+    }
+
+    function unlockAsRole(role) {
+      currentRole = role;
+      pinBuffer = '';
+      document.getElementById('venomLockScreen').classList.add('hidden');
+      document.getElementById('appRoot').classList.remove('hidden');
+
+      const badge = document.getElementById('roleStatusBadge');
+      const settingsBtn = document.getElementById('adminSettingsBtn');
+      if (role === 'admin') {
+        badge.textContent = '👑 صفحة المدير (تصحيح، تعديل، وحذف)';
+        badge.className = 'font-extrabold text-amber-600';
+        settingsBtn.classList.remove('hidden');
+        showToast('مرحباً أيها المدير — جميع الصلاحيات مفعلة ✓');
+      } else {
+        badge.textContent = '👤 صفحة الموظف';
+        badge.className = 'font-extrabold text-teal-600';
+        settingsBtn.classList.add('hidden');
+        showToast('مرحباً بك في صفحة الموظف ✓', 'info');
+      }
+      renderWorkspace();
+    }
+
+    function lockApp() {
+      currentRole = null;
+      pinBuffer = '';
+      document.getElementById('appRoot').classList.add('hidden');
+      document.getElementById('venomLockScreen').classList.remove('hidden');
+      document.getElementById('venomStatusMsg').textContent = '';
+      renderVenomDots(false);
+    }
+
+    // =========================================================================
+    // WHATSAPP HELPERS
+    // =========================================================================
+    function formatMoroccanWA(phone) {
       let digits = String(phone || '').replace(/\D/g, '');
       if (!digits) return '';
       if (digits.startsWith('00')) digits = digits.slice(2);
@@ -454,160 +752,118 @@
       return digits;
     }
 
-    function openWhatsAppWithText(phone, text) {
-      const num = formatMoroccanWhatsAppNumber(phone);
-      const encoded = encodeURIComponent(text);
-      const url = num ? `https://wa.me/${num}?text=${encoded}` : `https://wa.me/?text=${encoded}`;
+    function openWhatsApp(phone, text) {
+      const num = formatMoroccanWA(phone);
+      const url = num ? `https://wa.me/${num}?text=${encodeURIComponent(text)}` : `https://wa.me/?text=${encodeURIComponent(text)}`;
       window.open(url, '_blank', 'noopener,noreferrer');
     }
 
-    function copyTextFallback(text) {
+    function copyText(text) {
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(() => showToast('تم نسخ التقرير بنجاح!')).catch(() => legacyCopy(text));
-      } else {
-        legacyCopy(text);
-      }
+        navigator.clipboard.writeText(text).then(() => showToast('تم النسخ بنجاح ✓')).catch(() => legacyCopy(text));
+      } else legacyCopy(text);
     }
-
     function legacyCopy(text) {
       const ta = document.createElement('textarea');
-      ta.value = text;
-      document.body.appendChild(ta);
-      ta.select();
-      try { document.execCommand('copy'); showToast('تم نسخ التقرير بنجاح!'); } catch (e) {}
+      ta.value = text; document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); showToast('تم النسخ بنجاح ✓'); } catch (e) {}
       ta.remove();
     }
 
-    function buildCustomerWhatsAppReport(customerId) {
+    function buildCustomerReport(customerId) {
       const cust = state.customers.find(c => c.id === customerId);
       if (!cust) return '';
       const phones = state.phones.filter(p => p.customerId === customerId);
       const bought = phones.filter(p => p.dealStatus === 'bought' || p.dealStatus === 'sold');
       const returned = phones.filter(p => p.possession === 'returned' || p.dealStatus === 'returned');
       const testing = phones.filter(p => p.dealStatus === 'testing' && p.possession !== 'returned');
-      const totalBoughtAmount = bought.reduce((s, p) => s + (Number(p.wholesalePrice) || 0), 0);
+      const totalBought = bought.reduce((s, p) => s + (Number(p.wholesalePrice) || 0), 0);
 
-      let lines = [];
-      lines.push(`📱 *تقرير الهواتف — NOUR PHONE STOCK*`);
-      lines.push(`━━━━━━━━━━━━━━━━━━━━`);
-      lines.push(`👤 *الزبون:* ${cust.name}`);
-      lines.push(`📅 *التاريخ:* ${todayDate()}`);
-      lines.push(`📦 *مجموع الهواتف:* ${phones.length} هاتف`);
-      lines.push(`✅ *تم الشراء:* ${bought.length} | ↩️ *مرجعة لك:* ${returned.length} | 🔍 *قيد التجريب:* ${testing.length}`);
-      lines.push(`━━━━━━━━━━━━━━━━━━━━`);
-
-      if (bought.length > 0) {
+      let lines = [
+        `📱 *تقرير الهواتف — NOUR PHONE STOCK*`,
+        `━━━━━━━━━━━━━━━━━━━━`,
+        `👤 *الزبون:* ${cust.name}`,
+        `📅 *التاريخ والوقت:* ${nowDateTime()}`,
+        `📦 *المجموع:* ${phones.length} هاتف | ✅ *شريتو:* ${bought.length} | ↩️ *مرجع:* ${returned.length} | 🔍 *تجريب:* ${testing.length}`,
+        `━━━━━━━━━━━━━━━━━━━━`
+      ];
+      if (bought.length) {
         lines.push(`\n🟢 *الهواتف التي تم شراؤها (${bought.length}):*`);
-        bought.forEach((p, i) => {
-          lines.push(`${i + 1}. *${p.model}* — ${fmtMAD(p.wholesalePrice)}${p.condition ? ` (${p.condition})` : ''}`);
-        });
-        lines.push(`💰 *المجموع المستحق:* *${fmtMAD(totalBoughtAmount)}*`);
+        bought.forEach((p, i) => lines.push(`${i + 1}. *${p.model}* — ${fmtMAD(p.wholesalePrice)}${p.condition ? ` (${p.condition})` : ''} [${p.createdAt || ''}]`));
+        lines.push(`💰 *المجموع المستحق:* *${fmtMAD(totalBought)}*`);
       }
-
-      if (returned.length > 0) {
+      if (returned.length) {
         lines.push(`\n🟡 *الهواتف المرجعة لصاحبها (${returned.length}):*`);
-        returned.forEach((p, i) => {
-          lines.push(`${i + 1}. ${p.model}${p.condition ? ` — الحالة: ${p.condition}` : ''}`);
-        });
+        returned.forEach((p, i) => lines.push(`${i + 1}. ${p.model}${p.condition ? ` — ${p.condition}` : ''}`));
       }
-
-      if (testing.length > 0) {
-        lines.push(`\n🔵 *هواتف ما زالت عندي قيد التجريب (${testing.length}):*`);
-        testing.forEach((p, i) => {
-          lines.push(`${i + 1}. ${p.model} ${p.tested ? '✓ (مجرب)' : '⏳ (قيد الفحص)'}${p.condition ? ` — ${p.condition}` : ''}`);
-        });
+      if (testing.length) {
+        lines.push(`\n🔵 *ما زالت قيد التجريب (${testing.length}):*`);
+        testing.forEach((p, i) => lines.push(`${i + 1}. ${p.model} ${p.tested ? '✓' : '⏳'}${p.condition ? ` — ${p.condition}` : ''}`));
       }
-
       lines.push(`\nشكراً على ثقتكم 🤝`);
       return lines.join('\n');
     }
 
-    function buildSinglePhoneWhatsAppReport(phoneId) {
+    function buildSinglePhoneReport(phoneId) {
       const p = state.phones.find(x => x.id === phoneId);
       if (!p) return '';
       const cust = state.customers.find(c => c.id === p.customerId);
-      const dealLabel = (DEAL_STATUS[p.dealStatus] || DEAL_STATUS.testing).label;
-      const possLabel = p.possession === 'returned' ? 'رديتو لمولاه ↩️' : 'مزال عندي 🏪';
+      const dm = DEAL_STATUS[p.dealStatus] || DEAL_STATUS.testing;
       return [
         `📱 *بطاقة هاتف — NOUR PHONE STOCK*`,
-        `━━━━━━━━━━━━━━━━━━`,
         `👤 *الزبون:* ${cust ? cust.name : '—'}`,
-        `📲 *نوع الهاتف:* ${p.model}`,
+        `📲 *الهاتف:* ${p.model}`,
+        `🕒 *وقت التسجيل:* ${p.createdAt || nowDateTime()}`,
         `🔎 *التجريب:* ${p.tested ? 'تم التجريب ✓' : 'قيد التجريب ⏳'}`,
         `📝 *الحالة:* ${p.condition || 'غير محددة'}`,
         `💵 *ثمن الجملة:* ${fmtMAD(p.wholesalePrice)}`,
         p.sellingPrice ? `🏷️ *ثمن البيع:* ${fmtMAD(p.sellingPrice)}` : null,
-        `📌 *الوضعية:* ${dealLabel} | ${possLabel}`,
-        `📅 *التاريخ:* ${todayDate()}`
+        `📌 *الوضعية:* ${dm.label} | ${p.possession === 'returned' ? 'رديتو لمولاه ↩️' : 'مزال عندي 🏪'}`
       ].filter(Boolean).join('\n');
     }
 
+    function buildRepairWhatsApp(rep) {
+      return [
+        `🔧 *إشعار إصلاح هاتف — NOUR PHONE STOCK*`,
+        `━━━━━━━━━━━━━━━━━━`,
+        `👤 *الزبون:* ${rep.customerName}`,
+        `📱 *نوع الهاتف:* ${rep.phoneModel}`,
+        `🛠️ *العطل / الإصلاح:* ${rep.issue || 'صيانة'}`,
+        `💵 *الثمن:* ${fmtMAD(rep.price)}`,
+        `✅ *حالة الإصلاح:* ${rep.repaired ? 'تصاوب وجاهز ✓' : 'مزال قيد الإصلاح ⏳'}`,
+        `📦 *التسليم:* ${rep.pickedUp ? 'دا الهاتف ✓' : 'مزال فالمحل 🏪'}`,
+        `🕒 *التاريخ والوقت:* ${rep.createdAt}`
+      ].join('\n');
+    }
+
     // =========================================================================
-    // ADMIN PIN AUTH & PERMISSIONS
+    // MODAL & CUSTOMER HELPER
     // =========================================================================
-    function updateRoleUI() {
-      const badge = document.getElementById('roleStatusBadge');
-      const toggleText = document.getElementById('adminToggleText');
-      const settingsBtn = document.getElementById('adminSettingsBtn');
-
-      if (isAdmin) {
-        badge.textContent = '👑 المدير (صلاحيات كاملة: تصحيح وحذف)';
-        badge.className = 'font-extrabold text-amber-600';
-        toggleText.textContent = 'قفل المدير';
-        settingsBtn.classList.remove('hidden');
-      } else {
-        badge.textContent = 'وضع الموظف (إضافة وتجريب وواتساب)';
-        badge.className = 'font-bold text-teal-700';
-        toggleText.textContent = 'دخول المدير';
-        settingsBtn.classList.add('hidden');
-      }
-      renderWorkspace();
-    }
-
-    function openPinModal() {
-      document.getElementById('pinInput').value = '';
-      document.getElementById('pinError').classList.add('hidden');
-      const ov = document.getElementById('pinModalOverlay');
-      ov.classList.remove('hidden');
-      ov.classList.add('flex');
-      setTimeout(() => document.getElementById('pinInput').focus(), 50);
-    }
-
-    function closePinModal() {
-      const ov = document.getElementById('pinModalOverlay');
-      ov.classList.add('hidden');
-      ov.classList.remove('flex');
-    }
-
     function openModal(title, html, maxWidth = 'max-w-xl') {
       const ov = document.getElementById('modalOverlay');
-      const box = document.getElementById('modalBox');
-      box.className = `glass-card rounded-3xl w-full ${maxWidth} max-h-[90vh] flex flex-col overflow-hidden my-auto`;
+      document.getElementById('modalBox').className = `glass-card rounded-3xl w-full ${maxWidth} max-h-[90vh] flex flex-col overflow-hidden my-auto`;
       document.getElementById('modalTitle').textContent = title;
       document.getElementById('modalBody').innerHTML = html;
-      ov.classList.remove('hidden');
-      ov.classList.add('flex');
+      ov.classList.remove('hidden'); ov.classList.add('flex');
       if (window.lucide) lucide.createIcons();
     }
-
     function closeModal() {
       const ov = document.getElementById('modalOverlay');
-      ov.classList.add('hidden');
-      ov.classList.remove('flex');
+      ov.classList.add('hidden'); ov.classList.remove('flex');
     }
 
     function findOrCreateCustomer(name, phone) {
       const cleanName = name.trim();
-      const cleanPhone = phone.trim();
+      const cleanPhone = (phone || '').trim();
       let existing = state.customers.find(c =>
         c.name.trim().toLowerCase() === cleanName.toLowerCase() ||
-        (cleanPhone && c.phone.replace(/\D/g, '') === cleanPhone.replace(/\D/g, ''))
+        (cleanPhone && c.phone && c.phone.replace(/\D/g, '') === cleanPhone.replace(/\D/g, ''))
       );
       if (existing) {
         if (cleanPhone && !existing.phone) existing.phone = cleanPhone;
         return existing;
       }
-      const created = { id: uid('c'), name: cleanName, phone: cleanPhone, createdAt: todayDate() };
+      const created = { id: uid('c'), name: cleanName, phone: cleanPhone, createdAt: nowDateTime() };
       state.customers.unshift(created);
       return created;
     }
@@ -626,10 +882,8 @@
       if (activeTab === 'customers') {
         if (selectedCustomerId) renderCustomerDetailView(main, selectedCustomerId);
         else renderCustomersListView(main);
-      } else if (activeTab === 'phones') {
-        renderPhonesListView(main);
-      } else if (activeTab === 'quickBatch') {
-        renderQuickBatchView(main);
+      } else if (activeTab === 'repairs') {
+        renderRepairsView(main);
       } else if (activeTab === 'aiAssistant') {
         renderAIAssistantView(main);
       }
@@ -637,46 +891,47 @@
     }
 
     // =========================================================================
-    // VIEW 1: CUSTOMERS LIST (E.g. Ayoub -> 20 phones, 3 bought, 17 returned)
+    // TAB 1: CUSTOMERS & STOCK (WITH ADD PHONE & QUICK BATCH INSIDE!)
     // =========================================================================
     function renderCustomersListView(container) {
       const q = searchQuery.trim().toLowerCase();
-      const list = state.customers.filter(c =>
-        !q || c.name.toLowerCase().includes(q) || (c.phone || '').toLowerCase().includes(q)
-      );
+      const list = state.customers.filter(c => {
+        const custPhones = state.phones.filter(p => p.customerId === c.id);
+        return !q ||
+          c.name.toLowerCase().includes(q) ||
+          (c.phone || '').toLowerCase().includes(q) ||
+          custPhones.some(p => p.model.toLowerCase().includes(q));
+      });
 
       container.innerHTML = `
+        <!-- Sub-actions inside Customers Tab: Add Phone + Quick Batch -->
         <div class="glass-card rounded-2xl p-3.5 flex flex-wrap items-center justify-between gap-3">
-          <div class="relative flex-1 min-w-[220px]">
-            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute right-3.5 top-1/2 -translate-y-1/2"></i>
-            <input id="custSearchInp" type="text" value="${esc(searchQuery)}" placeholder="ابحث عن زبون بالاسم أو رقم الهاتف..." class="input-bright w-full rounded-xl pr-10 pl-3 py-2.5 text-xs" />
+          <div class="relative flex-1 min-w-[200px]">
+            <i data-lucide="search" class="w-4 h-4 opacity-50 absolute right-3.5 top-1/2 -translate-y-1/2"></i>
+            <input id="custSearchInp" type="text" value="${esc(searchQuery)}" placeholder="ابحث عن زبون، رقم هاتف، أو نوع هاتف..." class="input-bright w-full rounded-xl pr-10 pl-3 py-2.5 text-xs" />
           </div>
-          <div class="flex items-center gap-2">
-            <button id="goQuickBatchBtn" class="btn-soft px-3.5 py-2.5 rounded-xl text-xs font-extrabold text-amber-700 flex items-center gap-1.5">
-              <i data-lucide="zap" class="w-4 h-4 text-amber-500"></i> تسجيل دفعة هواتف
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="subAddPhoneBtn" class="btn-primary px-4 py-2.5 rounded-xl text-xs font-extrabold flex items-center gap-1.5">
+              <i data-lucide="plus" class="w-4 h-4"></i> إضافة هاتف
             </button>
-            <button id="goAddSingleBtn" class="btn-primary px-4 py-2.5 rounded-xl text-xs font-extrabold flex items-center gap-1.5">
-              <i data-lucide="plus" class="w-4 h-4"></i> هاتف جديد
+            <button id="subQuickBatchBtn" class="btn-soft px-3.5 py-2.5 rounded-xl text-xs font-extrabold text-amber-600 flex items-center gap-1.5">
+              <i data-lucide="zap" class="w-4 h-4 text-amber-500"></i> إدخال سريع (دفعة)
             </button>
           </div>
         </div>
 
         ${list.length === 0 ? `
           <div class="glass-card rounded-3xl p-10 text-center space-y-4">
-            <div class="w-16 h-16 mx-auto rounded-3xl bg-sky-100 text-sky-600 flex items-center justify-center">
+            <div class="w-16 h-16 mx-auto rounded-3xl bg-sky-500/15 text-sky-600 flex items-center justify-center">
               <i data-lucide="smartphone" class="w-8 h-8"></i>
             </div>
             <div>
-              <h2 class="text-lg font-black text-slate-900">السجل فارغ وجاهز للعمل</h2>
-              <p class="text-xs text-slate-500 mt-1 max-w-md mx-auto">ابدأ بإضافة أول هاتف أو تسجيل دفعة هواتف لزبون (مثلاً: أيوب جاب 20 هاتف)، جرّب كل هاتف بضغطة زر، وأرسل التقرير مباشرة عبر واتساب.</p>
+              <h2 class="text-lg font-black">لا توجد ملفات زبناء حالياً</h2>
+              <p class="text-xs text-muted-theme mt-1 max-w-md mx-auto">أضف هاتفاً جديداً، أو استعمل «إدخال سريع» أو «المساعد الذكي (AI)» لتسجيل سلع أي زبون بالوقت والتاريخ.</p>
             </div>
-            <div class="flex flex-wrap items-center justify-center gap-2.5 pt-2">
-              <button id="emptyAddBtn" class="btn-primary px-5 py-2.5 rounded-xl text-xs font-extrabold flex items-center gap-1.5">
-                <i data-lucide="plus" class="w-4 h-4"></i> إضافة هاتف واحد
-              </button>
-              <button id="emptyBatchBtn" class="btn-soft px-5 py-2.5 rounded-xl text-xs font-extrabold text-amber-700 flex items-center gap-1.5">
-                <i data-lucide="zap" class="w-4 h-4 text-amber-500"></i> تسجيل دفعة هواتف لزبون
-              </button>
+            <div class="flex flex-wrap justify-center gap-2.5">
+              <button id="emptyAddBtn" class="btn-primary px-5 py-2.5 rounded-xl text-xs font-extrabold">+ إضافة هاتف</button>
+              <button id="emptyBatchBtn" class="btn-soft px-5 py-2.5 rounded-xl text-xs font-extrabold text-amber-600">⚡ إدخال سريع</button>
             </div>
           </div>
         ` : `
@@ -694,39 +949,39 @@
                 <div class="glass-card rounded-3xl p-5 space-y-4">
                   <div class="flex items-start justify-between gap-3">
                     <div class="flex items-center gap-3 min-w-0 cursor-pointer" data-open-cust="${c.id}">
-                      <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-sky-500 to-teal-500 text-white flex items-center justify-center font-black text-lg shrink-0 shadow-md">
+                      <div class="w-12 h-12 rounded-2xl btn-primary flex items-center justify-center font-black text-lg shrink-0">
                         ${esc(c.name.charAt(0))}
                       </div>
                       <div class="min-w-0">
-                        <h3 class="font-black text-base text-slate-900 truncate">${esc(c.name)}</h3>
-                        <div class="text-xs text-slate-500 ltr-num">${esc(c.phone || 'بدون رقم')}</div>
+                        <h3 class="font-black text-base truncate">${esc(c.name)}</h3>
+                        <div class="text-xs text-muted-theme ltr-num">${esc(c.phone || 'بدون رقم')}</div>
                       </div>
                     </div>
                     <div class="text-left shrink-0">
-                      <div class="text-[11px] text-slate-400 font-semibold">مستحق الشراء</div>
-                      <div class="text-base font-black text-emerald-700 ltr-num">${fmtMAD(boughtTotal)}</div>
+                      <div class="text-[11px] text-muted-theme font-semibold">مستحق الشراء</div>
+                      <div class="text-base font-black text-emerald-600 ltr-num">${fmtMAD(boughtTotal)}</div>
                     </div>
                   </div>
 
-                  <!-- Clear Visual Counters for this Customer's Batch -->
                   <div class="flex flex-wrap gap-2 text-xs font-bold">
-                    <span class="px-2.5 py-1 rounded-xl bg-slate-100 text-slate-800">جاب: <span class="ltr-num">${phs.length}</span></span>
-                    <span class="px-2.5 py-1 rounded-xl bg-sky-100 text-sky-800">مجرب: <span class="ltr-num">${testedCnt}</span></span>
-                    <span class="px-2.5 py-1 rounded-xl bg-emerald-100 text-emerald-800">شريتو: <span class="ltr-num">${boughtCnt}</span></span>
-                    <span class="px-2.5 py-1 rounded-xl bg-amber-100 text-amber-800">رديتو: <span class="ltr-num">${returnedCnt}</span></span>
-                    <span class="px-2.5 py-1 rounded-xl bg-violet-100 text-violet-800">مزال عندي: <span class="ltr-num">${withMeCnt}</span></span>
+                    <span class="px-2.5 py-1 rounded-xl bg-slate-500/10">جاب: <span class="ltr-num">${phs.length}</span></span>
+                    <span class="px-2.5 py-1 rounded-xl bg-sky-500/15 text-sky-700">مجرب: <span class="ltr-num">${testedCnt}</span></span>
+                    <span class="px-2.5 py-1 rounded-xl bg-emerald-500/15 text-emerald-700">شريتو: <span class="ltr-num">${boughtCnt}</span></span>
+                    <span class="px-2.5 py-1 rounded-xl bg-amber-500/15 text-amber-700">رديتو: <span class="ltr-num">${returnedCnt}</span></span>
+                    <span class="px-2.5 py-1 rounded-xl bg-violet-500/15 text-violet-700">مزال عندي: <span class="ltr-num">${withMeCnt}</span></span>
                   </div>
 
-                  <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-200/70">
+                  <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-300/30">
                     <button data-open-cust="${c.id}" class="btn-primary flex-1 py-2.5 rounded-xl text-xs font-extrabold flex items-center justify-center gap-1.5">
-                      <i data-lucide="clipboard-check" class="w-4 h-4"></i> فتح الهواتف والتجريب
+                      <i data-lucide="folder-open" class="w-4 h-4"></i> فتح الهواتف
                     </button>
-                    <button data-wa-cust="${c.id}" class="btn-whatsapp px-3.5 py-2.5 rounded-xl text-xs font-extrabold flex items-center gap-1.5">
-                      <i data-lucide="message-circle" class="w-4 h-4"></i> تقرير واتساب
+                    <button data-add-more="${c.id}" class="btn-soft px-3 py-2.5 rounded-xl text-xs font-extrabold text-amber-600" title="إضافة سلع جديدة لنفس الزبون">+ سلع</button>
+                    <button data-wa-cust="${c.id}" class="btn-whatsapp px-3 py-2.5 rounded-xl text-xs font-extrabold flex items-center gap-1">
+                      <i data-lucide="message-circle" class="w-4 h-4"></i> واتساب
                     </button>
-                    ${isAdmin ? `
-                      <button data-edit-cust="${c.id}" class="btn-soft p-2.5 rounded-xl text-sky-700" title="تصحيح بيانات الزبون"><i data-lucide="pencil" class="w-4 h-4"></i></button>
-                      <button data-del-cust="${c.id}" class="btn-soft p-2.5 rounded-xl text-rose-600" title="حذف الزبون وهواتفه"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+                    ${isAdmin() ? `
+                      <button data-edit-cust="${c.id}" class="btn-soft p-2.5 rounded-xl text-sky-600" title="تصحيح وتعديل"><i data-lucide="pencil" class="w-4 h-4"></i></button>
+                      <button data-del-cust="${c.id}" class="btn-soft p-2.5 rounded-xl text-rose-600" title="حذف"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
                     ` : ''}
                   </div>
                 </div>
@@ -743,23 +998,21 @@
         const el = document.getElementById('custSearchInp');
         el.focus(); el.setSelectionRange(el.value.length, el.value.length);
       });
-      document.getElementById('goQuickBatchBtn')?.addEventListener('click', () => { activeTab = 'quickBatch'; renderWorkspace(); });
-      document.getElementById('goAddSingleBtn')?.addEventListener('click', () => openPhoneFormModal());
+      document.getElementById('subAddPhoneBtn')?.addEventListener('click', () => openPhoneFormModal());
+      document.getElementById('subQuickBatchBtn')?.addEventListener('click', () => openQuickBatchModal());
       document.getElementById('emptyAddBtn')?.addEventListener('click', () => openPhoneFormModal());
-      document.getElementById('emptyBatchBtn')?.addEventListener('click', () => { activeTab = 'quickBatch'; renderWorkspace(); });
+      document.getElementById('emptyBatchBtn')?.addEventListener('click', () => openQuickBatchModal());
 
       container.querySelectorAll('[data-open-cust]').forEach(el => el.addEventListener('click', () => {
         selectedCustomerId = el.dataset.openCust;
         renderWorkspace();
       }));
+      container.querySelectorAll('[data-add-more]').forEach(b => b.addEventListener('click', () => openQuickBatchModal(b.dataset.addMore)));
       container.querySelectorAll('[data-wa-cust]').forEach(b => b.addEventListener('click', () => openWhatsAppPreviewModal(b.dataset.waCust)));
       container.querySelectorAll('[data-edit-cust]').forEach(b => b.addEventListener('click', () => openEditCustomerModal(b.dataset.editCust)));
       container.querySelectorAll('[data-del-cust]').forEach(b => b.addEventListener('click', () => confirmDeleteCustomer(b.dataset.delCust)));
     }
 
-    // =========================================================================
-    // VIEW 1B: INDIVIDUAL CUSTOMER WORKBENCH (TEST 20 PHONES, BUY 3, RETURN 17)
-    // =========================================================================
     function renderCustomerDetailView(container, customerId) {
       const cust = state.customers.find(c => c.id === customerId);
       if (!cust) { selectedCustomerId = null; renderWorkspace(); return; }
@@ -771,109 +1024,50 @@
         .reduce((s, p) => s + (Number(p.wholesalePrice) || 0), 0);
 
       container.innerHTML = `
-        <!-- Back & Customer Header -->
         <div class="glass-card rounded-3xl p-5 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-3">
             <div class="flex items-center gap-3">
-              <button id="backToCustomersBtn" class="btn-soft p-2.5 rounded-xl text-slate-700">
-                <i data-lucide="arrow-right" class="w-4 h-4"></i>
-              </button>
+              <button id="backToCustomersBtn" class="btn-soft p-2.5 rounded-xl"><i data-lucide="arrow-right" class="w-4 h-4"></i></button>
               <div>
-                <h2 class="text-lg font-black text-slate-900">${esc(cust.name)}</h2>
-                <div class="text-xs text-slate-500 ltr-num">${esc(cust.phone || 'بدون رقم هاتف')}</div>
+                <h2 class="text-lg font-black">${esc(cust.name)}</h2>
+                <div class="text-xs text-muted-theme ltr-num">${esc(cust.phone || 'بدون رقم')}</div>
               </div>
             </div>
             <div class="flex flex-wrap items-center gap-2">
-              <button id="custAddPhoneBtn" class="btn-primary px-4 py-2.5 rounded-xl text-xs font-extrabold flex items-center gap-1.5">
-                <i data-lucide="plus" class="w-4 h-4"></i> إضافة هاتف لـ ${esc(cust.name)}
+              <button id="custAddSingleBtn" class="btn-primary px-3.5 py-2.5 rounded-xl text-xs font-extrabold flex items-center gap-1.5">
+                <i data-lucide="plus" class="w-4 h-4"></i> إضافة هاتف
+              </button>
+              <button id="custAddBatchBtn" class="btn-soft px-3.5 py-2.5 rounded-xl text-xs font-extrabold text-amber-600 flex items-center gap-1.5">
+                <i data-lucide="zap" class="w-4 h-4 text-amber-500"></i> إضافة سلع جديدة (دفعة)
               </button>
               <button id="custWaReportBtn" class="btn-whatsapp px-4 py-2.5 rounded-xl text-xs font-extrabold flex items-center gap-1.5">
-                <i data-lucide="message-circle" class="w-4 h-4"></i> إرسال تقرير واتساب شامل
+                <i data-lucide="message-circle" class="w-4 h-4"></i> تقرير واتساب
               </button>
             </div>
           </div>
 
-          <div class="flex flex-wrap items-center gap-2.5 text-xs font-extrabold">
-            <span class="px-3 py-1.5 rounded-xl bg-slate-100 text-slate-800">المجموع: <span class="ltr-num">${phones.length}</span></span>
-            <span class="px-3 py-1.5 rounded-xl bg-sky-100 text-sky-800">تم تجريبهم: <span class="ltr-num">${testedCnt}</span></span>
-            <span class="px-3 py-1.5 rounded-xl bg-emerald-100 text-emerald-800">شريتو من عندو: <span class="ltr-num">${boughtCnt}</span> (${fmtMAD(boughtTotal)})</span>
-            <span class="px-3 py-1.5 rounded-xl bg-amber-100 text-amber-800">رديتو ليه: <span class="ltr-num">${returnedCnt}</span></span>
+          <div class="flex flex-wrap items-center gap-2 text-xs font-extrabold">
+            <span class="px-3 py-1.5 rounded-xl bg-slate-500/10">المجموع: <span class="ltr-num">${phones.length}</span></span>
+            <span class="px-3 py-1.5 rounded-xl bg-sky-500/15 text-sky-700">تم تجريبهم: <span class="ltr-num">${testedCnt}</span></span>
+            <span class="px-3 py-1.5 rounded-xl bg-emerald-500/15 text-emerald-700">شريتو: <span class="ltr-num">${boughtCnt}</span> (${fmtMAD(boughtTotal)})</span>
+            <span class="px-3 py-1.5 rounded-xl bg-amber-500/15 text-amber-700">رديتو: <span class="ltr-num">${returnedCnt}</span></span>
           </div>
         </div>
 
-        <!-- Phone Cards with Instant 1-Click Testing & Status Buttons -->
         <div class="space-y-3">
-          ${phones.length === 0 ? `
-            <div class="glass-card rounded-3xl p-8 text-center text-xs text-slate-500">لا توجد هواتف مسجلة لهذا الزبون بعد.</div>
-          ` : phones.map((p, idx) => renderPhoneCardHTML(p, idx + 1, false)).join('')}
+          ${phones.length === 0 ? '<div class="glass-card rounded-3xl p-8 text-center text-xs text-muted-theme">لا توجد هواتف مسجلة لهذا الزبون بعد.</div>' :
+            phones.map((p, idx) => renderPhoneCardHTML(p, idx + 1)).join('')}
         </div>
       `;
 
       document.getElementById('backToCustomersBtn').addEventListener('click', () => { selectedCustomerId = null; renderWorkspace(); });
-      document.getElementById('custAddPhoneBtn').addEventListener('click', () => openPhoneFormModal(null, customerId));
+      document.getElementById('custAddSingleBtn').addEventListener('click', () => openPhoneFormModal(null, customerId));
+      document.getElementById('custAddBatchBtn').addEventListener('click', () => openQuickBatchModal(customerId));
       document.getElementById('custWaReportBtn').addEventListener('click', () => openWhatsAppPreviewModal(customerId));
       bindPhoneCardEvents(container);
     }
 
-    // =========================================================================
-    // VIEW 2: ALL PHONES LIST & TESTING
-    // =========================================================================
-    function renderPhonesListView(container) {
-      const q = searchQuery.trim().toLowerCase();
-      const filtered = state.phones.filter(p => {
-        const cust = state.customers.find(c => c.id === p.customerId);
-        const matchQ = !q ||
-          p.model.toLowerCase().includes(q) ||
-          (p.condition || '').toLowerCase().includes(q) ||
-          (cust && (cust.name.toLowerCase().includes(q) || (cust.phone || '').includes(q)));
-        const matchDeal = filterDeal === 'all' || p.dealStatus === filterDeal;
-        const matchTest = filterTested === 'all' ||
-          (filterTested === 'tested' && p.tested) ||
-          (filterTested === 'untested' && !p.tested);
-        return matchQ && matchDeal && matchTest;
-      });
-
-      container.innerHTML = `
-        <div class="glass-card rounded-2xl p-3.5 flex flex-wrap items-center gap-2.5">
-          <div class="relative flex-1 min-w-[200px]">
-            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute right-3.5 top-1/2 -translate-y-1/2"></i>
-            <input id="allPhoneSearch" type="text" value="${esc(searchQuery)}" placeholder="ابحث بنوع الهاتف، الحالة، اسم أو رقم الزبون..." class="input-bright w-full rounded-xl pr-10 pl-3 py-2 text-xs" />
-          </div>
-          <select id="allDealFilter" class="input-bright rounded-xl px-3 py-2 text-xs font-semibold">
-            <option value="all" ${filterDeal === 'all' ? 'selected' : ''}>كل الوضعيات</option>
-            <option value="testing" ${filterDeal === 'testing' ? 'selected' : ''}>قيد التجريب</option>
-            <option value="bought" ${filterDeal === 'bought' ? 'selected' : ''}>شريتو من عندو</option>
-            <option value="sold" ${filterDeal === 'sold' ? 'selected' : ''}>تباع</option>
-            <option value="returned" ${filterDeal === 'returned' ? 'selected' : ''}>رديتو لمولاه</option>
-          </select>
-          <select id="allTestFilter" class="input-bright rounded-xl px-3 py-2 text-xs font-semibold">
-            <option value="all" ${filterTested === 'all' ? 'selected' : ''}>التجريب: الكل</option>
-            <option value="tested" ${filterTested === 'tested' ? 'selected' : ''}>تم تجريبه ✓</option>
-            <option value="untested" ${filterTested === 'untested' ? 'selected' : ''}>لم يُجرب بعد</option>
-          </select>
-        </div>
-
-        <div class="space-y-3">
-          ${filtered.length === 0 ? `
-            <div class="glass-card rounded-3xl p-10 text-center text-xs text-slate-500">لا توجد هواتف مسجلة حالياً. اضغط على "إضافة هاتف" للبدء.</div>
-          ` : filtered.map((p, idx) => renderPhoneCardHTML(p, idx + 1, true)).join('')}
-        </div>
-      `;
-
-      document.getElementById('allPhoneSearch').addEventListener('input', e => {
-        searchQuery = e.target.value;
-        renderPhonesListView(container);
-        if (window.lucide) lucide.createIcons();
-        const el = document.getElementById('allPhoneSearch');
-        el.focus(); el.setSelectionRange(el.value.length, el.value.length);
-      });
-      document.getElementById('allDealFilter').addEventListener('change', e => { filterDeal = e.target.value; renderWorkspace(); });
-      document.getElementById('allTestFilter').addEventListener('change', e => { filterTested = e.target.value; renderWorkspace(); });
-      bindPhoneCardEvents(container);
-    }
-
-    function renderPhoneCardHTML(p, indexNum, showCustomerName) {
-      const cust = state.customers.find(c => c.id === p.customerId);
+    function renderPhoneCardHTML(p, indexNum) {
       const dm = DEAL_STATUS[p.dealStatus] || DEAL_STATUS.testing;
       const isReturned = p.possession === 'returned' || p.dealStatus === 'returned';
 
@@ -882,62 +1076,57 @@
           <div class="flex flex-wrap items-start justify-between gap-3">
             <div class="space-y-1 min-w-0">
               <div class="flex flex-wrap items-center gap-2">
-                <span class="text-xs font-black text-slate-400 ltr-num">#${indexNum}</span>
-                <h3 class="text-sm sm:text-base font-black text-slate-900">${esc(p.model)}</h3>
+                <span class="text-xs font-black opacity-50 ltr-num">#${indexNum}</span>
+                <h3 class="text-sm sm:text-base font-black">${esc(p.model)}</h3>
                 <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${dm.badge}">${dm.label}</span>
-                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${isReturned ? 'bg-amber-50 text-amber-700 border border-amber-200' : 'bg-teal-50 text-teal-700 border border-teal-200'}">
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${isReturned ? 'bg-amber-100 text-amber-800' : 'bg-teal-100 text-teal-800'}">
                   ${isReturned ? '↩️ رديتو لمولاه' : '🏪 مزال عندي'}
                 </span>
               </div>
-              ${showCustomerName && cust ? `
-                <div class="text-xs text-slate-500">
-                  الزبون: <button data-jump-cust="${cust.id}" class="font-bold text-sky-700 hover:underline">${esc(cust.name)}</button>
-                  <span class="ltr-num text-slate-400">(${esc(cust.phone || '—')})</span>
-                </div>
-              ` : ''}
+              <div class="text-[11px] text-muted-theme flex items-center gap-1.5">
+                <i data-lucide="clock" class="w-3 h-3"></i>
+                <span class="ltr-num">${esc(p.createdAt || '—')}</span>
+              </div>
             </div>
 
             <div class="flex items-center gap-3 text-xs shrink-0">
               <div class="text-left">
-                <div class="text-[10px] text-slate-400">ثمن الجملة</div>
-                <div class="font-black text-slate-900 ltr-num">${fmtMAD(p.wholesalePrice)}</div>
+                <div class="text-[10px] text-muted-theme">ثمن الجملة</div>
+                <div class="font-black ltr-num">${fmtMAD(p.wholesalePrice)}</div>
               </div>
               ${p.sellingPrice ? `
-                <div class="text-left border-r border-slate-200 pr-3">
-                  <div class="text-[10px] text-slate-400">ثمن البيع</div>
-                  <div class="font-black text-violet-700 ltr-num">${fmtMAD(p.sellingPrice)}</div>
+                <div class="text-left border-r border-slate-300/40 pr-3">
+                  <div class="text-[10px] text-muted-theme">ثمن البيع</div>
+                  <div class="font-black text-violet-600 ltr-num">${fmtMAD(p.sellingPrice)}</div>
                 </div>
               ` : ''}
             </div>
           </div>
 
-          <!-- Inline Condition Input for Fast Testing -->
           <div class="flex flex-wrap items-center gap-2">
-            <input type="text" data-cond-input="${p.id}" value="${esc(p.condition || '')}" placeholder="اكتب حالة الهاتف بعد التجريب (مثلاً: سليم، بطارية ضعيفة، شاشة بها خدش...)"
-              class="input-bright flex-1 min-w-[200px] rounded-xl px-3 py-2 text-xs" />
-            <button data-toggle-tested="${p.id}" class="px-3.5 py-2 rounded-xl text-xs font-extrabold flex items-center gap-1.5 transition-all ${p.tested ? 'bg-emerald-600 text-white shadow-md' : 'btn-soft text-sky-700 border-sky-300'}">
+            <input type="text" data-cond-input="${p.id}" value="${esc(p.condition || '')}" placeholder="اكتب حالة الهاتف بعد التجريب..."
+              class="input-bright flex-1 min-w-[180px] rounded-xl px-3 py-2 text-xs" />
+            <button data-toggle-tested="${p.id}" class="px-3.5 py-2 rounded-xl text-xs font-extrabold flex items-center gap-1.5 ${p.tested ? 'bg-emerald-600 text-white shadow' : 'btn-soft text-sky-600'}">
               <i data-lucide="${p.tested ? 'check-circle-2' : 'circle'}" class="w-4 h-4"></i>
               <span>${p.tested ? 'تم التجريب ✓' : 'جرّبتو'}</span>
             </button>
           </div>
 
-          <!-- 1-Click Workflow Action Buttons -->
-          <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-200/70">
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-300/30">
             <div class="flex flex-wrap items-center gap-1.5">
-              <button data-set-bought="${p.id}" class="px-3 py-1.5 rounded-xl text-[11px] font-extrabold ${p.dealStatus === 'bought' ? 'bg-emerald-600 text-white' : 'bg-emerald-50 text-emerald-700 hover:bg-emerald-100'}">شريتو من عندو</button>
-              <button data-set-returned="${p.id}" class="px-3 py-1.5 rounded-xl text-[11px] font-extrabold ${isReturned ? 'bg-amber-500 text-white' : 'bg-amber-50 text-amber-800 hover:bg-amber-100'}">رديتو لمولاه</button>
-              <button data-set-sold="${p.id}" class="px-3 py-1.5 rounded-xl text-[11px] font-extrabold ${p.dealStatus === 'sold' ? 'bg-violet-600 text-white' : 'bg-violet-50 text-violet-700 hover:bg-violet-100'}">تباع</button>
+              <button data-set-bought="${p.id}" class="px-3 py-1.5 rounded-xl text-[11px] font-extrabold ${p.dealStatus === 'bought' ? 'bg-emerald-600 text-white' : 'bg-emerald-500/15 text-emerald-700'}">شريتو من عندو</button>
+              <button data-set-returned="${p.id}" class="px-3 py-1.5 rounded-xl text-[11px] font-extrabold ${isReturned ? 'bg-amber-500 text-white' : 'bg-amber-500/15 text-amber-700'}">رديتو لمولاه</button>
+              <button data-set-sold="${p.id}" class="px-3 py-1.5 rounded-xl text-[11px] font-extrabold ${p.dealStatus === 'sold' ? 'bg-violet-600 text-white' : 'bg-violet-500/15 text-violet-700'}">تباع</button>
             </div>
-
             <div class="flex items-center gap-1.5">
               <button data-wa-phone="${p.id}" class="btn-whatsapp px-3 py-1.5 rounded-xl text-[11px] font-bold flex items-center gap-1">
                 <i data-lucide="message-circle" class="w-3.5 h-3.5"></i> واتساب
               </button>
-              ${isAdmin ? `
-                <button data-edit-phone="${p.id}" class="btn-soft px-2.5 py-1.5 rounded-xl text-[11px] font-bold text-sky-700 flex items-center gap-1" title="تصحيح الخطأ">
+              ${isAdmin() ? `
+                <button data-edit-phone="${p.id}" class="btn-soft px-2.5 py-1.5 rounded-xl text-[11px] font-bold text-sky-600 flex items-center gap-1">
                   <i data-lucide="pencil" class="w-3.5 h-3.5"></i> تصحيح
                 </button>
-                <button data-del-phone="${p.id}" class="btn-soft p-1.5 rounded-xl text-rose-600" title="حذف">
+                <button data-del-phone="${p.id}" class="btn-soft p-1.5 rounded-xl text-rose-600">
                   <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
                 </button>
               ` : ''}
@@ -948,244 +1137,275 @@
     }
 
     function bindPhoneCardEvents(container) {
-      container.querySelectorAll('[data-jump-cust]').forEach(b => b.addEventListener('click', () => {
-        activeTab = 'customers';
-        selectedCustomerId = b.dataset.jumpCust;
-        renderWorkspace();
-      }));
-
       container.querySelectorAll('[data-cond-input]').forEach(inp => {
         inp.addEventListener('change', () => {
           const p = state.phones.find(x => x.id === inp.dataset.condInput);
-          if (p) {
-            p.condition = inp.value.trim();
-            p.updatedAt = new Date().toISOString();
-            saveState();
-            showToast('تم حفظ حالة الهاتف');
-          }
+          if (p) { p.condition = inp.value.trim(); saveState(); showToast('تم حفظ الحالة ✓'); }
         });
       });
-
       container.querySelectorAll('[data-toggle-tested]').forEach(b => b.addEventListener('click', () => {
         const p = state.phones.find(x => x.id === b.dataset.toggleTested);
         if (!p) return;
-        const condEl = container.querySelector(`[data-cond-input="${p.id}"]`);
-        if (condEl) p.condition = condEl.value.trim();
-        p.tested = !p.tested;
-        p.updatedAt = new Date().toISOString();
-        saveState();
-        showToast(p.tested ? 'تم تأشير الهاتف كمجرّب ✓' : 'تم إلغاء علامة التجريب');
-        renderWorkspace();
+        const cEl = container.querySelector(`[data-cond-input="${p.id}"]`);
+        if (cEl) p.condition = cEl.value.trim();
+        p.tested = !p.tested; saveState(); renderWorkspace();
       }));
-
       container.querySelectorAll('[data-set-bought]').forEach(b => b.addEventListener('click', () => {
         const p = state.phones.find(x => x.id === b.dataset.setBought);
         if (!p) return;
-        p.dealStatus = 'bought';
-        p.possession = 'with_me';
-        p.tested = true;
-        saveState();
-        showToast('تم تسجيل الهاتف: شريتو من عندو ✓');
-        renderWorkspace();
+        p.dealStatus = 'bought'; p.possession = 'with_me'; p.tested = true;
+        saveState(); showToast('شريتو من عندو ✓'); renderWorkspace();
       }));
-
       container.querySelectorAll('[data-set-returned]').forEach(b => b.addEventListener('click', () => {
         const p = state.phones.find(x => x.id === b.dataset.setReturned);
         if (!p) return;
-        p.dealStatus = 'returned';
-        p.possession = 'returned';
-        saveState();
-        showToast('تم تسجيل الهاتف: رديتو لمولاه ↩️', 'warn');
-        renderWorkspace();
+        p.dealStatus = 'returned'; p.possession = 'returned';
+        saveState(); showToast('رديتو لمولاه ↩️', 'warn'); renderWorkspace();
       }));
-
-      container.querySelectorAll('[data-set-sold]').forEach(b => b.addEventListener('click', () => {
-        const p = state.phones.find(x => x.id === b.dataset.setSold);
-        if (!p) return;
-        openQuickSellModal(p.id);
-      }));
-
+      container.querySelectorAll('[data-set-sold]').forEach(b => b.addEventListener('click', () => openQuickSellModal(b.dataset.setSold)));
       container.querySelectorAll('[data-wa-phone]').forEach(b => b.addEventListener('click', () => {
         const p = state.phones.find(x => x.id === b.dataset.waPhone);
         if (!p) return;
         const cust = state.customers.find(c => c.id === p.customerId);
-        openWhatsAppWithText(cust ? cust.phone : '', buildSinglePhoneWhatsAppReport(p.id));
+        openWhatsApp(cust ? cust.phone : '', buildSinglePhoneReport(p.id));
       }));
-
-      container.querySelectorAll('[data-edit-phone]').forEach(b => b.addEventListener('click', () => {
-        if (!isAdmin) return showToast('تصحيح الأخطاء مخصص للمدير فقط', 'error');
-        openPhoneFormModal(b.dataset.editPhone);
-      }));
-
-      container.querySelectorAll('[data-del-phone]').forEach(b => b.addEventListener('click', () => {
-        if (!isAdmin) return showToast('الحذف مخصص للمدير فقط', 'error');
-        confirmDeletePhone(b.dataset.delPhone);
-      }));
+      container.querySelectorAll('[data-edit-phone]').forEach(b => b.addEventListener('click', () => openPhoneFormModal(b.dataset.editPhone)));
+      container.querySelectorAll('[data-del-phone]').forEach(b => b.addEventListener('click', () => confirmDeletePhone(b.dataset.delPhone)));
     }
 
     // =========================================================================
-    // VIEW 3: ULTRA-FAST BATCH ENTRY (E.G. AYOUB BRINGS 20 PHONES)
+    // TAB 2: CUSTOMER REPAIRS (الحرفيين / الزبائن لي جاب هاتف يصاوبو)
     // =========================================================================
-    function renderQuickBatchView(container) {
+    function renderRepairsView(container) {
+      const q = repairSearch.trim().toLowerCase();
+      const list = (state.repairs || []).filter(r => {
+        const matchQ = !q ||
+          r.customerName.toLowerCase().includes(q) ||
+          (r.customerPhone || '').includes(q) ||
+          r.phoneModel.toLowerCase().includes(q) ||
+          (r.issue || '').toLowerCase().includes(q);
+        const matchF = repairFilter === 'all' ||
+          (repairFilter === 'pending' && !r.repaired) ||
+          (repairFilter === 'repaired' && r.repaired && !r.pickedUp) ||
+          (repairFilter === 'picked' && r.pickedUp);
+        return matchQ && matchF;
+      });
+
       container.innerHTML = `
-        <div class="glass-card rounded-3xl p-5 sm:p-6 space-y-5">
-          <div>
-            <h2 class="text-base sm:text-lg font-black text-slate-900 flex items-center gap-2">
-              <i data-lucide="zap" class="w-5 h-5 text-amber-500"></i>
-              إدخال سريع لعدة هواتف جابهم زبون واحد
-            </h2>
-            <p class="text-xs text-slate-500 mt-0.5">مثلاً: أيوب جاب 20 هاتف — كتب اسمو ورقمو مرة وحدة، وزيد الهواتف واحد مور واحد بسرعة، ومن بعد جرّب كل واحد على خاطرك!</p>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-sky-50/70 border border-sky-200/80 rounded-2xl p-4">
-            <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1">اسم الزبون *</label>
-              <input id="batchCustName" list="customersDatalist" placeholder="مثال: أيوب" class="input-bright w-full rounded-xl px-3.5 py-2.5 text-sm font-bold" />
-              <datalist id="customersDatalist">
-                ${state.customers.map(c => `<option value="${esc(c.name)}"></option>`).join('')}
-              </datalist>
+        <div class="glass-card rounded-2xl p-3.5 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2 flex-1 min-w-[220px]">
+            <div class="relative flex-1 min-w-[180px]">
+              <i data-lucide="search" class="w-4 h-4 opacity-50 absolute right-3.5 top-1/2 -translate-y-1/2"></i>
+              <input id="repSearchInp" type="text" value="${esc(repairSearch)}" placeholder="ابحث باسم الزبون، الهاتف، أو العطل..." class="input-bright w-full rounded-xl pr-10 pl-3 py-2 text-xs" />
             </div>
-            <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1">رقم هاتف الزبون (لواتساب) *</label>
-              <input id="batchCustPhone" type="tel" placeholder="06xxxxxxxx" class="input-bright w-full rounded-xl px-3.5 py-2.5 text-sm ltr-num" />
+            <select id="repFilterSel" class="input-bright rounded-xl px-3 py-2 text-xs font-bold">
+              <option value="all" ${repairFilter === 'all' ? 'selected' : ''}>الكل</option>
+              <option value="pending" ${repairFilter === 'pending' ? 'selected' : ''}>مزال ما تصاوبش</option>
+              <option value="repaired" ${repairFilter === 'repaired' ? 'selected' : ''}>تصاوب ومزال فالمحل</option>
+              <option value="picked" ${repairFilter === 'picked' ? 'selected' : ''}>دا الهاتف ✓</option>
+            </select>
+          </div>
+          <button id="addRepairBtn" class="btn-primary px-4 py-2.5 rounded-xl text-xs font-extrabold flex items-center gap-1.5">
+            <i data-lucide="wrench" class="w-4 h-4"></i> تسجيل هاتف للإصلاح
+          </button>
+        </div>
+
+        <div class="space-y-3">
+          ${list.length === 0 ? `
+            <div class="glass-card rounded-3xl p-10 text-center space-y-3">
+              <div class="w-14 h-14 mx-auto rounded-2xl bg-orange-500/15 text-orange-600 flex items-center justify-center">
+                <i data-lucide="wrench" class="w-7 h-7"></i>
+              </div>
+              <h3 class="text-base font-black">قائمة إصلاحات الزبائن (الحرفيين) فارغة</h3>
+              <p class="text-xs text-muted-theme">قيد أي زبون جاب هاتف يصاوبو مع الثمن والتاريخ والوقت، وتبع واش تصاوب وواش دا الهاتف.</p>
+              <button id="emptyRepBtn" class="btn-primary px-5 py-2.5 rounded-xl text-xs font-extrabold">+ تسجيل أول إصلاح</button>
             </div>
-          </div>
+          ` : list.map((r, i) => `
+            <div class="glass-card rounded-2xl p-4 space-y-3 border-r-4 ${r.pickedUp ? 'border-r-violet-500' : r.repaired ? 'border-r-emerald-500' : 'border-r-orange-400'}">
+              <div class="flex flex-wrap items-start justify-between gap-3">
+                <div class="space-y-1">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="text-xs font-black opacity-50 ltr-num">#${i + 1}</span>
+                    <h3 class="text-sm sm:text-base font-black">${esc(r.customerName)} — <span class="text-sky-600">${esc(r.phoneModel)}</span></h3>
+                  </div>
+                  <div class="text-xs text-muted-theme flex flex-wrap items-center gap-3">
+                    <span class="ltr-num">📞 ${esc(r.customerPhone || '—')}</span>
+                    <span>🛠️ ${esc(r.issue || 'إصلاح عام')}</span>
+                    <span class="ltr-num">🕒 ${esc(r.createdAt)}</span>
+                  </div>
+                </div>
+                <div class="text-left">
+                  <div class="text-[10px] text-muted-theme">ثمن الإصلاح</div>
+                  <div class="text-base font-black text-emerald-600 ltr-num">${fmtMAD(r.price)}</div>
+                </div>
+              </div>
 
-          <div id="batchRows" class="space-y-2.5"></div>
-
-          <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
-            <button type="button" id="addBatchRowBtn" class="btn-soft px-4 py-2.5 rounded-xl text-xs font-extrabold text-sky-700 flex items-center gap-1.5">
-              <i data-lucide="plus-circle" class="w-4 h-4"></i> زيد سطر هاتف آخر
-            </button>
-            <button type="button" id="saveBatchBtn" class="btn-primary px-6 py-3 rounded-xl text-xs font-extrabold flex items-center gap-2">
-              <i data-lucide="check" class="w-4 h-4"></i> حفظ كل الهواتف وبدء التجريب
-            </button>
-          </div>
+              <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-300/30">
+                <div class="flex flex-wrap items-center gap-2">
+                  <button data-rep-fixed="${r.id}" class="px-3.5 py-1.5 rounded-xl text-xs font-extrabold ${r.repaired ? 'bg-emerald-600 text-white shadow' : 'bg-orange-500/15 text-orange-700'}">
+                    ${r.repaired ? '✓ تصاوب' : '⏳ مزال ما تصاوبش'}
+                  </button>
+                  <button data-rep-picked="${r.id}" class="px-3.5 py-1.5 rounded-xl text-xs font-extrabold ${r.pickedUp ? 'bg-violet-600 text-white shadow' : 'bg-sky-500/15 text-sky-700'}">
+                    ${r.pickedUp ? '✓ دا الهاتف' : '🏪 مزال فالمحل'}
+                  </button>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <button data-rep-wa="${r.id}" class="btn-whatsapp px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1">
+                    <i data-lucide="message-circle" class="w-3.5 h-3.5"></i> واتساب
+                  </button>
+                  ${isAdmin() ? `
+                    <button data-rep-edit="${r.id}" class="btn-soft px-2.5 py-1.5 rounded-xl text-xs font-bold text-sky-600">تصحيح</button>
+                    <button data-rep-del="${r.id}" class="btn-soft p-1.5 rounded-xl text-rose-600"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+                  ` : ''}
+                </div>
+              </div>
+            </div>
+          `).join('')}
         </div>
       `;
 
-      const nameInp = document.getElementById('batchCustName');
-      const phoneInp = document.getElementById('batchCustPhone');
-      nameInp.addEventListener('change', () => {
-        const match = state.customers.find(c => c.name.trim().toLowerCase() === nameInp.value.trim().toLowerCase());
-        if (match && match.phone) phoneInp.value = match.phone;
+      document.getElementById('repSearchInp').addEventListener('input', e => {
+        repairSearch = e.target.value;
+        renderRepairsView(container);
+        if (window.lucide) lucide.createIcons();
+        const el = document.getElementById('repSearchInp');
+        el.focus(); el.setSelectionRange(el.value.length, el.value.length);
       });
+      document.getElementById('repFilterSel').addEventListener('change', e => { repairFilter = e.target.value; renderWorkspace(); });
+      document.getElementById('addRepairBtn').addEventListener('click', () => openRepairFormModal());
+      document.getElementById('emptyRepBtn')?.addEventListener('click', () => openRepairFormModal());
 
-      const rowsBox = document.getElementById('batchRows');
-      function addRow() {
-        const idx = rowsBox.children.length + 1;
-        const row = document.createElement('div');
-        row.className = 'grid grid-cols-1 sm:grid-cols-12 gap-2 items-center bg-white/80 border border-slate-200 rounded-2xl p-2.5';
-        row.innerHTML = `
-          <div class="sm:col-span-1 text-xs font-black text-slate-400 text-center ltr-num">#${idx}</div>
-          <div class="sm:col-span-5"><input type="text" class="b-model input-bright w-full rounded-xl px-3 py-2 text-xs font-bold" placeholder="نوع الهاتف (مثال: iPhone 13 Pro 128GB)" /></div>
-          <div class="sm:col-span-3"><input type="number" min="0" class="b-price input-bright w-full rounded-xl px-3 py-2 text-xs ltr-num" placeholder="الثمن بالجملة (د.م.)" /></div>
-          <div class="sm:col-span-2"><input type="text" class="b-cond input-bright w-full rounded-xl px-3 py-2 text-xs" placeholder="ملاحظة / حالة" /></div>
-          <div class="sm:col-span-1 text-center"><button type="button" class="b-rm text-rose-500 font-black text-lg px-2">×</button></div>
-        `;
-        row.querySelector('.b-rm').addEventListener('click', () => { if (rowsBox.children.length > 1) row.remove(); });
-        rowsBox.appendChild(row);
-      }
-      addRow(); addRow(); addRow(); addRow(); addRow();
-
-      document.getElementById('addBatchRowBtn').addEventListener('click', addRow);
-      document.getElementById('saveBatchBtn').addEventListener('click', () => {
-        const cName = nameInp.value.trim();
-        const cPhone = phoneInp.value.trim();
-        if (!cName) { showToast('اكتب اسم الزبون أولاً', 'error'); return; }
-
-        const items = [];
-        rowsBox.querySelectorAll('div.grid').forEach(r => {
-          const model = r.querySelector('.b-model').value.trim();
-          const price = Number(r.querySelector('.b-price').value) || 0;
-          const cond = r.querySelector('.b-cond').value.trim();
-          if (model) items.push({ model, price, cond });
-        });
-
-        if (items.length === 0) { showToast('أدخل نوع هاتف واحد على الأقل', 'error'); return; }
-
-        const cust = findOrCreateCustomer(cName, cPhone);
-        items.reverse().forEach(it => {
-          state.phones.unshift({
-            id: uid('p'),
-            customerId: cust.id,
-            model: it.model,
-            condition: it.cond,
-            wholesalePrice: it.price,
-            sellingPrice: 0,
-            possession: 'with_me',
-            dealStatus: 'testing',
-            tested: false,
-            createdAt: todayDate(),
-            updatedAt: new Date().toISOString()
-          });
-        });
-
-        saveState();
-        showToast(`تم تسجيل ${items.length} هاتف للزبون ${cust.name} بنجاح!`);
-        activeTab = 'customers';
-        selectedCustomerId = cust.id;
+      container.querySelectorAll('[data-rep-fixed]').forEach(b => b.addEventListener('click', () => {
+        const r = state.repairs.find(x => x.id === b.dataset.repFixed);
+        if (!r) return;
+        r.repaired = !r.repaired; saveState();
+        showToast(r.repaired ? 'تم التأشير: الهاتف تصاوب ✓' : 'تم الإرجاع: مزال ما تصاوبش');
         renderWorkspace();
+      }));
+      container.querySelectorAll('[data-rep-picked]').forEach(b => b.addEventListener('click', () => {
+        const r = state.repairs.find(x => x.id === b.dataset.repPicked);
+        if (!r) return;
+        r.pickedUp = !r.pickedUp; saveState();
+        showToast(r.pickedUp ? 'تم التأشير: الزبون دا الهاتف ✓' : 'تم الإرجاع: مزال فالمحل');
+        renderWorkspace();
+      }));
+      container.querySelectorAll('[data-rep-wa]').forEach(b => b.addEventListener('click', () => {
+        const r = state.repairs.find(x => x.id === b.dataset.repWa);
+        if (r) openWhatsApp(r.customerPhone, buildRepairWhatsApp(r));
+      }));
+      container.querySelectorAll('[data-rep-edit]').forEach(b => b.addEventListener('click', () => openRepairFormModal(b.dataset.repEdit)));
+      container.querySelectorAll('[data-rep-del]').forEach(b => b.addEventListener('click', () => {
+        state.repairs = state.repairs.filter(x => x.id !== b.dataset.repDel);
+        saveState(); showToast('تم حذف سجل الإصلاح', 'warn'); renderWorkspace();
+      }));
+    }
+
+    function openRepairFormModal(repairId = null) {
+      const r = repairId ? state.repairs.find(x => x.id === repairId) : null;
+      openModal(r ? 'تصحيح / تعديل سجل الإصلاح' : 'تسجيل هاتف زبون للإصلاح', `
+        <form id="repairForm" class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold mb-1">اسم الزبون / الحرفي *</label>
+              <input name="customerName" required value="${esc(r ? r.customerName : '')}" class="input-bright w-full rounded-xl px-3.5 py-2.5 text-sm font-bold" placeholder="مثال: كريم" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold mb-1">رقم الهاتف (لواتساب)</label>
+              <input name="customerPhone" type="tel" value="${esc(r ? r.customerPhone : '')}" class="input-bright w-full rounded-xl px-3.5 py-2.5 text-sm ltr-num" placeholder="06xxxxxxxx" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold mb-1">نوع الهاتف *</label>
+              <input name="phoneModel" required value="${esc(r ? r.phoneModel : '')}" class="input-bright w-full rounded-xl px-3.5 py-2.5 text-sm font-bold" placeholder="iPhone 13 / A53..." />
+            </div>
+            <div>
+              <label class="block text-xs font-bold mb-1">الثمن (د.م.) *</label>
+              <input name="price" type="number" min="0" required value="${r ? r.price : ''}" class="input-bright w-full rounded-xl px-3.5 py-2.5 text-sm ltr-num" placeholder="250" />
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block text-xs font-bold mb-1">العطل / الخدمة المطلوبة</label>
+              <input name="issue" value="${esc(r ? r.issue : '')}" class="input-bright w-full rounded-xl px-3.5 py-2.5 text-sm" placeholder="تغيير شاشة، كونيكتور الشحن، بطارية..." />
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-4 text-xs font-bold">
+            <label class="flex items-center gap-2 cursor-pointer">
+              <input type="checkbox" name="repaired" ${r && r.repaired ? 'checked' : ''} class="w-4 h-4 accent-emerald-600" />
+              <span>تصاوب ✓</span>
+            </label>
+            <label class="flex items-center gap-2 cursor-pointer">
+              <input type="checkbox" name="pickedUp" ${r && r.pickedUp ? 'checked' : ''} class="w-4 h-4 accent-violet-600" />
+              <span>دا الهاتف ✓</span>
+            </label>
+          </div>
+          <div class="flex justify-end gap-2 pt-2">
+            <button type="button" id="cancelRepForm" class="btn-soft px-4 py-2 rounded-xl text-xs font-bold">إلغاء</button>
+            <button type="submit" class="btn-primary px-6 py-2.5 rounded-xl text-xs font-extrabold">${r ? 'حفظ التصحيح' : 'تسجيل الإصلاح'}</button>
+          </div>
+        </form>
+      `, 'max-w-lg');
+
+      document.getElementById('cancelRepForm').addEventListener('click', closeModal);
+      document.getElementById('repairForm').addEventListener('submit', e => {
+        e.preventDefault();
+        const fd = new FormData(e.target);
+        const data = {
+          customerName: fd.get('customerName').trim(),
+          customerPhone: fd.get('customerPhone').trim(),
+          phoneModel: fd.get('phoneModel').trim(),
+          price: Number(fd.get('price')) || 0,
+          issue: fd.get('issue').trim(),
+          repaired: fd.get('repaired') === 'on',
+          pickedUp: fd.get('pickedUp') === 'on'
+        };
+        if (r) {
+          Object.assign(r, data);
+          showToast('تم تصحيح سجل الإصلاح ✓');
+        } else {
+          state.repairs.unshift({ id: uid('rep'), createdAt: nowDateTime(), ...data });
+          showToast('تم تسجيل الهاتف للإصلاح بالوقت والتاريخ ✓');
+        }
+        saveState(); closeModal(); renderWorkspace();
       });
     }
 
     // =========================================================================
-    // VIEW 4: AI ASSISTANT (INSTANT DARIJA/ARABIZI PARSER + OPTIONAL GEMINI API)
+    // TAB 3: AI SMART ASSISTANT (DARIJA/ARABIZI + OPTIONAL GEMINI API)
     // =========================================================================
-    function getSavedGeminiKey() {
-      try { return localStorage.getItem(AI_KEY_STORAGE) || ''; } catch (e) { return ''; }
-    }
-    function saveGeminiKey(k) {
-      try { localStorage.setItem(AI_KEY_STORAGE, (k || '').trim()); } catch (e) {}
-    }
+    function getSavedGeminiKey() { try { return localStorage.getItem(AI_KEY_STORAGE) || ''; } catch (e) { return ''; } }
+    function saveGeminiKey(k) { try { localStorage.setItem(AI_KEY_STORAGE, (k || '').trim()); } catch (e) {} }
 
-    // Smart local Moroccan Darija / Arabizi / Arabic phone list parser
     function parsePhoneListSmart(rawText) {
       const lines = String(rawText || '').split(/\r?\n/);
       const items = [];
       let currentGroup = '';
-
-      // Dictionary of common Moroccan phone shop terms (Darija / Arabizi / French)
       const CONDITION_RULES = [
-        { re: /\bmakhdmatch\b|\bmakhdamach\b|\bma\s*khdamach\b|\bماخداماش\b|\bماخداماتش\b|\bطافية\b|\bميتة\b/gi, ar: 'ماخداماتش (عاطلة)' },
+        { re: /\bmakhdmatch\b|\bmakhdamach\b|\bma\s*khdamach\b|\bماخداماش\b|\bماخداماتش\b|\bطافية\b/gi, ar: 'ماخداماتش (عاطلة)' },
         { re: /\bfkoka\s*lcd\b|\bmfkoka\s*lcd\b|\blcd\s*fkoka\b/gi, ar: 'مفكوكة LCD' },
-        { re: /\bmhrs\s*dhar\b|\bmharsa\s*dhar\b|\bdhar\s*mhrs\b|\bdhar\s*mhars\b/gi, ar: 'الظهر مهرس' },
+        { re: /\bmhrs\s*dhar\b|\bmharsa\s*dhar\b|\bdhar\s*mhrs\b/gi, ar: 'الظهر مهرس' },
         { re: /\b7amra\s*dhar\b|\bhamra\s*dhar\b/gi, ar: 'حمراء - مشكل الظهر' },
         { re: /\bzar9a\s*fiha\s*sfora\b|\bzarqa\s*fiha\s*sfora\b/gi, ar: 'زرقاء فيها صفورية' },
-        { re: /\bfiha\s*sfora\b|\bsfora\b|\bsfouriya\b/gi, ar: 'فيها صفورية فالشاشة' },
-        { re: /\bmharsa\b|\bmhars\b|\bmhrs\b|\bcasse\b|\bcassé\b/gi, ar: 'مهرسة' },
-        { re: /\bmkarfsa\b|\bmkrefsa\b|\bmkarfas\b/gi, ar: 'مكرفصة' },
+        { re: /\bfiha\s*sfora\b|\bsfora\b/gi, ar: 'فيها صفورية فالشاشة' },
+        { re: /\bmharsa\b|\bmhars\b|\bmhrs\b/gi, ar: 'مهرسة' },
+        { re: /\bmkarfsa\b|\bmkrefsa\b/gi, ar: 'مكرفصة' },
         { re: /\bfkoka\b|\bmfkoka\b/gi, ar: 'مفكوكة' },
         { re: /\bdhar\b/gi, ar: 'مشكل الظهر' },
-        { re: /\blcd\b|\becran\b|\bشاشة\b/gi, ar: 'مشكل الشاشة' },
+        { re: /\blcd\b|\becran\b/gi, ar: 'مشكل الشاشة' },
         { re: /\bzar9a\b|\bzarqa\b/gi, ar: 'زرقاء' },
-        { re: /\b7amra\b|\bhamra\b/gi, ar: 'حمراء' },
-        { re: /\bk7la\b|\bkahla\b/gi, ar: 'كحلاء' },
-        { re: /\bbida\b|\bbayda\b/gi, ar: 'بيضاء' },
-        { re: /\bbatterie\b|\bbattery\b|\bبطارية\b/gi, ar: 'مشكل البطارية' },
-        { re: /\bicloud\b|\bfrp\b|\bcompte\b/gi, ar: 'مقفول حساب' },
-        { re: /\breseau\b|\brizou\b|\bشبكة\b/gi, ar: 'مشكل الشبكة' }
+        { re: /\b7amra\b|\bhamra\b/gi, ar: 'حمراء' }
       ];
 
       for (const rawLine of lines) {
         let line = rawLine.replace(/^[\-•*\d]+[\.)\-]\s*/, '').trim();
         if (!line) continue;
-
-        // Detect section headers like "Sl3a lakhra :" or "سلعة أخرى:"
         if (/[:：]$/.test(line) || /^(sl3a|sel3a|سلعة|دفعة|السلعة)/i.test(line)) {
           currentGroup = line.replace(/[:：]+$/, '').trim();
           continue;
         }
-
-        // Extract trailing price (number at end of line, optionally followed by dh/mad/درهم)
         let price = 0;
         const priceMatch = line.match(/(?:^|\s)(\d{2,6})(?:\s*(?:dh|mad|dhs|درهم|د\.م\.?))?\s*$/i);
         if (priceMatch) {
           price = Number(priceMatch[1]) || 0;
           line = line.slice(0, priceMatch.index).trim();
         }
-
-        // Extract condition keywords while keeping the clean phone model
         const foundConditions = [];
         let modelPart = line;
         for (const rule of CONDITION_RULES) {
@@ -1194,169 +1414,96 @@
             modelPart = modelPart.replace(rule.re, ' ');
           }
         }
-
         modelPart = modelPart.replace(/\s{2,}/g, ' ').replace(/^[,\-\s]+|[,\-\s]+$/g, '').trim();
         if (!modelPart) continue;
-
-        const conditionParts = [...foundConditions];
-        if (currentGroup) conditionParts.push(currentGroup);
-
-        items.push({
-          model: modelPart,
-          wholesalePrice: price,
-          condition: conditionParts.join(' • '),
-          group: currentGroup
-        });
+        const condParts = [...foundConditions];
+        if (currentGroup) condParts.push(currentGroup);
+        items.push({ model: modelPart, wholesalePrice: price, condition: condParts.join(' • ') });
       }
       return items;
     }
 
     async function parseWithOptionalGemini(rawText) {
       const apiKey = getSavedGeminiKey();
-      if (!apiKey) {
-        return { source: 'local', items: parsePhoneListSmart(rawText) };
-      }
+      if (!apiKey) return { source: 'local', items: parsePhoneListSmart(rawText) };
       try {
-        const prompt = `You are a Moroccan smartphone shop assistant. Parse this text into a JSON array of phones.
-Each item MUST have:
-- "model": string (clean phone model name, e.g. "Samsung A17", "Psmart 2019", "Note 10 Redmi", "A34")
-- "wholesalePrice": number (0 if no price mentioned)
-- "condition": string (translate Moroccan Darija/Arabizi faults/colors/notes into clear Arabic, e.g. "مهرسة", "الظهر مهرس", "مفكوكة LCD", "ماخداماتش", plus any section label like "سلعة أخرى")
-Return ONLY valid JSON array, no markdown fences.
-Text:
-${rawText}`;
-        const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
-        const res = await fetch(url, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
+        const prompt = `Parse this Moroccan phone shop list into a JSON array with keys "model" (string), "wholesalePrice" (number), "condition" (Arabic string). Return ONLY JSON.\n${rawText}`;
+        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodeURIComponent(apiKey)}`, {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
         });
-        if (!res.ok) throw new Error('API Error');
-        const data = await res.json();
-        const txt = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
-        const cleaned = txt.replace(/^```json\s*|```$/g, '').trim();
-        const parsed = JSON.parse(cleaned);
-        if (Array.isArray(parsed) && parsed.length > 0) {
-          return {
-            source: 'gemini',
-            items: parsed.map(x => ({
-              model: String(x.model || '').trim(),
-              wholesalePrice: Number(x.wholesalePrice) || 0,
-              condition: String(x.condition || '').trim()
-            })).filter(x => x.model)
-          };
+        if (res.ok) {
+          const data = await res.json();
+          const txt = (data?.candidates?.[0]?.content?.parts?.[0]?.text || '').replace(/^```json\s*|```$/g, '').trim();
+          const parsed = JSON.parse(txt);
+          if (Array.isArray(parsed) && parsed.length) return { source: 'gemini', items: parsed };
         }
-      } catch (e) {
-        // Fallback seamlessly to local parser
-      }
+      } catch (e) {}
       return { source: 'local', items: parsePhoneListSmart(rawText) };
     }
 
     function renderAIAssistantView(container) {
       const savedKey = getSavedGeminiKey();
-      const totalDraftPrice = aiParsedDraft.reduce((s, it) => s + (Number(it.wholesalePrice) || 0), 0);
+      const totalDraft = aiParsedDraft.reduce((s, it) => s + (Number(it.wholesalePrice) || 0), 0);
 
       container.innerHTML = `
-        <div class="glass-card rounded-3xl p-5 sm:p-6 space-y-5">
-          <div class="flex flex-wrap items-start justify-between gap-3">
+        <div class="glass-card rounded-3xl p-5 sm:p-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h2 class="text-base sm:text-lg font-black text-slate-900 flex items-center gap-2">
-                <i data-lucide="sparkles" class="w-5 h-5 text-violet-600"></i>
-                تسيير الموقع بالذكاء الاصطناعي (AI Smart Entry)
-              </h2>
-              <p class="text-xs text-slate-500 mt-0.5">لصّق قائمة الهواتف بالدارجة أو الفرونسي أو العربية كيف ما كانت، والذكاء الاصطناعي كيستفهم ويفرق النوع والحالة والثمن ويقيدهم ديريكت!</p>
+              <h2 class="text-base font-black flex items-center gap-2"><i data-lucide="sparkles" class="w-5 h-5 text-violet-500"></i> المساعد الذكي لترتيب وتسجيل الهواتف</h2>
+              <p class="text-xs text-muted-theme">لصّق قائمة الهواتف بالدارجة أو الفرونسي مع اسم الزبون، والذكاء الاصطناعي يستفهم ويقيدهم بالوقت والتاريخ.</p>
             </div>
-            <button id="toggleGeminiKeyBtn" class="btn-soft px-3 py-2 rounded-xl text-xs font-bold text-violet-700 flex items-center gap-1.5">
-              <i data-lucide="key" class="w-3.5 h-3.5"></i>
-              <span>${savedKey ? 'Gemini AI متصل ✓' : 'ربط مفتاح Gemini (اختياري)'}</span>
-            </button>
+            <button id="toggleGeminiKeyBtn" class="btn-soft px-3 py-1.5 rounded-xl text-xs font-bold text-violet-600">${savedKey ? 'Gemini متصل ✓' : 'مفتاح Gemini (اختياري)'}</button>
           </div>
 
-          <div id="geminiKeyPanel" class="hidden bg-violet-50 border border-violet-200 rounded-2xl p-4 space-y-2.5">
-            <div class="text-xs font-bold text-violet-900">مفتاح Google Gemini API (اختياري — المحلل الذكي المدمج خدام أصلاً بلا مفتاح وبلا أنترنت!)</div>
-            <div class="flex flex-wrap gap-2">
-              <input id="geminiKeyInput" type="password" value="${esc(savedKey)}" placeholder="AIzaSy..." class="input-bright flex-1 min-w-[200px] rounded-xl px-3 py-2 text-xs ltr-num" />
-              <button id="saveGeminiKeyBtn" class="btn-primary px-4 py-2 rounded-xl text-xs font-extrabold">حفظ المفتاح</button>
-            </div>
+          <div id="geminiKeyPanel" class="hidden bg-violet-500/10 border border-violet-300/40 rounded-2xl p-3 flex flex-wrap gap-2">
+            <input id="geminiKeyInput" type="password" value="${esc(savedKey)}" placeholder="AIzaSy..." class="input-bright flex-1 rounded-xl px-3 py-2 text-xs ltr-num" />
+            <button id="saveGeminiKeyBtn" class="btn-primary px-4 py-2 rounded-xl text-xs font-extrabold">حفظ</button>
           </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-sky-50/80 border border-sky-200 rounded-2xl p-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1">اسم الزبون *</label>
+              <label class="block text-xs font-bold mb-1">اسم الزبون (جديد أو موجود مسبقاً) *</label>
               <input id="aiCustName" list="aiCustList" value="${esc(aiDraftCustName)}" placeholder="مثال: أيوب" class="input-bright w-full rounded-xl px-3.5 py-2.5 text-sm font-bold" />
               <datalist id="aiCustList">${state.customers.map(c => `<option value="${esc(c.name)}"></option>`).join('')}</datalist>
             </div>
             <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1">رقم هاتف الزبون (لواتساب)</label>
+              <label class="block text-xs font-bold mb-1">رقم الزبون (لواتساب)</label>
               <input id="aiCustPhone" type="tel" value="${esc(aiDraftCustPhone)}" placeholder="06xxxxxxxx" class="input-bright w-full rounded-xl px-3.5 py-2.5 text-sm ltr-num" />
             </div>
           </div>
 
-          <div class="space-y-2">
-            <div class="flex items-center justify-between">
-              <label class="text-xs font-bold text-slate-700">لصّق لائحة الهواتف أو الكوموند هنا:</label>
-              <button type="button" id="aiLoadExampleBtn" class="text-[11px] font-bold text-sky-700 hover:underline">جرب مثال حقيقي (21 هاتف)</button>
-            </div>
-            <textarea id="aiRawTextarea" rows="7" placeholder="مثال:&#10;A17 950&#10;A53 1100&#10;A8 mharsa 350&#10;Psmart 2019 fkoka lcd 350&#10;A34 makhdmatch"
-              class="input-bright w-full rounded-2xl p-4 text-xs sm:text-sm leading-relaxed font-semibold">${esc(aiDraftRawText)}</textarea>
-          </div>
+          <textarea id="aiRawTextarea" rows="6" placeholder="A17 950&#10;A53 1100&#10;A8 mharsa 350&#10;A34 makhdmatch" class="input-bright w-full rounded-2xl p-3.5 text-xs sm:text-sm font-semibold">${esc(aiDraftRawText)}</textarea>
 
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <button type="button" id="aiClearBtn" class="btn-soft px-4 py-2.5 rounded-xl text-xs font-bold text-slate-600">مسح النص</button>
-            <button type="button" id="aiAnalyzeBtn" class="btn-primary px-6 py-3 rounded-xl text-xs font-extrabold flex items-center gap-2">
-              <i data-lucide="wand-2" class="w-4 h-4"></i>
-              <span>تحليل وترتيب الهواتف بالذكاء الاصطناعي</span>
+          <div class="flex flex-wrap justify-between gap-2">
+            <button type="button" id="aiClearBtn" class="btn-soft px-4 py-2.5 rounded-xl text-xs font-bold">مسح</button>
+            <button type="button" id="aiAnalyzeBtn" class="btn-primary px-6 py-2.5 rounded-xl text-xs font-extrabold flex items-center gap-2">
+              <i data-lucide="wand-2" class="w-4 h-4"></i> تحليل وترتيب الآن
             </button>
           </div>
         </div>
 
-        ${aiParsedDraft.length > 0 ? `
-          <div class="glass-card rounded-3xl p-5 sm:p-6 space-y-4 border-2 border-emerald-300/80">
-            <div class="flex flex-wrap items-center justify-between gap-3">
-              <div>
-                <h3 class="text-sm sm:text-base font-black text-emerald-800 flex items-center gap-2">
-                  <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-600"></i>
-                  تم استخراج وترتيب <span class="ltr-num">${aiParsedDraft.length}</span> هاتف بنجاح!
-                </h3>
-                <p class="text-xs text-slate-500">يمكنك تعديل أي خانة قبل الحفظ، ثم اضغط على "تسجيل الكل فالسيت".</p>
-              </div>
-              <div class="text-left">
-                <div class="text-[11px] text-slate-500">المجموع التقديري</div>
-                <div class="text-base font-black text-sky-700 ltr-num">${fmtMAD(totalDraftPrice)}</div>
-              </div>
+        ${aiParsedDraft.length ? `
+          <div class="glass-card rounded-3xl p-5 space-y-4 border-2 border-emerald-400/60">
+            <div class="flex flex-wrap justify-between items-center gap-2">
+              <div class="font-black text-emerald-600 text-sm">تم ترتيب ${aiParsedDraft.length} هاتف — المجموع: <span class="ltr-num">${fmtMAD(totalDraft)}</span></div>
+              <button id="aiCommitAllBtn" class="btn-primary px-5 py-2.5 rounded-xl text-xs font-extrabold">تأكيد وتسجيل الكل فالسيت ✓</button>
             </div>
-
-            <div class="overflow-x-auto rounded-2xl border border-slate-200 bg-white/90">
+            <div class="overflow-x-auto rounded-2xl border border-slate-300/40">
               <table class="w-full text-xs text-right">
-                <thead class="bg-slate-100 text-slate-600 font-extrabold">
-                  <tr>
-                    <th class="p-3">#</th>
-                    <th class="p-3">نوع الهاتف</th>
-                    <th class="p-3">الحالة / الملاحظات المستخرجة</th>
-                    <th class="p-3">الثمن بالجملة (د.م.)</th>
-                    <th class="p-3 text-center">حذف</th>
-                  </tr>
-                </thead>
-                <tbody class="divide-y divide-slate-200">
-                  ${aiParsedDraft.map((item, idx) => `
+                <thead class="bg-slate-500/10 font-extrabold"><tr><th class="p-2.5">#</th><th class="p-2.5">النوع</th><th class="p-2.5">الحالة</th><th class="p-2.5">الجملة</th><th class="p-2.5">حذف</th></tr></thead>
+                <tbody class="divide-y divide-slate-300/30">
+                  ${aiParsedDraft.map((it, idx) => `
                     <tr>
-                      <td class="p-2.5 text-slate-400 font-bold ltr-num">${idx + 1}</td>
-                      <td class="p-2"><input data-ai-edit="model" data-idx="${idx}" value="${esc(item.model)}" class="input-bright w-full min-w-[130px] rounded-lg px-2.5 py-1.5 text-xs font-bold" /></td>
-                      <td class="p-2"><input data-ai-edit="condition" data-idx="${idx}" value="${esc(item.condition)}" placeholder="سليم / بدون ملاحظات" class="input-bright w-full min-w-[160px] rounded-lg px-2.5 py-1.5 text-xs" /></td>
-                      <td class="p-2"><input data-ai-edit="wholesalePrice" data-idx="${idx}" type="number" min="0" value="${item.wholesalePrice}" class="input-bright w-24 rounded-lg px-2.5 py-1.5 text-xs font-bold ltr-num" /></td>
-                      <td class="p-2 text-center"><button type="button" data-ai-rm="${idx}" class="text-rose-500 font-black px-2 text-base">×</button></td>
+                      <td class="p-2 ltr-num opacity-60">${idx + 1}</td>
+                      <td class="p-2"><input data-ai-edit="model" data-idx="${idx}" value="${esc(it.model)}" class="input-bright w-full rounded-lg px-2 py-1 text-xs font-bold" /></td>
+                      <td class="p-2"><input data-ai-edit="condition" data-idx="${idx}" value="${esc(it.condition)}" class="input-bright w-full rounded-lg px-2 py-1 text-xs" /></td>
+                      <td class="p-2"><input data-ai-edit="wholesalePrice" data-idx="${idx}" type="number" value="${it.wholesalePrice}" class="input-bright w-24 rounded-lg px-2 py-1 text-xs ltr-num font-bold" /></td>
+                      <td class="p-2 text-center"><button type="button" data-ai-rm="${idx}" class="text-rose-500 font-black px-2">×</button></td>
                     </tr>
                   `).join('')}
                 </tbody>
               </table>
-            </div>
-
-            <div class="flex flex-wrap items-center justify-end gap-2.5 pt-2">
-              <button type="button" id="aiDiscardDraftBtn" class="btn-soft px-4 py-2.5 rounded-xl text-xs font-bold">إلغاء المسودة</button>
-              <button type="button" id="aiCommitAllBtn" class="btn-primary px-6 py-3 rounded-xl text-xs font-extrabold flex items-center gap-2">
-                <i data-lucide="save" class="w-4 h-4"></i>
-                <span>تأكيد وتسجيل ${aiParsedDraft.length} هاتف فالسيت ديريكت ✓</span>
-              </button>
             </div>
           </div>
         ` : ''}
@@ -1364,188 +1511,93 @@ ${rawText}`;
 
       const cNameEl = document.getElementById('aiCustName');
       const cPhoneEl = document.getElementById('aiCustPhone');
-      const rawEl = document.getElementById('aiRawTextarea');
-
-      cNameEl.addEventListener('input', () => { aiDraftCustName = cNameEl.value; });
+      cNameEl.addEventListener('input', () => aiDraftCustName = cNameEl.value);
       cNameEl.addEventListener('change', () => {
         const m = state.customers.find(c => c.name.trim().toLowerCase() === cNameEl.value.trim().toLowerCase());
         if (m && m.phone) { cPhoneEl.value = m.phone; aiDraftCustPhone = m.phone; }
       });
-      cPhoneEl.addEventListener('input', () => { aiDraftCustPhone = cPhoneEl.value; });
-      rawEl.addEventListener('input', () => { aiDraftRawText = rawEl.value; });
-
-      document.getElementById('toggleGeminiKeyBtn').addEventListener('click', () => {
-        document.getElementById('geminiKeyPanel').classList.toggle('hidden');
-      });
-      document.getElementById('saveGeminiKeyBtn').addEventListener('click', () => {
-        saveGeminiKey(document.getElementById('geminiKeyInput').value);
-        showToast('تم حفظ إعدادات Gemini AI ✓');
-        renderWorkspace();
-      });
-
-      document.getElementById('aiLoadExampleBtn').addEventListener('click', () => {
-        aiDraftCustName = aiDraftCustName || 'أيوب';
-        aiDraftRawText = `A17 950
-A53 1100
-A23 1000
-A53 1100
-S20 fe 1000
-A33 1100
-S20 fe 600
-A55 1700
-
-Sl3a lakhra :
-A20e 400
-A40 500
-J6 400
-A8 mharsa 350
-Psmart 2019 fkoka lcd 350
-Note 13 mkarfsa 900
-A71 900
-Zte 400
-S20 mhrs dhar 900
-Note 10 redmi 800
-Realme zar9a fiha sfora 550
-Oppo 7amra dhar 350
-A34 makhdmatch`;
-        renderWorkspace();
-      });
-
-      document.getElementById('aiClearBtn').addEventListener('click', () => {
-        aiDraftRawText = '';
-        aiParsedDraft = [];
-        renderWorkspace();
-      });
-
+      cPhoneEl.addEventListener('input', () => aiDraftCustPhone = cPhoneEl.value);
+      document.getElementById('aiRawTextarea').addEventListener('input', e => aiDraftRawText = e.target.value);
+      document.getElementById('toggleGeminiKeyBtn').addEventListener('click', () => document.getElementById('geminiKeyPanel').classList.toggle('hidden'));
+      document.getElementById('saveGeminiKeyBtn').addEventListener('click', () => { saveGeminiKey(document.getElementById('geminiKeyInput').value); showToast('تم حفظ المفتاح ✓'); renderWorkspace(); });
+      document.getElementById('aiClearBtn').addEventListener('click', () => { aiDraftRawText = ''; aiParsedDraft = []; renderWorkspace(); });
       document.getElementById('aiAnalyzeBtn').addEventListener('click', async () => {
-        const txt = rawEl.value.trim();
-        if (!txt) { showToast('لصّق قائمة الهواتف أولاً قبل التحليل', 'warn'); return; }
-        aiDraftRawText = txt;
-        aiDraftCustName = cNameEl.value.trim();
-        aiDraftCustPhone = cPhoneEl.value.trim();
-
-        const btn = document.getElementById('aiAnalyzeBtn');
-        btn.disabled = true;
-        btn.textContent = 'جاري التحليل والترتيب...';
-
-        const result = await parseWithOptionalGemini(txt);
-        aiParsedDraft = result.items;
-        if (aiParsedDraft.length === 0) {
-          showToast('لم يتم العثور على هواتف في النص. تأكد من كتابة كل هاتف في سطر.', 'error');
-        } else {
-          showToast(`تم ترتيب ${aiParsedDraft.length} هاتف بنجاح (${result.source === 'gemini' ? 'Gemini AI' : 'المحلل الذكي الفوري'}) ✓`);
-        }
+        const txt = document.getElementById('aiRawTextarea').value.trim();
+        if (!txt) return showToast('لصّق النص أولاً', 'warn');
+        const res = await parseWithOptionalGemini(txt);
+        aiParsedDraft = res.items;
+        showToast(`تم ترتيب ${aiParsedDraft.length} هاتف ✓`);
         renderWorkspace();
       });
-
-      container.querySelectorAll('[data-ai-edit]').forEach(inp => {
-        inp.addEventListener('change', () => {
-          const i = Number(inp.dataset.idx);
-          const field = inp.dataset.aiEdit;
-          if (!aiParsedDraft[i]) return;
-          aiParsedDraft[i][field] = field === 'wholesalePrice' ? (Number(inp.value) || 0) : inp.value.trim();
-        });
-      });
-
-      container.querySelectorAll('[data-ai-rm]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          aiParsedDraft.splice(Number(btn.dataset.aiRm), 1);
-          renderWorkspace();
-        });
-      });
-
-      document.getElementById('aiDiscardDraftBtn')?.addEventListener('click', () => {
-        aiParsedDraft = [];
-        renderWorkspace();
-      });
-
+      container.querySelectorAll('[data-ai-edit]').forEach(inp => inp.addEventListener('change', () => {
+        const i = Number(inp.dataset.idx);
+        aiParsedDraft[i][inp.dataset.aiEdit] = inp.dataset.aiEdit === 'wholesalePrice' ? (Number(inp.value) || 0) : inp.value.trim();
+      }));
+      container.querySelectorAll('[data-ai-rm]').forEach(b => b.addEventListener('click', () => { aiParsedDraft.splice(Number(b.dataset.aiRm), 1); renderWorkspace(); }));
       document.getElementById('aiCommitAllBtn')?.addEventListener('click', () => {
-        const custName = (document.getElementById('aiCustName').value || '').trim();
-        const custPhone = (document.getElementById('aiCustPhone').value || '').trim();
-        if (!custName) {
-          showToast('اكتب اسم الزبون أولاً باش نقيدو ليه الهواتف!', 'error');
-          document.getElementById('aiCustName').focus();
-          return;
-        }
-        const cust = findOrCreateCustomer(custName, custPhone);
-        const count = aiParsedDraft.length;
+        const name = (document.getElementById('aiCustName').value || '').trim();
+        if (!name) return showToast('اكتب اسم الزبون أولاً!', 'error');
+        const cust = findOrCreateCustomer(name, document.getElementById('aiCustPhone').value);
+        const stamp = nowDateTime();
+        const cnt = aiParsedDraft.length;
         [...aiParsedDraft].reverse().forEach(it => {
           state.phones.unshift({
-            id: uid('p'),
-            customerId: cust.id,
-            model: it.model,
-            condition: it.condition || '',
-            wholesalePrice: Number(it.wholesalePrice) || 0,
-            sellingPrice: 0,
-            possession: 'with_me',
-            dealStatus: 'testing',
-            tested: false,
-            createdAt: todayDate(),
-            updatedAt: new Date().toISOString()
+            id: uid('p'), customerId: cust.id, model: it.model, condition: it.condition || '',
+            wholesalePrice: Number(it.wholesalePrice) || 0, sellingPrice: 0,
+            possession: 'with_me', dealStatus: 'testing', tested: false, createdAt: stamp
           });
         });
-
-        saveState();
-        aiParsedDraft = [];
-        aiDraftRawText = '';
-        showToast(`تم تسجيل ${count} هاتف للزبون ${cust.name} بنجاح! ✓`);
-        activeTab = 'customers';
-        selectedCustomerId = cust.id;
-        renderWorkspace();
+        saveState(); aiParsedDraft = []; aiDraftRawText = '';
+        showToast(`تم تسجيل ${cnt} هاتف للزبون ${cust.name} بنجاح ✓`);
+        activeTab = 'customers'; selectedCustomerId = cust.id; renderWorkspace();
       });
     }
 
     // =========================================================================
-    // SIMPLE ADD / EDIT PHONE MODAL
+    // MODALS: ADD/EDIT PHONE, QUICK BATCH (INSIDE CUSTOMERS), SELL, WHATSAPP, ADMIN
     // =========================================================================
     function openPhoneFormModal(phoneId = null, preCustomerId = null) {
       const p = phoneId ? state.phones.find(x => x.id === phoneId) : null;
-      const preCust = p
-        ? state.customers.find(c => c.id === p.customerId)
-        : (preCustomerId ? state.customers.find(c => c.id === preCustomerId) : null);
+      const preCust = p ? state.customers.find(c => c.id === p.customerId) : (preCustomerId ? state.customers.find(c => c.id === preCustomerId) : null);
 
-      openModal(p ? `تصحيح / تعديل الهاتف: ${p.model}` : 'إضافة هاتف جديد (بسيط وسريع)', `
-        <form id="simplePhoneForm" class="space-y-4">
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+      openModal(p ? `تصحيح / تعديل الهاتف: ${p.model}` : 'إضافة هاتف جديد', `
+        <form id="simplePhoneForm" class="space-y-3.5">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1">اسم الزبون *</label>
+              <label class="block text-xs font-bold mb-1">اسم الزبون *</label>
               <input id="fCustName" name="custName" list="modalCustList" required value="${esc(preCust ? preCust.name : '')}" class="input-bright w-full rounded-xl px-3.5 py-2.5 text-sm font-bold" placeholder="مثال: أيوب" />
               <datalist id="modalCustList">${state.customers.map(c => `<option value="${esc(c.name)}"></option>`).join('')}</datalist>
             </div>
             <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1">رقم الزبون (لواتساب) *</label>
+              <label class="block text-xs font-bold mb-1">رقم الزبون (لواتساب)</label>
               <input id="fCustPhone" name="custPhone" type="tel" value="${esc(preCust ? preCust.phone : '')}" class="input-bright w-full rounded-xl px-3.5 py-2.5 text-sm ltr-num" placeholder="06xxxxxxxx" />
             </div>
-
             <div class="sm:col-span-2">
-              <label class="block text-xs font-bold text-slate-700 mb-1">نوع الهاتف *</label>
-              <input name="model" required value="${esc(p ? p.model : '')}" class="input-bright w-full rounded-xl px-3.5 py-2.5 text-sm font-bold" placeholder="مثال: iPhone 14 Pro 256GB / Samsung S23" />
+              <label class="block text-xs font-bold mb-1">نوع الهاتف *</label>
+              <input name="model" required value="${esc(p ? p.model : '')}" class="input-bright w-full rounded-xl px-3.5 py-2.5 text-sm font-bold" placeholder="iPhone 13 Pro / Samsung A55..." />
             </div>
-
             <div class="sm:col-span-2">
-              <label class="block text-xs font-bold text-slate-700 mb-1">الحالة (بعد المعاينة أو التجريب)</label>
-              <input name="condition" value="${esc(p ? p.condition : '')}" class="input-bright w-full rounded-xl px-3.5 py-2.5 text-sm" placeholder="ممتازة / خدش خفيف / بطارية 85% / شاشة مكسورة..." />
-            </div>
-
-            <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1">الثمن بالجملة (د.م.) *</label>
-              <input name="wholesalePrice" type="number" min="0" step="1" required value="${p ? p.wholesalePrice : ''}" class="input-bright w-full rounded-xl px-3.5 py-2.5 text-sm ltr-num" placeholder="0" />
+              <label class="block text-xs font-bold mb-1">الحالة</label>
+              <input name="condition" value="${esc(p ? p.condition : '')}" class="input-bright w-full rounded-xl px-3.5 py-2.5 text-sm" placeholder="ممتازة / مهرسة / بطارية ضعيفة..." />
             </div>
             <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1">ثمن البيع (د.م.) — اختياري</label>
-              <input name="sellingPrice" type="number" min="0" step="1" value="${p && p.sellingPrice ? p.sellingPrice : ''}" class="input-bright w-full rounded-xl px-3.5 py-2.5 text-sm ltr-num" placeholder="يُملأ عند البيع" />
+              <label class="block text-xs font-bold mb-1">الثمن بالجملة (د.م.) *</label>
+              <input name="wholesalePrice" type="number" min="0" required value="${p ? p.wholesalePrice : ''}" class="input-bright w-full rounded-xl px-3.5 py-2.5 text-sm ltr-num" />
             </div>
-
             <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1">واش الهاتف مزال عندي ولا رديتو لمولاه؟</label>
-              <select name="possession" class="input-bright w-full rounded-xl px-3.5 py-2.5 text-xs font-bold">
+              <label class="block text-xs font-bold mb-1">ثمن البيع (د.م.)</label>
+              <input name="sellingPrice" type="number" min="0" value="${p && p.sellingPrice ? p.sellingPrice : ''}" class="input-bright w-full rounded-xl px-3.5 py-2.5 text-sm ltr-num" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold mb-1">مزال عندي ولا رديتو لمولاه؟</label>
+              <select name="possession" class="input-bright w-full rounded-xl px-3 py-2.5 text-xs font-bold">
                 <option value="with_me" ${(!p || p.possession === 'with_me') ? 'selected' : ''}>🏪 مزال عندي</option>
                 <option value="returned" ${(p && p.possession === 'returned') ? 'selected' : ''}>↩️ رديتو لمولاه</option>
               </select>
             </div>
             <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1">واش شريتو من عندو ولا تباع؟</label>
-              <select name="dealStatus" class="input-bright w-full rounded-xl px-3.5 py-2.5 text-xs font-bold">
+              <label class="block text-xs font-bold mb-1">الوضعية</label>
+              <select name="dealStatus" class="input-bright w-full rounded-xl px-3 py-2.5 text-xs font-bold">
                 <option value="testing" ${(!p || p.dealStatus === 'testing') ? 'selected' : ''}>🔍 قيد التجريب</option>
                 <option value="bought" ${(p && p.dealStatus === 'bought') ? 'selected' : ''}>✅ شريتو من عندو</option>
                 <option value="sold" ${(p && p.dealStatus === 'sold') ? 'selected' : ''}>💜 تباع</option>
@@ -1553,14 +1605,8 @@ A34 makhdmatch`;
               </select>
             </div>
           </div>
-
-          <label class="flex items-center gap-2.5 cursor-pointer bg-emerald-50 border border-emerald-200 rounded-xl p-3 text-xs font-extrabold text-emerald-800">
-            <input type="checkbox" name="tested" ${(p && p.tested) ? 'checked' : ''} class="w-4 h-4 accent-emerald-600" />
-            <span>تم تجريب الهاتف ✓</span>
-          </label>
-
           <div class="flex justify-end gap-2 pt-2">
-            <button type="button" id="cancelSimplePhone" class="btn-soft px-4 py-2.5 rounded-xl text-xs font-bold">إلغاء</button>
+            <button type="button" id="cancelSimplePhone" class="btn-soft px-4 py-2 rounded-xl text-xs font-bold">إلغاء</button>
             <button type="submit" class="btn-primary px-6 py-2.5 rounded-xl text-xs font-extrabold">${p ? 'حفظ التصحيح' : 'حفظ الهاتف'}</button>
           </div>
         </form>
@@ -1572,7 +1618,6 @@ A34 makhdmatch`;
         const m = state.customers.find(c => c.name.trim().toLowerCase() === fName.value.trim().toLowerCase());
         if (m && m.phone) fPhone.value = m.phone;
       });
-
       document.getElementById('cancelSimplePhone').addEventListener('click', closeModal);
       document.getElementById('simplePhoneForm').addEventListener('submit', e => {
         e.preventDefault();
@@ -1581,328 +1626,252 @@ A34 makhdmatch`;
         let dealStatus = fd.get('dealStatus');
         let possession = fd.get('possession');
         if (dealStatus === 'returned') possession = 'returned';
-        if (possession === 'returned' && dealStatus === 'testing') dealStatus = 'returned';
-
         const data = {
-          customerId: cust.id,
-          model: fd.get('model').trim(),
-          condition: fd.get('condition').trim(),
-          wholesalePrice: Number(fd.get('wholesalePrice')) || 0,
-          sellingPrice: Number(fd.get('sellingPrice')) || 0,
-          possession,
-          dealStatus,
-          tested: fd.get('tested') === 'on',
-          updatedAt: new Date().toISOString()
+          customerId: cust.id, model: fd.get('model').trim(), condition: fd.get('condition').trim(),
+          wholesalePrice: Number(fd.get('wholesalePrice')) || 0, sellingPrice: Number(fd.get('sellingPrice')) || 0,
+          possession, dealStatus, tested: p ? p.tested : false
         };
+        if (p) { Object.assign(p, data); showToast('تم تصحيح بيانات الهاتف ✓'); }
+        else { state.phones.unshift({ id: uid('p'), createdAt: nowDateTime(), ...data }); showToast('تمت إضافة الهاتف بالوقت والتاريخ ✓'); }
+        saveState(); closeModal(); renderWorkspace();
+      });
+    }
 
-        if (p) {
-          Object.assign(p, data);
-          showToast('تم تصحيح بيانات الهاتف بنجاح ✓');
-        } else {
-          state.phones.unshift({ id: uid('p'), createdAt: todayDate(), ...data });
-          showToast('تمت إضافة الهاتف بنجاح ✓');
-        }
-        saveState();
-        closeModal();
-        renderWorkspace();
+    function openQuickBatchModal(preCustomerId = null) {
+      const preCust = preCustomerId ? state.customers.find(c => c.id === preCustomerId) : null;
+      openModal(preCust ? `إضافة سلع جديدة للزبون: ${preCust.name}` : 'إدخال سريع لدفعة هواتف لزبون', `
+        <div class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold mb-1">اسم الزبون *</label>
+              <input id="mbCustName" list="mbCustList" value="${esc(preCust ? preCust.name : '')}" placeholder="مثال: أيوب" class="input-bright w-full rounded-xl px-3.5 py-2 text-sm font-bold" />
+              <datalist id="mbCustList">${state.customers.map(c => `<option value="${esc(c.name)}"></option>`).join('')}</datalist>
+            </div>
+            <div>
+              <label class="block text-xs font-bold mb-1">رقم الزبون (لواتساب)</label>
+              <input id="mbCustPhone" type="tel" value="${esc(preCust ? preCust.phone : '')}" placeholder="06xxxxxxxx" class="input-bright w-full rounded-xl px-3.5 py-2 text-sm ltr-num" />
+            </div>
+          </div>
+          <div id="mbRows" class="space-y-2"></div>
+          <div class="flex flex-wrap justify-between gap-2 pt-2">
+            <button type="button" id="mbAddRowBtn" class="btn-soft px-4 py-2 rounded-xl text-xs font-extrabold text-sky-600">+ زيد سطر</button>
+            <button type="button" id="mbSaveBtn" class="btn-primary px-6 py-2.5 rounded-xl text-xs font-extrabold">حفظ الكل بالوقت والتاريخ ✓</button>
+          </div>
+        </div>
+      `, 'max-w-2xl');
+
+      const nameInp = document.getElementById('mbCustName');
+      const phoneInp = document.getElementById('mbCustPhone');
+      nameInp.addEventListener('change', () => {
+        const m = state.customers.find(c => c.name.trim().toLowerCase() === nameInp.value.trim().toLowerCase());
+        if (m && m.phone) phoneInp.value = m.phone;
+      });
+
+      const rowsBox = document.getElementById('mbRows');
+      function addRow() {
+        const div = document.createElement('div');
+        div.className = 'grid grid-cols-12 gap-2 items-center';
+        div.innerHTML = `
+          <input class="col-span-5 mb-m input-bright rounded-xl px-2.5 py-2 text-xs font-bold" placeholder="نوع الهاتف" />
+          <input type="number" class="col-span-3 mb-p input-bright rounded-xl px-2.5 py-2 text-xs ltr-num" placeholder="الجملة" />
+          <input class="col-span-3 mb-c input-bright rounded-xl px-2.5 py-2 text-xs" placeholder="الحالة" />
+          <button type="button" class="col-span-1 mb-rm text-rose-500 font-black">×</button>
+        `;
+        div.querySelector('.mb-rm').addEventListener('click', () => { if (rowsBox.children.length > 1) div.remove(); });
+        rowsBox.appendChild(div);
+      }
+      addRow(); addRow(); addRow(); addRow();
+      document.getElementById('mbAddRowBtn').addEventListener('click', addRow);
+      document.getElementById('mbSaveBtn').addEventListener('click', () => {
+        const cn = nameInp.value.trim();
+        if (!cn) return showToast('اكتب اسم الزبون أولاً', 'error');
+        const items = [];
+        rowsBox.querySelectorAll('div.grid').forEach(r => {
+          const m = r.querySelector('.mb-m').value.trim();
+          if (m) items.push({ model: m, price: Number(r.querySelector('.mb-p').value) || 0, cond: r.querySelector('.mb-c').value.trim() });
+        });
+        if (!items.length) return showToast('أدخل هاتفاً واحداً على الأقل', 'error');
+        const cust = findOrCreateCustomer(cn, phoneInp.value);
+        const stamp = nowDateTime();
+        items.reverse().forEach(it => state.phones.unshift({
+          id: uid('p'), customerId: cust.id, model: it.model, condition: it.cond,
+          wholesalePrice: it.price, sellingPrice: 0, possession: 'with_me', dealStatus: 'testing', tested: false, createdAt: stamp
+        }));
+        saveState(); closeModal();
+        showToast(`تمت إضافة ${items.length} سلع للزبون ${cust.name} ✓`);
+        selectedCustomerId = cust.id; renderWorkspace();
       });
     }
 
     function openQuickSellModal(phoneId) {
       const p = state.phones.find(x => x.id === phoneId);
       if (!p) return;
-      openModal(`تسجيل بيع الهاتف: ${p.model}`, `
-        <form id="quickSellForm" class="space-y-4">
-          <div class="bg-violet-50 border border-violet-200 rounded-2xl p-3.5 text-xs flex justify-between">
-            <span class="text-slate-600">ثمن الجملة:</span>
-            <span class="font-black text-slate-900 ltr-num">${fmtMAD(p.wholesalePrice)}</span>
-          </div>
-          <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">ثمن البيع النهائي (د.م.) *</label>
-            <input name="sellingPrice" type="number" min="1" required value="${p.sellingPrice || ''}" class="input-bright w-full rounded-xl px-4 py-3 text-base font-black ltr-num" placeholder="مثال: 3500" />
-          </div>
+      openModal(`تسجيل بيع: ${p.model}`, `
+        <form id="qSellForm" class="space-y-4">
+          <div class="text-xs">ثمن الجملة: <strong class="ltr-num">${fmtMAD(p.wholesalePrice)}</strong></div>
+          <input name="sellingPrice" type="number" min="1" required value="${p.sellingPrice || ''}" placeholder="ثمن البيع النهائي (د.م.)" class="input-bright w-full rounded-xl px-4 py-3 text-base font-black ltr-num" />
           <div class="flex justify-end gap-2">
-            <button type="button" id="cancelQuickSell" class="btn-soft px-4 py-2.5 rounded-xl text-xs font-bold">إلغاء</button>
+            <button type="button" id="cancelQSell" class="btn-soft px-4 py-2 rounded-xl text-xs font-bold">إلغاء</button>
             <button type="submit" class="btn-primary px-6 py-2.5 rounded-xl text-xs font-extrabold">تأكيد البيع</button>
           </div>
         </form>
       `, 'max-w-md');
-
-      document.getElementById('cancelQuickSell').addEventListener('click', closeModal);
-      document.getElementById('quickSellForm').addEventListener('submit', e => {
+      document.getElementById('cancelQSell').addEventListener('click', closeModal);
+      document.getElementById('qSellForm').addEventListener('submit', e => {
         e.preventDefault();
-        const fd = new FormData(e.target);
-        p.sellingPrice = Number(fd.get('sellingPrice')) || 0;
-        p.dealStatus = 'sold';
-        p.possession = 'with_me';
-        p.tested = true;
-        saveState();
-        closeModal();
-        showToast('تم تسجيل بيع الهاتف بنجاح 💜');
-        renderWorkspace();
+        p.sellingPrice = Number(new FormData(e.target).get('sellingPrice')) || 0;
+        p.dealStatus = 'sold'; p.possession = 'with_me'; p.tested = true;
+        saveState(); closeModal(); showToast('تم تسجيل البيع 💜'); renderWorkspace();
       });
     }
 
     function openWhatsAppPreviewModal(customerId) {
       const cust = state.customers.find(c => c.id === customerId);
       if (!cust) return;
-      const reportText = buildCustomerWhatsAppReport(customerId);
-
-      openModal(`تقرير واتساب جاهز للزبون: ${cust.name}`, `
+      openModal(`تقرير واتساب: ${cust.name}`, `
         <div class="space-y-4">
-          <textarea id="waReportEditor" rows="12" class="input-bright w-full rounded-2xl p-4 text-xs leading-relaxed font-semibold">${esc(reportText)}</textarea>
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <button id="copyWaReportBtn" class="btn-soft px-4 py-2.5 rounded-xl text-xs font-extrabold flex items-center gap-1.5">
-              <i data-lucide="copy" class="w-4 h-4"></i> نسخ التقرير
-            </button>
-            <button id="sendWaReportNowBtn" class="btn-whatsapp px-6 py-2.5 rounded-xl text-xs font-extrabold flex items-center gap-1.5">
-              <i data-lucide="send" class="w-4 h-4"></i> إرسال مباشرة عبر واتساب
-            </button>
+          <textarea id="waRepEd" rows="11" class="input-bright w-full rounded-2xl p-3.5 text-xs font-semibold leading-relaxed">${esc(buildCustomerReport(customerId))}</textarea>
+          <div class="flex justify-between gap-2">
+            <button id="copyWaBtn" class="btn-soft px-4 py-2.5 rounded-xl text-xs font-bold">نسخ</button>
+            <button id="sendWaBtn" class="btn-whatsapp px-6 py-2.5 rounded-xl text-xs font-extrabold">إرسال عبر واتساب</button>
           </div>
         </div>
       `);
-
-      document.getElementById('copyWaReportBtn').addEventListener('click', () => {
-        copyTextFallback(document.getElementById('waReportEditor').value);
-      });
-      document.getElementById('sendWaReportNowBtn').addEventListener('click', () => {
-        openWhatsAppWithText(cust.phone, document.getElementById('waReportEditor').value);
-      });
+      document.getElementById('copyWaBtn').addEventListener('click', () => copyText(document.getElementById('waRepEd').value));
+      document.getElementById('sendWaBtn').addEventListener('click', () => openWhatsApp(cust.phone, document.getElementById('waRepEd').value));
     }
 
-    // =========================================================================
-    // ADMIN: EDIT CUSTOMER, DELETE CONFIRMATIONS, CHANGE PIN & CLOUD SYNC
-    // =========================================================================
     function openEditCustomerModal(customerId) {
       const c = state.customers.find(x => x.id === customerId);
       if (!c) return;
       openModal(`تصحيح بيانات الزبون: ${c.name}`, `
-        <form id="editCustForm" class="space-y-4">
-          <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">اسم الزبون *</label>
-            <input name="name" required value="${esc(c.name)}" class="input-bright w-full rounded-xl px-3.5 py-2.5 text-sm font-bold" />
-          </div>
-          <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">رقم الهاتف</label>
-            <input name="phone" value="${esc(c.phone || '')}" class="input-bright w-full rounded-xl px-3.5 py-2.5 text-sm ltr-num" />
-          </div>
+        <form id="edCustForm" class="space-y-3.5">
+          <input name="name" required value="${esc(c.name)}" class="input-bright w-full rounded-xl px-3.5 py-2.5 text-sm font-bold" />
+          <input name="phone" value="${esc(c.phone || '')}" class="input-bright w-full rounded-xl px-3.5 py-2.5 text-sm ltr-num" />
           <div class="flex justify-end gap-2">
-            <button type="button" id="cancelEditCust" class="btn-soft px-4 py-2 rounded-xl text-xs font-bold">إلغاء</button>
+            <button type="button" id="cEdCust" class="btn-soft px-4 py-2 rounded-xl text-xs font-bold">إلغاء</button>
             <button type="submit" class="btn-primary px-5 py-2 rounded-xl text-xs font-extrabold">حفظ التصحيح</button>
           </div>
         </form>
       `, 'max-w-md');
-      document.getElementById('cancelEditCust').addEventListener('click', closeModal);
-      document.getElementById('editCustForm').addEventListener('submit', e => {
+      document.getElementById('cEdCust').addEventListener('click', closeModal);
+      document.getElementById('edCustForm').addEventListener('submit', e => {
         e.preventDefault();
         const fd = new FormData(e.target);
-        c.name = fd.get('name').trim();
-        c.phone = fd.get('phone').trim();
-        saveState();
-        closeModal();
-        showToast('تم تصحيح بيانات الزبون');
-        renderWorkspace();
+        c.name = fd.get('name').trim(); c.phone = fd.get('phone').trim();
+        saveState(); closeModal(); showToast('تم تصحيح بيانات الزبون ✓'); renderWorkspace();
       });
     }
 
     function confirmDeletePhone(phoneId) {
-      const p = state.phones.find(x => x.id === phoneId);
-      if (!p) return;
-      openModal('تأكيد الحذف (صلاحية المدير)', `
-        <div class="space-y-4">
-          <p class="text-sm text-slate-700">هل أنت متأكد من حذف الهاتف <strong>${esc(p.model)}</strong> نهائياً؟</p>
-          <div class="flex justify-end gap-2">
-            <button id="cancelDelP" class="btn-soft px-4 py-2 rounded-xl text-xs font-bold">إلغاء</button>
-            <button id="confirmDelP" class="bg-rose-600 text-white px-5 py-2 rounded-xl text-xs font-extrabold">نعم، احذف</button>
-          </div>
-        </div>
-      `, 'max-w-md');
-      document.getElementById('cancelDelP').addEventListener('click', closeModal);
-      document.getElementById('confirmDelP').addEventListener('click', () => {
-        state.phones = state.phones.filter(x => x.id !== phoneId);
-        saveState();
-        closeModal();
-        showToast('تم حذف الهاتف بنجاح', 'warn');
-        renderWorkspace();
-      });
+      state.phones = state.phones.filter(x => x.id !== phoneId);
+      saveState(); showToast('تم حذف الهاتف ✓', 'warn'); renderWorkspace();
     }
 
     function confirmDeleteCustomer(customerId) {
-      const c = state.customers.find(x => x.id === customerId);
-      if (!c) return;
-      openModal('تأكيد حذف الزبون (صلاحية المدير)', `
+      openModal('تأكيد الحذف (المدير)', `
         <div class="space-y-4">
-          <p class="text-sm text-slate-700">سيتم حذف الزبون <strong>${esc(c.name)}</strong> وجميع الهواتف المسجلة باسمه. هل تريد المتابعة؟</p>
+          <p class="text-sm">هل تريد حذف هذا الزبون وجميع الهواتف المسجلة باسمه نهائياً؟</p>
           <div class="flex justify-end gap-2">
-            <button id="cancelDelC" class="btn-soft px-4 py-2 rounded-xl text-xs font-bold">إلغاء</button>
-            <button id="confirmDelC" class="bg-rose-600 text-white px-5 py-2 rounded-xl text-xs font-extrabold">نعم، احذف الكل</button>
+            <button id="cDelC" class="btn-soft px-4 py-2 rounded-xl text-xs font-bold">إلغاء</button>
+            <button id="yDelC" class="bg-rose-600 text-white px-5 py-2 rounded-xl text-xs font-extrabold">نعم، احذف</button>
           </div>
         </div>
       `, 'max-w-md');
-      document.getElementById('cancelDelC').addEventListener('click', closeModal);
-      document.getElementById('confirmDelC').addEventListener('click', () => {
+      document.getElementById('cDelC').addEventListener('click', closeModal);
+      document.getElementById('yDelC').addEventListener('click', () => {
         state.phones = state.phones.filter(p => p.customerId !== customerId);
-        state.customers = state.customers.filter(x => x.id !== customerId);
+        state.customers = state.customers.filter(c => c.id !== customerId);
         if (selectedCustomerId === customerId) selectedCustomerId = null;
-        saveState();
-        closeModal();
-        showToast('تم حذف الزبون وسجلاته بنجاح', 'warn');
-        renderWorkspace();
+        saveState(); closeModal(); showToast('تم الحذف ✓', 'warn'); renderWorkspace();
       });
     }
 
     function openAdminSettingsModal() {
-      if (!isAdmin) return;
-      openModal('إعدادات المدير وتغيير الكود الرقمي', `
-        <div class="space-y-5">
-          <form id="changePinForm" class="space-y-3 bg-sky-50 border border-sky-200 rounded-2xl p-4">
-            <h4 class="text-xs font-black text-sky-900">تغيير الكود الرقمي لدخول المدير</h4>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div>
-                <label class="block text-[11px] font-bold text-slate-600 mb-1">الكود الجديد (أرقام فقط)</label>
-                <input name="newPin" type="password" inputmode="numeric" pattern="[0-9]{4,10}" required placeholder="مثلاً: 2026" class="input-bright w-full rounded-xl px-3 py-2 text-sm ltr-num font-bold" />
-              </div>
-              <div>
-                <label class="block text-[11px] font-bold text-slate-600 mb-1">تأكيد الكود الجديد</label>
-                <input name="confirmPin" type="password" inputmode="numeric" pattern="[0-9]{4,10}" required placeholder="أعد كتابة الكود" class="input-bright w-full rounded-xl px-3 py-2 text-sm ltr-num font-bold" />
-              </div>
+      if (!isAdmin()) return;
+      openModal('إعدادات المدير وتغيير الأكواد الرقمية', `
+        <form id="pinsForm" class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold mb-1">كود المدير (4 أرقام)</label>
+              <input name="adminPin" inputmode="numeric" pattern="[0-9]{4,8}" required value="${esc(state.adminPin)}" class="input-bright w-full rounded-xl px-3.5 py-2.5 text-sm font-black ltr-num" />
             </div>
-            <button type="submit" class="btn-primary px-5 py-2 rounded-xl text-xs font-extrabold">حفظ الكود الجديد</button>
-          </form>
-
-          <div class="bg-rose-50 border border-rose-200 rounded-2xl p-4 space-y-2.5">
-            <h4 class="text-xs font-black text-rose-800">مسح جميع السجلات (تصفير قاعدة البيانات)</h4>
-            <p class="text-[11px] text-rose-700">يحذف كل الزبناء والهواتف الحالية مع الاحتفاظ بكود المدير وإعدادات المزامنة.</p>
-            <button id="wipeAllDataBtn" class="bg-rose-600 text-white px-4 py-2 rounded-xl text-xs font-extrabold">مسح جميع السجلات الآن</button>
+            <div>
+              <label class="block text-xs font-bold mb-1">كود الموظف (4 أرقام)</label>
+              <input name="employeePin" inputmode="numeric" pattern="[0-9]{4,8}" required value="${esc(state.employeePin)}" class="input-bright w-full rounded-xl px-3.5 py-2.5 text-sm font-black ltr-num" />
+            </div>
           </div>
-        </div>
-      `, 'max-w-lg');
-
-      document.getElementById('changePinForm').addEventListener('submit', e => {
+          <div class="flex justify-end gap-2">
+            <button type="button" id="cPins" class="btn-soft px-4 py-2 rounded-xl text-xs font-bold">إلغاء</button>
+            <button type="submit" class="btn-primary px-6 py-2.5 rounded-xl text-xs font-extrabold">حفظ الأكواد ✓</button>
+          </div>
+        </form>
+      `, 'max-w-md');
+      document.getElementById('cPins').addEventListener('click', closeModal);
+      document.getElementById('pinsForm').addEventListener('submit', e => {
         e.preventDefault();
         const fd = new FormData(e.target);
-        const p1 = fd.get('newPin').trim();
-        const p2 = fd.get('confirmPin').trim();
-        if (p1 !== p2) { showToast('الكود وتأكيده غير متطابقين!', 'error'); return; }
-        state.adminPin = p1;
-        saveState();
-        showToast('تم تغيير كود المدير بنجاح ✓');
-        closeModal();
-      });
-
-      document.getElementById('wipeAllDataBtn').addEventListener('click', () => {
-        state.customers = [];
-        state.phones = [];
-        selectedCustomerId = null;
-        saveState();
-        closeModal();
-        showToast('تم مسح جميع السجلات بنجاح', 'warn');
-        renderWorkspace();
+        const a = fd.get('adminPin').trim();
+        const emp = fd.get('employeePin').trim();
+        if (a === emp) return showToast('يجب أن يكون كود المدير مختلفاً عن كود الموظف!', 'error');
+        state.adminPin = a; state.employeePin = emp;
+        saveState(); closeModal(); showToast('تم تحديث أكواد الدخول وحفظها في Firebase ✓');
       });
     }
 
     function openCloudSyncModal() {
-      openModal('المزامنة السحابية الآمنة بين الهواتف والنسخ الاحتياطي', `
-        <div class="space-y-5">
-          <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-4 text-xs text-emerald-900 space-y-1.5">
-            <div class="font-black">كيفاش تفتح السيت من أي هاتف آخر وتلقى معلوماتك آمنة وما تمسحش؟</div>
-            <p>اربط التطبيق مجاناً بـ <strong>Firebase Realtime Database</strong> ديالك (دقيقة واحدة)، وغادي تبقى جميع الهواتف والزبناء متزامنين تلقائياً بين هاتفك، هاتف آخر، والبيسي!</p>
+      openModal('إعدادات المزامنة السحابية (Firebase)', `
+        <form id="cloudForm" class="space-y-3.5">
+          <div>
+            <label class="block text-xs font-bold mb-1">رابط Firebase</label>
+            <input name="firebaseUrl" type="url" value="${esc(cloudConfig.firebaseUrl || '')}" class="input-bright w-full rounded-xl px-3 py-2 text-xs ltr-num" />
           </div>
-
-          <form id="cloudSyncForm" class="space-y-3">
-            <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1">رابط Firebase Realtime Database (URL)</label>
-              <input name="firebaseUrl" type="url" value="${esc(cloudConfig.firebaseUrl || '')}" placeholder="https://your-project-default-rtdb.firebaseio.com" class="input-bright w-full rounded-xl px-3.5 py-2.5 text-xs ltr-num" />
-            </div>
-            <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1">مفتاح المحل السري (باش تكون بياناتك خاصة بك فقط)</label>
-              <input name="syncSecret" type="text" value="${esc(cloudConfig.syncSecret || '')}" placeholder="مثال: nour_shop_9921" class="input-bright w-full rounded-xl px-3.5 py-2.5 text-xs ltr-num" />
-            </div>
-            <div class="flex flex-wrap gap-2 pt-1">
-              <button type="submit" class="btn-primary px-5 py-2.5 rounded-xl text-xs font-extrabold">حفظ وتفعيل المزامنة السحابية</button>
-              <button type="button" id="manualPullBtn" class="btn-soft px-4 py-2.5 rounded-xl text-xs font-bold text-sky-700">جلب البيانات من السحابة الآن</button>
-            </div>
-          </form>
-
-          <div class="border-t border-slate-200 pt-4 space-y-2.5">
-            <div class="text-xs font-black text-slate-800">أو حفظ / نقل يدوي سريع (ملف JSON):</div>
-            <div class="flex flex-wrap gap-2">
-              <button id="exportJsonBtn" class="btn-soft px-4 py-2 rounded-xl text-xs font-bold text-emerald-700 flex items-center gap-1.5">
-                <i data-lucide="download" class="w-4 h-4"></i> تحميل نسخة احتياطية
-              </button>
-              <label class="btn-soft px-4 py-2 rounded-xl text-xs font-bold text-sky-700 flex items-center gap-1.5 cursor-pointer">
-                <i data-lucide="upload" class="w-4 h-4"></i> استرجاع نسخة احتياطية
-                <input id="importJsonInput" type="file" accept=".json" class="hidden" />
-              </label>
-            </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">مفتاح المحل</label>
+            <input name="syncSecret" value="${esc(cloudConfig.syncSecret || '')}" class="input-bright w-full rounded-xl px-3 py-2 text-xs ltr-num" />
           </div>
-        </div>
-      `);
-
-      document.getElementById('cloudSyncForm').addEventListener('submit', async e => {
+          <div class="flex flex-wrap gap-2 pt-1">
+            <button type="submit" class="btn-primary px-5 py-2 rounded-xl text-xs font-extrabold">حفظ ومزامنة</button>
+            <button type="button" id="pullNowBtn" class="btn-soft px-4 py-2 rounded-xl text-xs font-bold text-sky-600">تحديث البيانات الآن</button>
+          </div>
+        </form>
+      `, 'max-w-lg');
+      document.getElementById('cloudForm').addEventListener('submit', async e => {
         e.preventDefault();
         const fd = new FormData(e.target);
-        const url = fd.get('firebaseUrl').trim();
-        const secret = fd.get('syncSecret').trim();
-        if (!url) {
-          saveCloudConfig({ firebaseUrl: '', syncSecret: '', enabled: false });
-          showToast('تم إيقاف المزامنة السحابية والرجوع للحفظ المحلي', 'info');
-          closeModal();
-          return;
-        }
-        saveCloudConfig({ firebaseUrl: url, syncSecret: secret, enabled: true });
-        await pushToCloud();
-        showToast('تم ربط المزامنة السحابية وحفظ بياناتك بأمان ✓');
-        closeModal();
+        saveCloudConfig({ ...cloudConfig, firebaseUrl: fd.get('firebaseUrl').trim(), syncSecret: fd.get('syncSecret').trim(), enabled: true });
+        await pushToCloud(); closeModal(); showToast('تمت المزامنة ✓');
       });
-
-      document.getElementById('manualPullBtn').addEventListener('click', () => pullFromCloud(true));
-
-      document.getElementById('exportJsonBtn').addEventListener('click', () => {
-        const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = `nour-phone-stock-backup.json`;
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-        URL.revokeObjectURL(url);
-        showToast('تم تحميل النسخة الاحتياطية ✓');
-      });
-
-      document.getElementById('importJsonInput').addEventListener('change', e => {
-        const file = e.target.files?.[0];
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = ev => {
-          try {
-            const parsed = JSON.parse(ev.target.result);
-            if (!Array.isArray(parsed.phones) || !Array.isArray(parsed.customers)) throw new Error('bad');
-            state = parsed;
-            saveState();
-            closeModal();
-            showToast('تم استرجاع جميع بياناتك بنجاح ✓');
-            renderWorkspace();
-          } catch {
-            showToast('ملف النسخة الاحتياطية غير صالح', 'error');
-          }
-        };
-        reader.readAsText(file);
-      });
+      document.getElementById('pullNowBtn').addEventListener('click', () => pullFromCloud(true));
     }
 
     // =========================================================================
     // BOOTSTRAP
     // =========================================================================
     document.addEventListener('DOMContentLoaded', () => {
+      applyTheme(currentTheme);
+      renderVenomDots(false);
       if (window.lucide) lucide.createIcons();
       updateSyncBadge();
-      if (cloudConfig.enabled && cloudConfig.firebaseUrl) {
-        pullFromCloud(false);
-      }
+
+      if (cloudConfig.enabled && cloudConfig.firebaseUrl) pullFromCloud(false);
       window.addEventListener('focus', () => {
         if (cloudConfig.enabled && cloudConfig.firebaseUrl) pullFromCloud(false);
+      });
+
+      // Venom 3D Keypad
+      document.querySelectorAll('#venomKeypad [data-vdigit]').forEach(btn => {
+        btn.addEventListener('click', () => handleVenomDigit(btn.dataset.vdigit));
+      });
+      document.getElementById('venomClearBtn').addEventListener('click', () => { pinBuffer = ''; renderVenomDots(false); });
+      document.getElementById('venomBackBtn').addEventListener('click', () => { pinBuffer = pinBuffer.slice(0, -1); renderVenomDots(false); });
+
+      // Physical Keyboard digits support on Lock Screen
+      document.addEventListener('keydown', e => {
+        if (!currentRole) {
+          if (/^[0-9]$/.test(e.key)) handleVenomDigit(e.key);
+          else if (e.key === 'Backspace') { pinBuffer = pinBuffer.slice(0, -1); renderVenomDots(false); }
+        }
       });
 
       // Tabs
@@ -1914,53 +1883,19 @@ A34 makhdmatch`;
         });
       });
 
-      // Header Actions
-      document.getElementById('openAddPhoneBtn').addEventListener('click', () => openPhoneFormModal(null, selectedCustomerId));
+      // Theme Switcher
+      document.getElementById('cycleThemeBtn').addEventListener('click', () => {
+        const idx = THEMES.findIndex(t => t.id === currentTheme);
+        const next = THEMES[(idx + 1) % THEMES.length];
+        applyTheme(next.id);
+        showToast(`تم تغيير الثيم إلى: ${next.label}`, 'info');
+      });
+
       document.getElementById('openSyncBtn').addEventListener('click', openCloudSyncModal);
       document.getElementById('adminSettingsBtn').addEventListener('click', openAdminSettingsModal);
-      document.getElementById('adminToggleBtn').addEventListener('click', () => {
-        if (isAdmin) {
-          isAdmin = false;
-          showToast('تم قفل صلاحيات المدير', 'info');
-          updateRoleUI();
-        } else {
-          openPinModal();
-        }
-      });
-
-      // PIN Keypad & Login
-      document.querySelectorAll('#pinKeypad [data-digit]').forEach(b => {
-        b.addEventListener('click', () => {
-          const inp = document.getElementById('pinInput');
-          inp.value += b.dataset.digit;
-        });
-      });
-      document.getElementById('pinClearBtn').addEventListener('click', () => {
-        document.getElementById('pinInput').value = '';
-      });
-      document.getElementById('continueEmployeeBtn').addEventListener('click', closePinModal);
-      document.getElementById('pinLoginForm').addEventListener('submit', e => {
-        e.preventDefault();
-        const entered = document.getElementById('pinInput').value.trim();
-        if (entered === String(state.adminPin)) {
-          isAdmin = true;
-          closePinModal();
-          showToast('مرحباً أيها المدير — تم تفعيل صلاحيات التصحيح والحذف ✓');
-          updateRoleUI();
-        } else {
-          const err = document.getElementById('pinError');
-          err.textContent = 'الكود غير صحيح! حاول مرة أخرى.';
-          err.classList.remove('hidden');
-        }
-      });
-
-      // Modal close
+      document.getElementById('lockAppBtn').addEventListener('click', lockApp);
       document.getElementById('closeModalBtn').addEventListener('click', closeModal);
-      document.getElementById('modalOverlay').addEventListener('click', e => {
-        if (e.target.id === 'modalOverlay') closeModal();
-      });
-
-      updateRoleUI();
+      document.getElementById('modalOverlay').addEventListener('click', e => { if (e.target.id === 'modalOverlay') closeModal(); });
     });
   </script>
 </body>
