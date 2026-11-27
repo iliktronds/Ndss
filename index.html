@@ -247,6 +247,13 @@
     const CLOUD_CONFIG_KEY = 'nour_phone_stock_cloud_cfg_v2';
     const AI_KEY_STORAGE = 'nour_phone_stock_gemini_key_v2';
 
+    const DEFAULT_CLOUD_CONFIG = {
+      firebaseUrl: 'https://nour-phone-stock1-default-rtdb.europe-west1.firebasedatabase.app',
+      fallbackUrl: 'https://nour-phone-stock1-default-rtdb.firebaseio.com',
+      syncSecret: 'nour_stock_pro_2026',
+      enabled: true
+    };
+
     const DEAL_STATUS = {
       testing:  { label: 'قيد التجريب',    badge: 'bg-sky-100 text-sky-800 border-sky-200' },
       bought:   { label: 'شريتو من عندو',  badge: 'bg-emerald-100 text-emerald-800 border-emerald-200' },
@@ -294,9 +301,12 @@
     function loadCloudConfig() {
       try {
         const raw = localStorage.getItem(CLOUD_CONFIG_KEY);
-        if (raw) return JSON.parse(raw);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.firebaseUrl) return parsed;
+        }
       } catch (e) {}
-      return { firebaseUrl: '', syncSecret: '', enabled: false };
+      return { ...DEFAULT_CLOUD_CONFIG };
     }
 
     function saveCloudConfig(cfg) {
@@ -321,53 +331,75 @@
         return;
       }
       if (cloudConfig.enabled && cloudConfig.firebaseUrl) {
-        badge.innerHTML = '<span class="text-emerald-600 font-bold">☁️ مزامنة سحابية نشطة</span>';
+        badge.innerHTML = '<span class="text-emerald-600 font-bold">☁️ مرتبط بـ Firebase ✓</span>';
       } else {
         badge.innerHTML = '<span class="text-slate-500">حفظ محلي على هذا الجهاز</span>';
       }
     }
 
+    function getCandidateCloudUrls() {
+      const urls = [];
+      if (cloudConfig.firebaseUrl) urls.push(cloudConfig.firebaseUrl.replace(/\/+$/, ''));
+      if (cloudConfig.fallbackUrl && !urls.includes(cloudConfig.fallbackUrl)) {
+        urls.push(cloudConfig.fallbackUrl.replace(/\/+$/, ''));
+      }
+      if (DEFAULT_CLOUD_CONFIG.fallbackUrl && !urls.includes(DEFAULT_CLOUD_CONFIG.fallbackUrl)) {
+        urls.push(DEFAULT_CLOUD_CONFIG.fallbackUrl);
+      }
+      return urls;
+    }
+
     async function pushToCloud() {
       if (!cloudConfig.firebaseUrl) return;
-      try {
-        const base = cloudConfig.firebaseUrl.replace(/\/+$/, '');
-        const key = (cloudConfig.syncSecret || 'default_shop').replace(/[^a-zA-Z0-9_-]/g, '');
-        const url = `${base}/nour_stock_${key}.json`;
-        const res = await fetch(url, {
-          method: 'PUT',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(state)
-        });
-        if (res.ok) updateSyncBadge('☁️ تم الحفظ السحابي ✓');
-      } catch (e) {
-        updateSyncBadge('⚠️ محفوظ محلياً (تحقق من النت)');
+      const key = (cloudConfig.syncSecret || 'nour_stock_pro_2026').replace(/[^a-zA-Z0-9_-]/g, '');
+      const candidates = getCandidateCloudUrls();
+      for (const base of candidates) {
+        try {
+          const res = await fetch(`${base}/nour_stock_${key}.json`, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(state)
+          });
+          if (res.ok) {
+            if (cloudConfig.firebaseUrl !== base) {
+              saveCloudConfig({ ...cloudConfig, firebaseUrl: base });
+            }
+            updateSyncBadge('☁️ تم الحفظ فـ Firebase ✓');
+            return;
+          }
+        } catch (e) { /* try next candidate */ }
       }
+      updateSyncBadge('⚠️ محفوظ محلياً (تحقق من النت)');
     }
 
     async function pullFromCloud(showNotification = false) {
       if (!cloudConfig.firebaseUrl) return false;
-      try {
-        const base = cloudConfig.firebaseUrl.replace(/\/+$/, '');
-        const key = (cloudConfig.syncSecret || 'default_shop').replace(/[^a-zA-Z0-9_-]/g, '');
-        const url = `${base}/nour_stock_${key}.json`;
-        const res = await fetch(url);
-        if (!res.ok) throw new Error('Fetch failed');
-        const remote = await res.json();
-        if (remote && Array.isArray(remote.phones) && Array.isArray(remote.customers)) {
-          state = remote;
-          if (!state.adminPin) state.adminPin = '1234';
-          try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
-          updateSyncBadge('☁️ متزامن مع السحابة ✓');
-          if (showNotification) showToast('تم جلب أحدث البيانات من السحابة بنجاح!', 'success');
-          renderWorkspace();
+      const key = (cloudConfig.syncSecret || 'nour_stock_pro_2026').replace(/[^a-zA-Z0-9_-]/g, '');
+      const candidates = getCandidateCloudUrls();
+      for (const base of candidates) {
+        try {
+          const res = await fetch(`${base}/nour_stock_${key}.json`);
+          if (!res.ok) continue;
+          const remote = await res.json();
+          if (cloudConfig.firebaseUrl !== base) {
+            saveCloudConfig({ ...cloudConfig, firebaseUrl: base });
+          }
+          if (remote && Array.isArray(remote.phones) && Array.isArray(remote.customers)) {
+            state = remote;
+            if (!state.adminPin) state.adminPin = '1234';
+            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+            updateSyncBadge('☁️ متزامن مع Firebase ✓');
+            if (showNotification) showToast('تم جلب أحدث البيانات من Firebase بنجاح! ✓', 'success');
+            renderWorkspace();
+            return true;
+          }
+          updateSyncBadge('☁️ مرتبط بـ Firebase ✓');
+          if (showNotification) showToast('Firebase مرتبط وجاهز — أي هاتف تضيفو غيتسجل فالسحابة مباشرة ✓', 'info');
           return true;
-        }
-        if (showNotification) showToast('السحابة جاهزة — سيتم رفع بياناتك تلقائياً عند أول إضافة.', 'info');
-        return true;
-      } catch (e) {
-        if (showNotification) showToast('تعذر الاتصال برابط السحابة. تأكد من الرابط وصلاحيات Firebase.', 'error');
-        return false;
+        } catch (e) { /* try next candidate */ }
       }
+      if (showNotification) showToast('تعذر الاتصال بـ Firebase. تأكد من الإنترنت أو صلاحيات Rules.', 'error');
+      return false;
     }
 
     function uid(prefix) {
@@ -1869,6 +1901,9 @@ A34 makhdmatch`;
       if (cloudConfig.enabled && cloudConfig.firebaseUrl) {
         pullFromCloud(false);
       }
+      window.addEventListener('focus', () => {
+        if (cloudConfig.enabled && cloudConfig.firebaseUrl) pullFromCloud(false);
+      });
 
       // Tabs
       document.querySelectorAll('[data-tab]').forEach(btn => {
