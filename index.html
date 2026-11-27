@@ -194,6 +194,7 @@
         linear-gradient(165deg, #020307 0%, #070912 45%, #020205 100%);
       overflow-y: auto;
     }
+    #venomLockScreen.hidden { display: none !important; }
 
     .venom-card {
       position: relative;
@@ -713,7 +714,9 @@
     function unlockAsRole(role) {
       currentRole = role;
       pinBuffer = '';
-      document.getElementById('venomLockScreen').classList.add('hidden');
+      const lockEl = document.getElementById('venomLockScreen');
+      lockEl.classList.add('hidden');
+      lockEl.style.display = 'none';
       document.getElementById('appRoot').classList.remove('hidden');
 
       const badge = document.getElementById('roleStatusBadge');
@@ -736,7 +739,9 @@
       currentRole = null;
       pinBuffer = '';
       document.getElementById('appRoot').classList.add('hidden');
-      document.getElementById('venomLockScreen').classList.remove('hidden');
+      const lockEl = document.getElementById('venomLockScreen');
+      lockEl.classList.remove('hidden');
+      lockEl.style.display = 'flex';
       document.getElementById('venomStatusMsg').textContent = '';
       renderVenomDots(false);
     }
