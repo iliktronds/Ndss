@@ -216,6 +216,10 @@
         <i data-lucide="zap" class="w-4 h-4 text-amber-500"></i>
         <span>إدخال سريع (دفعة هواتف لزبون)</span>
       </button>
+      <button data-tab="aiAssistant" class="tab-pill btn-soft px-4 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap flex items-center gap-1.5">
+        <i data-lucide="sparkles" class="w-4 h-4 text-violet-600"></i>
+        <span>المساعد الذكي (AI)</span>
+      </button>
     </div>
   </header>
 
@@ -241,6 +245,7 @@
     // =========================================================================
     const STORAGE_KEY = 'nour_phone_stock_bright_v2';
     const CLOUD_CONFIG_KEY = 'nour_phone_stock_cloud_cfg_v2';
+    const AI_KEY_STORAGE = 'nour_phone_stock_gemini_key_v2';
 
     const DEAL_STATUS = {
       testing:  { label: 'قيد التجريب',    badge: 'bg-sky-100 text-sky-800 border-sky-200' },
@@ -266,6 +271,11 @@
     let searchQuery = '';
     let filterDeal = 'all';
     let filterTested = 'all';
+    let aiParsedDraft = [];
+    let aiCommandResult = '';
+    let aiDraftCustName = '';
+    let aiDraftCustPhone = '';
+    let aiDraftRawText = '';
 
     function loadLocalState() {
       try {
@@ -588,6 +598,8 @@
         renderPhonesListView(main);
       } else if (activeTab === 'quickBatch') {
         renderQuickBatchView(main);
+      } else if (activeTab === 'aiAssistant') {
+        renderAIAssistantView(main);
       }
       if (window.lucide) lucide.createIcons();
     }
@@ -1079,6 +1091,372 @@
 
         saveState();
         showToast(`تم تسجيل ${items.length} هاتف للزبون ${cust.name} بنجاح!`);
+        activeTab = 'customers';
+        selectedCustomerId = cust.id;
+        renderWorkspace();
+      });
+    }
+
+    // =========================================================================
+    // VIEW 4: AI ASSISTANT (INSTANT DARIJA/ARABIZI PARSER + OPTIONAL GEMINI API)
+    // =========================================================================
+    function getSavedGeminiKey() {
+      try { return localStorage.getItem(AI_KEY_STORAGE) || ''; } catch (e) { return ''; }
+    }
+    function saveGeminiKey(k) {
+      try { localStorage.setItem(AI_KEY_STORAGE, (k || '').trim()); } catch (e) {}
+    }
+
+    // Smart local Moroccan Darija / Arabizi / Arabic phone list parser
+    function parsePhoneListSmart(rawText) {
+      const lines = String(rawText || '').split(/\r?\n/);
+      const items = [];
+      let currentGroup = '';
+
+      // Dictionary of common Moroccan phone shop terms (Darija / Arabizi / French)
+      const CONDITION_RULES = [
+        { re: /\bmakhdmatch\b|\bmakhdamach\b|\bma\s*khdamach\b|\bماخداماش\b|\bماخداماتش\b|\bطافية\b|\bميتة\b/gi, ar: 'ماخداماتش (عاطلة)' },
+        { re: /\bfkoka\s*lcd\b|\bmfkoka\s*lcd\b|\blcd\s*fkoka\b/gi, ar: 'مفكوكة LCD' },
+        { re: /\bmhrs\s*dhar\b|\bmharsa\s*dhar\b|\bdhar\s*mhrs\b|\bdhar\s*mhars\b/gi, ar: 'الظهر مهرس' },
+        { re: /\b7amra\s*dhar\b|\bhamra\s*dhar\b/gi, ar: 'حمراء - مشكل الظهر' },
+        { re: /\bzar9a\s*fiha\s*sfora\b|\bzarqa\s*fiha\s*sfora\b/gi, ar: 'زرقاء فيها صفورية' },
+        { re: /\bfiha\s*sfora\b|\bsfora\b|\bsfouriya\b/gi, ar: 'فيها صفورية فالشاشة' },
+        { re: /\bmharsa\b|\bmhars\b|\bmhrs\b|\bcasse\b|\bcassé\b/gi, ar: 'مهرسة' },
+        { re: /\bmkarfsa\b|\bmkrefsa\b|\bmkarfas\b/gi, ar: 'مكرفصة' },
+        { re: /\bfkoka\b|\bmfkoka\b/gi, ar: 'مفكوكة' },
+        { re: /\bdhar\b/gi, ar: 'مشكل الظهر' },
+        { re: /\blcd\b|\becran\b|\bشاشة\b/gi, ar: 'مشكل الشاشة' },
+        { re: /\bzar9a\b|\bzarqa\b/gi, ar: 'زرقاء' },
+        { re: /\b7amra\b|\bhamra\b/gi, ar: 'حمراء' },
+        { re: /\bk7la\b|\bkahla\b/gi, ar: 'كحلاء' },
+        { re: /\bbida\b|\bbayda\b/gi, ar: 'بيضاء' },
+        { re: /\bbatterie\b|\bbattery\b|\bبطارية\b/gi, ar: 'مشكل البطارية' },
+        { re: /\bicloud\b|\bfrp\b|\bcompte\b/gi, ar: 'مقفول حساب' },
+        { re: /\breseau\b|\brizou\b|\bشبكة\b/gi, ar: 'مشكل الشبكة' }
+      ];
+
+      for (const rawLine of lines) {
+        let line = rawLine.replace(/^[\-•*\d]+[\.)\-]\s*/, '').trim();
+        if (!line) continue;
+
+        // Detect section headers like "Sl3a lakhra :" or "سلعة أخرى:"
+        if (/[:：]$/.test(line) || /^(sl3a|sel3a|سلعة|دفعة|السلعة)/i.test(line)) {
+          currentGroup = line.replace(/[:：]+$/, '').trim();
+          continue;
+        }
+
+        // Extract trailing price (number at end of line, optionally followed by dh/mad/درهم)
+        let price = 0;
+        const priceMatch = line.match(/(?:^|\s)(\d{2,6})(?:\s*(?:dh|mad|dhs|درهم|د\.م\.?))?\s*$/i);
+        if (priceMatch) {
+          price = Number(priceMatch[1]) || 0;
+          line = line.slice(0, priceMatch.index).trim();
+        }
+
+        // Extract condition keywords while keeping the clean phone model
+        const foundConditions = [];
+        let modelPart = line;
+        for (const rule of CONDITION_RULES) {
+          if (rule.re.test(modelPart)) {
+            if (!foundConditions.includes(rule.ar)) foundConditions.push(rule.ar);
+            modelPart = modelPart.replace(rule.re, ' ');
+          }
+        }
+
+        modelPart = modelPart.replace(/\s{2,}/g, ' ').replace(/^[,\-\s]+|[,\-\s]+$/g, '').trim();
+        if (!modelPart) continue;
+
+        const conditionParts = [...foundConditions];
+        if (currentGroup) conditionParts.push(currentGroup);
+
+        items.push({
+          model: modelPart,
+          wholesalePrice: price,
+          condition: conditionParts.join(' • '),
+          group: currentGroup
+        });
+      }
+      return items;
+    }
+
+    async function parseWithOptionalGemini(rawText) {
+      const apiKey = getSavedGeminiKey();
+      if (!apiKey) {
+        return { source: 'local', items: parsePhoneListSmart(rawText) };
+      }
+      try {
+        const prompt = `You are a Moroccan smartphone shop assistant. Parse this text into a JSON array of phones.
+Each item MUST have:
+- "model": string (clean phone model name, e.g. "Samsung A17", "Psmart 2019", "Note 10 Redmi", "A34")
+- "wholesalePrice": number (0 if no price mentioned)
+- "condition": string (translate Moroccan Darija/Arabizi faults/colors/notes into clear Arabic, e.g. "مهرسة", "الظهر مهرس", "مفكوكة LCD", "ماخداماتش", plus any section label like "سلعة أخرى")
+Return ONLY valid JSON array, no markdown fences.
+Text:
+${rawText}`;
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
+        const res = await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
+        });
+        if (!res.ok) throw new Error('API Error');
+        const data = await res.json();
+        const txt = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+        const cleaned = txt.replace(/^```json\s*|```$/g, '').trim();
+        const parsed = JSON.parse(cleaned);
+        if (Array.isArray(parsed) && parsed.length > 0) {
+          return {
+            source: 'gemini',
+            items: parsed.map(x => ({
+              model: String(x.model || '').trim(),
+              wholesalePrice: Number(x.wholesalePrice) || 0,
+              condition: String(x.condition || '').trim()
+            })).filter(x => x.model)
+          };
+        }
+      } catch (e) {
+        // Fallback seamlessly to local parser
+      }
+      return { source: 'local', items: parsePhoneListSmart(rawText) };
+    }
+
+    function renderAIAssistantView(container) {
+      const savedKey = getSavedGeminiKey();
+      const totalDraftPrice = aiParsedDraft.reduce((s, it) => s + (Number(it.wholesalePrice) || 0), 0);
+
+      container.innerHTML = `
+        <div class="glass-card rounded-3xl p-5 sm:p-6 space-y-5">
+          <div class="flex flex-wrap items-start justify-between gap-3">
+            <div>
+              <h2 class="text-base sm:text-lg font-black text-slate-900 flex items-center gap-2">
+                <i data-lucide="sparkles" class="w-5 h-5 text-violet-600"></i>
+                تسيير الموقع بالذكاء الاصطناعي (AI Smart Entry)
+              </h2>
+              <p class="text-xs text-slate-500 mt-0.5">لصّق قائمة الهواتف بالدارجة أو الفرونسي أو العربية كيف ما كانت، والذكاء الاصطناعي كيستفهم ويفرق النوع والحالة والثمن ويقيدهم ديريكت!</p>
+            </div>
+            <button id="toggleGeminiKeyBtn" class="btn-soft px-3 py-2 rounded-xl text-xs font-bold text-violet-700 flex items-center gap-1.5">
+              <i data-lucide="key" class="w-3.5 h-3.5"></i>
+              <span>${savedKey ? 'Gemini AI متصل ✓' : 'ربط مفتاح Gemini (اختياري)'}</span>
+            </button>
+          </div>
+
+          <div id="geminiKeyPanel" class="hidden bg-violet-50 border border-violet-200 rounded-2xl p-4 space-y-2.5">
+            <div class="text-xs font-bold text-violet-900">مفتاح Google Gemini API (اختياري — المحلل الذكي المدمج خدام أصلاً بلا مفتاح وبلا أنترنت!)</div>
+            <div class="flex flex-wrap gap-2">
+              <input id="geminiKeyInput" type="password" value="${esc(savedKey)}" placeholder="AIzaSy..." class="input-bright flex-1 min-w-[200px] rounded-xl px-3 py-2 text-xs ltr-num" />
+              <button id="saveGeminiKeyBtn" class="btn-primary px-4 py-2 rounded-xl text-xs font-extrabold">حفظ المفتاح</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-sky-50/80 border border-sky-200 rounded-2xl p-4">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">اسم الزبون *</label>
+              <input id="aiCustName" list="aiCustList" value="${esc(aiDraftCustName)}" placeholder="مثال: أيوب" class="input-bright w-full rounded-xl px-3.5 py-2.5 text-sm font-bold" />
+              <datalist id="aiCustList">${state.customers.map(c => `<option value="${esc(c.name)}"></option>`).join('')}</datalist>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">رقم هاتف الزبون (لواتساب)</label>
+              <input id="aiCustPhone" type="tel" value="${esc(aiDraftCustPhone)}" placeholder="06xxxxxxxx" class="input-bright w-full rounded-xl px-3.5 py-2.5 text-sm ltr-num" />
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <label class="text-xs font-bold text-slate-700">لصّق لائحة الهواتف أو الكوموند هنا:</label>
+              <button type="button" id="aiLoadExampleBtn" class="text-[11px] font-bold text-sky-700 hover:underline">جرب مثال حقيقي (21 هاتف)</button>
+            </div>
+            <textarea id="aiRawTextarea" rows="7" placeholder="مثال:&#10;A17 950&#10;A53 1100&#10;A8 mharsa 350&#10;Psmart 2019 fkoka lcd 350&#10;A34 makhdmatch"
+              class="input-bright w-full rounded-2xl p-4 text-xs sm:text-sm leading-relaxed font-semibold">${esc(aiDraftRawText)}</textarea>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <button type="button" id="aiClearBtn" class="btn-soft px-4 py-2.5 rounded-xl text-xs font-bold text-slate-600">مسح النص</button>
+            <button type="button" id="aiAnalyzeBtn" class="btn-primary px-6 py-3 rounded-xl text-xs font-extrabold flex items-center gap-2">
+              <i data-lucide="wand-2" class="w-4 h-4"></i>
+              <span>تحليل وترتيب الهواتف بالذكاء الاصطناعي</span>
+            </button>
+          </div>
+        </div>
+
+        ${aiParsedDraft.length > 0 ? `
+          <div class="glass-card rounded-3xl p-5 sm:p-6 space-y-4 border-2 border-emerald-300/80">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h3 class="text-sm sm:text-base font-black text-emerald-800 flex items-center gap-2">
+                  <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-600"></i>
+                  تم استخراج وترتيب <span class="ltr-num">${aiParsedDraft.length}</span> هاتف بنجاح!
+                </h3>
+                <p class="text-xs text-slate-500">يمكنك تعديل أي خانة قبل الحفظ، ثم اضغط على "تسجيل الكل فالسيت".</p>
+              </div>
+              <div class="text-left">
+                <div class="text-[11px] text-slate-500">المجموع التقديري</div>
+                <div class="text-base font-black text-sky-700 ltr-num">${fmtMAD(totalDraftPrice)}</div>
+              </div>
+            </div>
+
+            <div class="overflow-x-auto rounded-2xl border border-slate-200 bg-white/90">
+              <table class="w-full text-xs text-right">
+                <thead class="bg-slate-100 text-slate-600 font-extrabold">
+                  <tr>
+                    <th class="p-3">#</th>
+                    <th class="p-3">نوع الهاتف</th>
+                    <th class="p-3">الحالة / الملاحظات المستخرجة</th>
+                    <th class="p-3">الثمن بالجملة (د.م.)</th>
+                    <th class="p-3 text-center">حذف</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-200">
+                  ${aiParsedDraft.map((item, idx) => `
+                    <tr>
+                      <td class="p-2.5 text-slate-400 font-bold ltr-num">${idx + 1}</td>
+                      <td class="p-2"><input data-ai-edit="model" data-idx="${idx}" value="${esc(item.model)}" class="input-bright w-full min-w-[130px] rounded-lg px-2.5 py-1.5 text-xs font-bold" /></td>
+                      <td class="p-2"><input data-ai-edit="condition" data-idx="${idx}" value="${esc(item.condition)}" placeholder="سليم / بدون ملاحظات" class="input-bright w-full min-w-[160px] rounded-lg px-2.5 py-1.5 text-xs" /></td>
+                      <td class="p-2"><input data-ai-edit="wholesalePrice" data-idx="${idx}" type="number" min="0" value="${item.wholesalePrice}" class="input-bright w-24 rounded-lg px-2.5 py-1.5 text-xs font-bold ltr-num" /></td>
+                      <td class="p-2 text-center"><button type="button" data-ai-rm="${idx}" class="text-rose-500 font-black px-2 text-base">×</button></td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-end gap-2.5 pt-2">
+              <button type="button" id="aiDiscardDraftBtn" class="btn-soft px-4 py-2.5 rounded-xl text-xs font-bold">إلغاء المسودة</button>
+              <button type="button" id="aiCommitAllBtn" class="btn-primary px-6 py-3 rounded-xl text-xs font-extrabold flex items-center gap-2">
+                <i data-lucide="save" class="w-4 h-4"></i>
+                <span>تأكيد وتسجيل ${aiParsedDraft.length} هاتف فالسيت ديريكت ✓</span>
+              </button>
+            </div>
+          </div>
+        ` : ''}
+      `;
+
+      const cNameEl = document.getElementById('aiCustName');
+      const cPhoneEl = document.getElementById('aiCustPhone');
+      const rawEl = document.getElementById('aiRawTextarea');
+
+      cNameEl.addEventListener('input', () => { aiDraftCustName = cNameEl.value; });
+      cNameEl.addEventListener('change', () => {
+        const m = state.customers.find(c => c.name.trim().toLowerCase() === cNameEl.value.trim().toLowerCase());
+        if (m && m.phone) { cPhoneEl.value = m.phone; aiDraftCustPhone = m.phone; }
+      });
+      cPhoneEl.addEventListener('input', () => { aiDraftCustPhone = cPhoneEl.value; });
+      rawEl.addEventListener('input', () => { aiDraftRawText = rawEl.value; });
+
+      document.getElementById('toggleGeminiKeyBtn').addEventListener('click', () => {
+        document.getElementById('geminiKeyPanel').classList.toggle('hidden');
+      });
+      document.getElementById('saveGeminiKeyBtn').addEventListener('click', () => {
+        saveGeminiKey(document.getElementById('geminiKeyInput').value);
+        showToast('تم حفظ إعدادات Gemini AI ✓');
+        renderWorkspace();
+      });
+
+      document.getElementById('aiLoadExampleBtn').addEventListener('click', () => {
+        aiDraftCustName = aiDraftCustName || 'أيوب';
+        aiDraftRawText = `A17 950
+A53 1100
+A23 1000
+A53 1100
+S20 fe 1000
+A33 1100
+S20 fe 600
+A55 1700
+
+Sl3a lakhra :
+A20e 400
+A40 500
+J6 400
+A8 mharsa 350
+Psmart 2019 fkoka lcd 350
+Note 13 mkarfsa 900
+A71 900
+Zte 400
+S20 mhrs dhar 900
+Note 10 redmi 800
+Realme zar9a fiha sfora 550
+Oppo 7amra dhar 350
+A34 makhdmatch`;
+        renderWorkspace();
+      });
+
+      document.getElementById('aiClearBtn').addEventListener('click', () => {
+        aiDraftRawText = '';
+        aiParsedDraft = [];
+        renderWorkspace();
+      });
+
+      document.getElementById('aiAnalyzeBtn').addEventListener('click', async () => {
+        const txt = rawEl.value.trim();
+        if (!txt) { showToast('لصّق قائمة الهواتف أولاً قبل التحليل', 'warn'); return; }
+        aiDraftRawText = txt;
+        aiDraftCustName = cNameEl.value.trim();
+        aiDraftCustPhone = cPhoneEl.value.trim();
+
+        const btn = document.getElementById('aiAnalyzeBtn');
+        btn.disabled = true;
+        btn.textContent = 'جاري التحليل والترتيب...';
+
+        const result = await parseWithOptionalGemini(txt);
+        aiParsedDraft = result.items;
+        if (aiParsedDraft.length === 0) {
+          showToast('لم يتم العثور على هواتف في النص. تأكد من كتابة كل هاتف في سطر.', 'error');
+        } else {
+          showToast(`تم ترتيب ${aiParsedDraft.length} هاتف بنجاح (${result.source === 'gemini' ? 'Gemini AI' : 'المحلل الذكي الفوري'}) ✓`);
+        }
+        renderWorkspace();
+      });
+
+      container.querySelectorAll('[data-ai-edit]').forEach(inp => {
+        inp.addEventListener('change', () => {
+          const i = Number(inp.dataset.idx);
+          const field = inp.dataset.aiEdit;
+          if (!aiParsedDraft[i]) return;
+          aiParsedDraft[i][field] = field === 'wholesalePrice' ? (Number(inp.value) || 0) : inp.value.trim();
+        });
+      });
+
+      container.querySelectorAll('[data-ai-rm]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          aiParsedDraft.splice(Number(btn.dataset.aiRm), 1);
+          renderWorkspace();
+        });
+      });
+
+      document.getElementById('aiDiscardDraftBtn')?.addEventListener('click', () => {
+        aiParsedDraft = [];
+        renderWorkspace();
+      });
+
+      document.getElementById('aiCommitAllBtn')?.addEventListener('click', () => {
+        const custName = (document.getElementById('aiCustName').value || '').trim();
+        const custPhone = (document.getElementById('aiCustPhone').value || '').trim();
+        if (!custName) {
+          showToast('اكتب اسم الزبون أولاً باش نقيدو ليه الهواتف!', 'error');
+          document.getElementById('aiCustName').focus();
+          return;
+        }
+        const cust = findOrCreateCustomer(custName, custPhone);
+        const count = aiParsedDraft.length;
+        [...aiParsedDraft].reverse().forEach(it => {
+          state.phones.unshift({
+            id: uid('p'),
+            customerId: cust.id,
+            model: it.model,
+            condition: it.condition || '',
+            wholesalePrice: Number(it.wholesalePrice) || 0,
+            sellingPrice: 0,
+            possession: 'with_me',
+            dealStatus: 'testing',
+            tested: false,
+            createdAt: todayDate(),
+            updatedAt: new Date().toISOString()
+          });
+        });
+
+        saveState();
+        aiParsedDraft = [];
+        aiDraftRawText = '';
+        showToast(`تم تسجيل ${count} هاتف للزبون ${cust.name} بنجاح! ✓`);
         activeTab = 'customers';
         selectedCustomerId = cust.id;
         renderWorkspace();
