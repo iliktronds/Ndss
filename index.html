@@ -6,39 +6,23 @@
   <meta name="theme-color" content="#2563EB" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="Nour Stock Pro" />
-  <title>NOUR STOCK CAPITAL PRO — إدارة المخزون ورأس المال (ثمن الجملة فقط)</title>
+  <title>NOUR STOCK CAPITAL PRO</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            brandBlue: '#2563EB',
-            brandPurple: '#7C3AED',
-            brandGreen: '#10B981',
-            brandOrange: '#F97316',
-          },
-          fontFamily: {
-            sans: ['"Segoe UI"', 'Tahoma', 'Arial', 'system-ui', 'sans-serif'],
-          },
-        }
-      }
-    };
-  </script>
   <style>
     :root {
-      --glass-bg: rgba(255, 255, 255, 0.80);
-      --glass-border: rgba(255, 255, 255, 0.68);
+      --glass-bg: rgba(255, 255, 255, 0.84);
+      --glass-border: rgba(255, 255, 255, 0.72);
       --glass-shadow: 0 12px 32px -8px rgba(37, 99, 235, 0.14), 0 4px 12px -2px rgba(124, 58, 237, 0.08);
     }
     body {
+      font-family: "Segoe UI", Tahoma, Arial, system-ui, sans-serif;
       background:
         radial-gradient(circle at 12% 14%, rgba(37, 99, 235, 0.15) 0%, transparent 40%),
         radial-gradient(circle at 88% 12%, rgba(124, 58, 237, 0.14) 0%, transparent 42%),
         radial-gradient(circle at 80% 85%, rgba(16, 185, 129, 0.12) 0%, transparent 40%),
-        radial-gradient(circle at 15% 88%, rgba(249, 115, 22, 0.12) 0%, transparent 42%),
+        radial-gradient(circle at 15% 88%, rgba(249, 115, 22, 0.11) 0%, transparent 42%),
         linear-gradient(135deg, #f8faff 0%, #f3f6ff 50%, #f8fafc 100%);
       min-height: 100vh;
       overflow-x: hidden;
@@ -49,404 +33,143 @@
       -webkit-backdrop-filter: blur(18px);
       border: 1px solid var(--glass-border);
       box-shadow: var(--glass-shadow);
-      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
     }
-    .glass-3d:hover {
-      transform: translateY(-4px) scale(1.008);
-      box-shadow: 0 22px 44px -12px rgba(37, 99, 235, 0.22), 0 8px 20px -6px rgba(124, 58, 237, 0.14);
-    }
-    .kpi-blue {
-      background: linear-gradient(135deg, #2563EB 0%, #4F46E5 100%);
-      box-shadow: 0 16px 32px -10px rgba(37, 99, 235, 0.45);
-    }
-    .kpi-purple {
-      background: linear-gradient(135deg, #7C3AED 0%, #9333EA 100%);
-      box-shadow: 0 16px 32px -10px rgba(124, 58, 237, 0.45);
-    }
-    .kpi-green {
-      background: linear-gradient(135deg, #059669 0%, #10B981 100%);
-      box-shadow: 0 16px 32px -10px rgba(16, 185, 129, 0.45);
-    }
-    .kpi-orange {
-      background: linear-gradient(135deg, #EA580C 0%, #F97316 100%);
-      box-shadow: 0 16px 32px -10px rgba(249, 115, 22, 0.45);
-    }
-    .fade-in { animation: fadeSlide 0.28s cubic-bezier(0.22, 1, 0.36, 1); }
-    @keyframes fadeSlide {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    .nav-item.active {
+    .kpi-blue { background: linear-gradient(135deg, #2563EB 0%, #4F46E5 100%); box-shadow: 0 14px 28px -10px rgba(37, 99, 235, 0.45); }
+    .kpi-purple { background: linear-gradient(135deg, #7C3AED 0%, #9333EA 100%); box-shadow: 0 14px 28px -10px rgba(124, 58, 237, 0.45); }
+    .kpi-green { background: linear-gradient(135deg, #059669 0%, #10B981 100%); box-shadow: 0 14px 28px -10px rgba(16, 185, 129, 0.45); }
+    .kpi-orange { background: linear-gradient(135deg, #EA580C 0%, #F97316 100%); box-shadow: 0 14px 28px -10px rgba(249, 115, 22, 0.45); }
+    .fade-in { animation: fadeSlide 0.24s ease-out; }
+    @keyframes fadeSlide { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    .tab-btn.active {
       background: linear-gradient(135deg, #2563EB 0%, #7C3AED 100%);
       color: #ffffff;
-      box-shadow: 0 10px 24px -8px rgba(37, 99, 235, 0.55);
+      box-shadow: 0 8px 20px -6px rgba(37, 99, 235, 0.5);
     }
-    .custom-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
-    .custom-scroll::-webkit-scrollbar-track { background: transparent; }
-    .custom-scroll::-webkit-scrollbar-thumb { background: rgba(100, 116, 139, 0.3); border-radius: 999px; }
     @media print {
       .no-print { display: none !important; }
       body { background: #ffffff !important; }
       .glass-card { box-shadow: none !important; border: 1px solid #cbd5e1 !important; backdrop-filter: none !important; }
-      main { margin: 0 !important; padding: 0 !important; width: 100% !important; }
     }
   </style>
 </head>
-<body class="text-slate-800 font-sans antialiased">
+<body class="text-slate-800 antialiased">
 
-  <!-- TOAST CONTAINER -->
+  <!-- TOASTS -->
   <div id="toastContainer" class="fixed top-4 left-4 z-50 flex flex-col gap-2 max-w-sm no-print"></div>
 
-  <!-- LOGIN OVERLAY -->
-  <div id="loginScreen" class="fixed inset-0 z-40 flex items-center justify-center p-4 bg-slate-900/35 backdrop-blur-md">
-    <div class="glass-card w-full max-w-md rounded-3xl p-7 fade-in border border-white/80">
-      <div class="flex items-center justify-between mb-6">
-        <div class="flex items-center gap-3">
-          <div class="w-12 h-12 rounded-2xl kpi-blue flex items-center justify-center text-white font-black text-xl shadow-lg">N</div>
-          <div>
-            <h1 class="text-lg font-extrabold bg-gradient-to-l from-blue-600 to-purple-600 bg-clip-text text-transparent">NOUR STOCK CAPITAL PRO</h1>
-            <p id="loginSubtitle" class="text-xs text-slate-500 font-medium">إدارة المخزون ورأس المال — ثمن الجملة فقط</p>
-          </div>
+  <!-- CODE-ONLY LOGIN SCREEN (NO USERNAME!) -->
+  <div id="loginScreen" class="min-h-screen flex items-center justify-center p-4">
+    <div class="glass-card w-full max-w-sm rounded-3xl p-7 fade-in text-center space-y-6">
+      <div class="flex flex-col items-center gap-3">
+        <div class="w-16 h-16 rounded-3xl kpi-blue text-white flex items-center justify-center font-black text-2xl shadow-lg">
+          <i data-lucide="lock" class="w-8 h-8"></i>
         </div>
-        <button id="loginLangBtn" type="button" class="px-3 py-1.5 rounded-xl bg-white/90 border border-slate-200 text-xs font-bold text-blue-700 hover:bg-blue-50 transition">FR</button>
+        <div>
+          <h1 class="text-xl font-black bg-gradient-to-l from-blue-600 to-purple-600 bg-clip-text text-transparent">
+            NOUR STOCK CAPITAL PRO
+          </h1>
+          <p class="text-xs text-slate-500 font-bold mt-1">أدخل الكود للدخول إلى حسابك</p>
+        </div>
       </div>
 
-      <form id="loginForm" class="space-y-4">
-        <div>
-          <label id="lblUsername" class="block text-xs font-bold text-slate-600 mb-1.5">اسم المستخدم</label>
-          <input id="loginUsername" type="text" required value="admin"
-            class="w-full px-4 py-3 rounded-2xl bg-white/90 border border-slate-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none text-sm font-semibold" />
-        </div>
-        <div>
-          <label id="lblPassword" class="block text-xs font-bold text-slate-600 mb-1.5">كلمة المرور (الكود)</label>
-          <input id="loginPassword" type="password" required value="admin123"
-            class="w-full px-4 py-3 rounded-2xl bg-white/90 border border-slate-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none text-sm font-semibold" />
-        </div>
-        <button id="btnLoginSubmit" type="submit"
-          class="w-full py-3.5 rounded-2xl kpi-blue text-white font-bold text-sm hover:opacity-95 transition flex items-center justify-center gap-2">
-          <i data-lucide="shield-check" class="w-4 h-4"></i>
-          <span id="txtLoginBtn">تسجيل الدخول الآمن</span>
+      <form id="codeLoginForm" class="space-y-4">
+        <input id="accessCodeInput" type="password" inputmode="text" autocomplete="off" required
+          placeholder="••••••"
+          class="w-full px-4 py-4 rounded-2xl bg-white border-2 border-blue-200 focus:border-blue-600 focus:ring-4 focus:ring-blue-100 outline-none text-center text-2xl font-black tracking-widest text-slate-900" />
+        <button type="submit"
+          class="w-full py-3.5 rounded-2xl kpi-blue text-white font-black text-sm hover:opacity-95 transition flex items-center justify-center gap-2">
+          <i data-lucide="log-in" class="w-4 h-4"></i>
+          <span>دخول</span>
         </button>
       </form>
 
-      <div class="mt-5 pt-4 border-t border-slate-200/80">
-        <p id="txtQuickDemo" class="text-[11px] font-bold text-slate-500 mb-2.5 text-center">دخول سريع (المدير يمكنه تغيير الكود من الإعدادات):</p>
-        <div class="grid grid-cols-2 gap-2.5">
-          <button id="demoAdminBtn" type="button" class="px-3 py-2.5 rounded-xl bg-blue-50 hover:bg-blue-100 border border-blue-200 text-blue-700 text-xs font-bold transition">
-            المدير (Admin)
-          </button>
-          <button id="demoStaffBtn" type="button" class="px-3 py-2.5 rounded-xl bg-purple-50 hover:bg-purple-100 border border-purple-200 text-purple-700 text-xs font-bold transition">
-            موظف (بدون المجموع)
-          </button>
-        </div>
+      <div id="loginSyncInfo" class="text-[11px] font-bold text-slate-400">
+        حفظ فالهاتف + مزامنة سحابية آمنة
       </div>
     </div>
   </div>
 
-  <!-- MAIN APP SHELL -->
-  <div id="appShell" class="hidden min-h-screen flex flex-col lg:flex-row">
-
-    <!-- MOBILE HEADER -->
-    <header class="lg:hidden sticky top-0 z-30 glass-card px-4 py-3 flex items-center justify-between border-b border-white/70 no-print">
-      <div class="flex items-center gap-2.5">
-        <button id="mobileMenuBtn" type="button" class="p-2 rounded-xl bg-white/80 border border-slate-200 text-slate-700">
-          <i data-lucide="menu" class="w-5 h-5"></i>
-        </button>
-        <div class="w-8 h-8 rounded-xl kpi-blue text-white flex items-center justify-center font-black text-sm">N</div>
-        <div>
-          <div class="text-sm font-extrabold text-slate-900 leading-tight">NOUR STOCK PRO</div>
-          <div id="mobileSyncBadge" class="text-[10px] font-bold text-emerald-600">محفوظ فالهاتف ✓</div>
+  <!-- MAIN APPLICATION -->
+  <div id="appShell" class="hidden min-h-screen pb-16">
+    <!-- TOP HEADER -->
+    <header class="sticky top-0 z-30 glass-card border-b border-white/80 px-4 sm:px-6 py-3 no-print">
+      <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <div class="w-10 h-10 rounded-2xl kpi-blue text-white flex items-center justify-center font-black text-base shadow">N</div>
+          <div>
+            <div class="flex items-center gap-2">
+              <h1 class="text-sm sm:text-base font-black text-slate-900">NOUR STOCK CAPITAL PRO</h1>
+              <span id="roleBadge" class="px-2 py-0.5 rounded-full text-[10px] font-black bg-blue-100 text-blue-800">المدير</span>
+            </div>
+            <div class="flex items-center gap-2 text-[11px] font-bold mt-0.5">
+              <span class="text-emerald-600">فالهاتف ✓</span>
+              <span class="text-slate-300">•</span>
+              <span id="cloudBadge" class="text-slate-500">النت: غير مربوط</span>
+            </div>
+          </div>
         </div>
-      </div>
-      <div class="flex items-center gap-2">
-        <button id="mobileLangBtn" type="button" class="px-2.5 py-1.5 rounded-xl bg-white border border-slate-200 text-xs font-bold text-blue-700">FR</button>
-        <button id="mobileQuickAddBtn" type="button" class="p-2 rounded-xl kpi-green text-white shadow">
-          <i data-lucide="plus" class="w-5 h-5"></i>
-        </button>
+
+        <div class="flex items-center gap-2">
+          <button id="manualSyncTopBtn" type="button" title="مزامنة الآن" class="hidden px-3 py-2 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-700 text-xs font-extrabold flex items-center gap-1.5 transition">
+            <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+            <span class="hidden sm:inline">مزامنة</span>
+          </button>
+          <button id="logoutBtn" type="button" class="px-3.5 py-2 rounded-xl bg-red-50 hover:bg-red-100 text-red-600 text-xs font-extrabold flex items-center gap-1.5 transition">
+            <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
+            <span>خروج</span>
+          </button>
+        </div>
       </div>
     </header>
 
-    <!-- SIDEBAR -->
-    <aside id="sidebar" class="fixed lg:sticky top-0 right-0 z-30 h-screen w-72 shrink-0 glass-card border-l border-white/70 p-4 flex flex-col justify-between transform translate-x-full lg:translate-x-0 transition-transform duration-300 no-print">
-      <div class="overflow-y-auto custom-scroll space-y-5">
-        <div class="flex items-center justify-between px-1">
-          <div class="flex items-center gap-3">
-            <div class="w-11 h-11 rounded-2xl kpi-blue text-white flex items-center justify-center font-black text-lg shadow-md">N</div>
-            <div>
-              <div class="text-sm font-black bg-gradient-to-l from-blue-700 to-purple-600 bg-clip-text text-transparent">NOUR STOCK PRO</div>
-              <div id="sidebarSub" class="text-[11px] font-bold text-emerald-600 flex items-center gap-1">
-                <span class="w-2 h-2 rounded-full bg-emerald-500 inline-block"></span>
-                <span>ثمن الجملة فقط • MAD</span>
-              </div>
-            </div>
-          </div>
-          <button id="closeSidebarBtn" type="button" class="lg:hidden p-1.5 rounded-lg bg-slate-100 text-slate-600">
-            <i data-lucide="x" class="w-4 h-4"></i>
-          </button>
-        </div>
-
-        <!-- Global Branch Scope Selector -->
-        <div class="p-3 rounded-2xl bg-gradient-to-br from-blue-50/90 to-purple-50/90 border border-blue-100 space-y-2">
-          <label id="lblActiveBranch" class="block text-[11px] font-extrabold text-blue-800">نطاق العرض (الفرع)</label>
-          <select id="globalBranchSelect" class="w-full px-3 py-2 rounded-xl bg-white border border-blue-200 text-xs font-bold text-slate-800 outline-none focus:ring-2 focus:ring-blue-300"></select>
-        </div>
-
-        <!-- Sync Status Card -->
-        <div id="syncStatusCard" class="p-3 rounded-2xl bg-white/85 border border-slate-200/80 text-[11px] space-y-1">
-          <div class="flex items-center justify-between font-extrabold text-emerald-700">
-            <span>الحفظ فالهاتف (Local)</span>
-            <span>✓ مفعل</span>
-          </div>
-          <div id="cloudSyncLine" class="flex items-center justify-between font-bold text-slate-500">
-            <span>المزامنة مع النت (Cloud)</span>
-            <span id="cloudSyncStateText">غير مربوط</span>
-          </div>
-        </div>
-
-        <!-- Navigation -->
-        <nav id="mainNav" class="space-y-1.5">
-          <button type="button" data-view="dashboard" class="nav-item active w-full flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-sm font-bold text-slate-700 hover:bg-white/70 transition">
-            <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
-            <span data-i18n="nav_dashboard">لوحة التحكم</span>
-          </button>
-          <button type="button" data-view="inventory" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-sm font-bold text-slate-700 hover:bg-white/70 transition">
-            <i data-lucide="boxes" class="w-4 h-4"></i>
-            <span data-i18n="nav_inventory">المخزون والدفعات</span>
-          </button>
-          <button type="button" data-view="branches" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-sm font-bold text-slate-700 hover:bg-white/70 transition">
-            <i data-lucide="store" class="w-4 h-4"></i>
-            <span data-i18n="nav_branches">إدارة الفروع</span>
-          </button>
-          <button type="button" data-view="categories" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-sm font-bold text-slate-700 hover:bg-white/70 transition">
-            <i data-lucide="tags" class="w-4 h-4"></i>
-            <span data-i18n="nav_categories">الأنواع والفئات</span>
-          </button>
-          <button type="button" data-view="history" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-sm font-bold text-slate-700 hover:bg-white/70 transition">
-            <i data-lucide="history" class="w-4 h-4"></i>
-            <span data-i18n="nav_history">سجل العمليات</span>
-          </button>
-          <button id="navReportsBtn" type="button" data-view="reports" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-sm font-bold text-slate-700 hover:bg-white/70 transition">
-            <i data-lucide="file-bar-chart-2" class="w-4 h-4"></i>
-            <span data-i18n="nav_reports">التقارير والتصدير</span>
-          </button>
-          <button id="navSettingsBtn" type="button" data-view="settings" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-sm font-bold text-slate-700 hover:bg-white/70 transition">
-            <i data-lucide="shield" class="w-4 h-4"></i>
-            <span data-i18n="nav_settings">الإعدادات، الكود والنت</span>
-          </button>
-        </nav>
-      </div>
-
-      <!-- User Footer -->
-      <div class="pt-3 border-t border-slate-200/80 space-y-2.5">
-        <div class="flex items-center justify-between px-2">
-          <div class="flex items-center gap-2.5 min-w-0">
-            <div id="userAvatar" class="w-9 h-9 rounded-xl kpi-purple text-white flex items-center justify-center font-bold text-xs shrink-0">A</div>
-            <div class="min-w-0">
-              <div id="userDisplayName" class="text-xs font-extrabold text-slate-800 truncate">المدير العام</div>
-              <div id="userRoleBadge" class="text-[10px] font-bold text-purple-600">ADMIN</div>
-            </div>
-          </div>
-          <button id="logoutBtn" type="button" title="تسجيل الخروج" class="p-2 rounded-xl bg-red-50 hover:bg-red-100 text-red-600 transition">
-            <i data-lucide="log-out" class="w-4 h-4"></i>
-          </button>
-        </div>
-        <button id="desktopLangBtn" type="button" class="w-full py-2 rounded-xl bg-white/90 border border-slate-200 text-xs font-bold text-blue-700 hover:bg-blue-50 transition">
-          Français / العربية
+    <!-- MAIN BODY -->
+    <main class="max-w-5xl mx-auto p-4 sm:p-6 space-y-5">
+      <!-- ADMIN NAVIGATION TABS (HIDDEN FOR STAFF) -->
+      <div id="adminNavTabs" class="hidden flex flex-wrap gap-2 no-print">
+        <button type="button" data-tab="work" class="tab-btn active px-4 py-2.5 rounded-2xl bg-white/80 text-slate-700 text-xs sm:text-sm font-black flex items-center gap-2 transition">
+          <i data-lucide="plus-circle" class="w-4 h-4"></i>
+          <span>الفروع والإدخال</span>
+        </button>
+        <button type="button" data-tab="report" class="tab-btn px-4 py-2.5 rounded-2xl bg-white/80 text-slate-700 text-xs sm:text-sm font-black flex items-center gap-2 transition">
+          <i data-lucide="file-text" class="w-4 h-4"></i>
+          <span>التقرير الكامل & Excel</span>
+        </button>
+        <button type="button" data-tab="settings" class="tab-btn px-4 py-2.5 rounded-2xl bg-white/80 text-slate-700 text-xs sm:text-sm font-black flex items-center gap-2 transition">
+          <i data-lucide="settings" class="w-4 h-4"></i>
+          <span>الكود، المزامنة والنسخ الاحتياطي</span>
         </button>
       </div>
-    </aside>
 
-    <!-- SIDEBAR BACKDROP ON MOBILE -->
-    <div id="sidebarBackdrop" class="hidden fixed inset-0 z-20 bg-slate-900/30 lg:hidden no-print"></div>
-
-    <!-- MAIN CONTENT AREA -->
-    <main class="flex-1 min-w-0 p-4 sm:p-6 lg:p-8 space-y-6 pb-24 lg:pb-10">
-      <div class="flex flex-wrap items-center justify-between gap-3 no-print">
-        <div>
-          <div class="flex items-center gap-2 flex-wrap">
-            <h2 id="pageTitle" class="text-xl sm:text-2xl font-black text-slate-900">لوحة التحكم الرئيسية</h2>
-            <span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-extrabold border border-emerald-200" data-i18n="wholesale_only_badge">
-              تقييم بثمن الجملة فقط (MAD / DH)
-            </span>
-          </div>
-          <p id="pageSubtitle" class="text-xs sm:text-sm text-slate-500 mt-0.5">تسجيل سريع وحفظ فوري في الهاتف وعلى الإنترنت</p>
-        </div>
-        <div class="flex items-center gap-2 flex-wrap">
-          <button id="openAddBatchBtn" type="button" class="px-4 py-2.5 rounded-2xl kpi-blue text-white text-xs sm:text-sm font-bold flex items-center gap-2 hover:opacity-95 transition">
-            <i data-lucide="plus-circle" class="w-4 h-4"></i>
-            <span data-i18n="btn_add_stock">إضافة سلعة بسرعة</span>
-          </button>
-          <button id="openTransferBtn" type="button" class="px-4 py-2.5 rounded-2xl kpi-purple text-white text-xs sm:text-sm font-bold flex items-center gap-2 hover:opacity-95 transition">
-            <i data-lucide="arrow-left-right" class="w-4 h-4"></i>
-            <span data-i18n="btn_transfer">نقل بين الفروع</span>
-          </button>
-        </div>
-      </div>
-
-      <!-- DYNAMIC VIEW CONTAINER -->
-      <div id="viewContainer" class="space-y-6 fade-in"></div>
+      <!-- DYNAMIC CONTENT -->
+      <div id="mainContent" class="space-y-5 fade-in"></div>
     </main>
   </div>
 
-  <!-- MOBILE FLOATING QUICK ADD BUTTON -->
-  <button id="fabQuickAdd" type="button" class="hidden lg:hidden fixed bottom-5 left-5 z-30 w-14 h-14 rounded-2xl kpi-green text-white shadow-xl flex items-center justify-center no-print">
-    <i data-lucide="plus" class="w-7 h-7"></i>
-  </button>
-
-  <!-- MODAL: FAST ADD / EDIT STOCK BATCH (NO MANDATORY EXTRA FIELDS!) -->
-  <div id="batchModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/45 backdrop-blur-sm no-print">
-    <div class="glass-card bg-white/95 w-full max-w-lg rounded-3xl p-6 fade-in max-h-[92vh] overflow-y-auto custom-scroll">
-      <div class="flex items-center justify-between mb-4">
-        <h3 id="batchModalTitle" class="text-lg font-black text-slate-900">تسجيل سريع: النوع + الثمن + العدد</h3>
-        <button id="closeBatchModalBtn" type="button" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600">
-          <i data-lucide="x" class="w-4 h-4"></i>
-        </button>
+  <!-- MODAL: EDIT ENTRY (ADMIN ONLY) -->
+  <div id="editEntryModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/45 backdrop-blur-sm no-print">
+    <div class="glass-card bg-white w-full max-w-sm rounded-3xl p-6 fade-in space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-black text-slate-900">تعديل السجل</h3>
+        <button id="closeEditEntryBtn" type="button" class="p-1.5 rounded-xl bg-slate-100 text-slate-600"><i data-lucide="x" class="w-4 h-4"></i></button>
       </div>
-      <div class="mb-4 p-3 rounded-2xl bg-blue-50 border border-blue-200 text-xs text-blue-800 font-semibold" data-i18n="batch_hint">
-        سجّل بسرعة: اختر الفرع (أو أنشئ فرعاً جديداً)، اختر النوع، ثم اكتب ثمن الجملة والعدد فقط. باقي الخانات اختيارية!
-      </div>
-      <form id="batchForm" class="space-y-3.5">
-        <input type="hidden" id="batchEditId" value="" />
-
-        <!-- Branch + Inline Quick New Branch -->
+      <form id="editEntryForm" class="space-y-3">
+        <input type="hidden" id="editEntryId" />
         <div>
-          <div class="flex items-center justify-between mb-1">
-            <label class="text-xs font-bold text-slate-600" data-i18n="field_branch">الفرع</label>
-            <button id="toggleInlineBranchBtn" type="button" class="text-[11px] font-black text-blue-700 hover:underline">+ فرع جديد هنا</button>
-          </div>
-          <select id="batchBranch" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 focus:border-blue-500 outline-none text-sm font-bold"></select>
-          <div id="inlineNewBranchBox" class="hidden mt-2 flex gap-2">
-            <input id="inlineNewBranchInput" type="text" placeholder="اكتب اسم الفرع الجديد..." class="flex-1 px-3 py-2 rounded-xl bg-blue-50/60 border border-blue-300 text-xs font-bold outline-none" />
-            <button id="saveInlineBranchBtn" type="button" class="px-3.5 py-2 rounded-xl kpi-blue text-white text-xs font-bold">إضافة</button>
-          </div>
-        </div>
-
-        <!-- Category / Type + Inline Quick New Type -->
-        <div>
-          <div class="flex items-center justify-between mb-1">
-            <label class="text-xs font-bold text-slate-600" data-i18n="field_category">النوع / الفئة (مثلاً: أفشورات)</label>
-            <button id="toggleInlineCatBtn" type="button" class="text-[11px] font-black text-purple-700 hover:underline">+ نوع جديد</button>
-          </div>
-          <select id="batchCategory" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 focus:border-blue-500 outline-none text-sm font-bold"></select>
-          <div id="inlineNewCatBox" class="hidden mt-2 flex gap-2">
-            <input id="inlineNewCatInput" type="text" placeholder="اكتب اسم النوع الجديد..." class="flex-1 px-3 py-2 rounded-xl bg-purple-50/60 border border-purple-300 text-xs font-bold outline-none" />
-            <button id="saveInlineCatBtn" type="button" class="px-3.5 py-2 rounded-xl kpi-purple text-white text-xs font-bold">إضافة</button>
-          </div>
-        </div>
-
-        <!-- Price & Qty (Main core inputs) -->
-        <div class="grid grid-cols-2 gap-3">
-          <div>
-            <label class="block text-xs font-bold text-slate-600 mb-1" data-i18n="field_wholesale">ثمن الجملة (DH)</label>
-            <input id="batchPrice" type="number" min="0" step="0.01" placeholder="100"
-              class="w-full px-3.5 py-3 rounded-xl bg-white border-2 border-blue-200 focus:border-blue-500 outline-none text-base font-black text-blue-800" />
-          </div>
-          <div>
-            <label class="block text-xs font-bold text-slate-600 mb-1" data-i18n="field_qty">العدد (الكمية)</label>
-            <input id="batchQty" type="number" min="1" step="1" placeholder="10"
-              class="w-full px-3.5 py-3 rounded-xl bg-white border-2 border-emerald-200 focus:border-emerald-500 outline-none text-base font-black text-emerald-800" />
-          </div>
-        </div>
-
-        <!-- Admin-Only Live Total Box -->
-        <div id="batchLiveTotalRow" class="p-3.5 rounded-2xl bg-gradient-to-l from-emerald-50 to-blue-50 border border-emerald-200 flex items-center justify-between">
-          <span class="text-xs font-extrabold text-slate-700" data-i18n="auto_total_label">مجموع قيمة الدفعة (للمدير فقط):</span>
-          <span id="batchLiveTotal" class="text-lg font-black text-emerald-700">1,000 DH</span>
-        </div>
-
-        <!-- Optional Details (NOT required!) -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
-          <div>
-            <label class="block text-xs font-bold text-slate-500 mb-1" data-i18n="field_item_name">اسم تفصيلي (اختياري)</label>
-            <input id="batchName" type="text" placeholder="اتركه فارغاً ليأخذ اسم النوع"
-              class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-blue-500 outline-none text-xs font-semibold" />
-          </div>
-          <div>
-            <label class="block text-xs font-bold text-slate-500 mb-1" data-i18n="field_notes">ملاحظة (اختياري)</label>
-            <input id="batchNotes" type="text" placeholder="اختياري..."
-              class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-blue-500 outline-none text-xs" />
-          </div>
-        </div>
-
-        <input id="batchMinStock" type="hidden" value="5" />
-
-        <div class="flex items-center justify-end gap-2 pt-2">
-          <button id="cancelBatchModalBtn" type="button" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold" data-i18n="btn_cancel">إلغاء</button>
-          <button type="submit" class="px-6 py-2.5 rounded-xl kpi-blue text-white text-xs font-bold flex items-center gap-1.5">
-            <i data-lucide="save" class="w-4 h-4"></i>
-            <span data-i18n="btn_save">حفظ الآن</span>
-          </button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- MODAL: STOCK IN / OUT -->
-  <div id="movementModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/45 backdrop-blur-sm no-print">
-    <div class="glass-card bg-white/95 w-full max-w-md rounded-3xl p-6 fade-in">
-      <div class="flex items-center justify-between mb-4">
-        <h3 id="movementModalTitle" class="text-lg font-black text-slate-900">حركة المخزون</h3>
-        <button id="closeMovementModalBtn" type="button" class="p-2 rounded-xl bg-slate-100 text-slate-600"><i data-lucide="x" class="w-4 h-4"></i></button>
-      </div>
-      <div id="movementBatchInfo" class="p-3 rounded-2xl bg-slate-50 border border-slate-200 text-xs space-y-1 mb-4"></div>
-      <form id="movementForm" class="space-y-3.5">
-        <input type="hidden" id="movementBatchId" />
-        <input type="hidden" id="movementType" />
-        <div>
-          <label class="block text-xs font-bold text-slate-600 mb-1" data-i18n="field_move_qty">الكمية</label>
-          <input id="movementQty" type="number" min="1" step="1" required value="1"
-            class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 focus:border-blue-500 outline-none text-sm font-bold" />
+          <label class="block text-xs font-bold text-slate-600 mb-1">ثمن الجملة / النوع (DH)</label>
+          <input id="editEntryPrice" type="number" min="0" step="0.01" required class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-blue-200 text-sm font-black text-blue-800" />
         </div>
         <div>
-          <label class="block text-xs font-bold text-slate-600 mb-1" data-i18n="field_notes">ملاحظة (اختياري)</label>
-          <input id="movementNote" type="text" placeholder="اختياري..."
-            class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 focus:border-blue-500 outline-none text-sm" />
+          <label class="block text-xs font-bold text-slate-600 mb-1">العدد</label>
+          <input id="editEntryQty" type="number" min="1" step="1" required class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-emerald-200 text-sm font-black text-emerald-800" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1">ملاحظة (اختياري)</label>
+          <input id="editEntryNote" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-xs font-semibold" />
         </div>
         <div class="flex justify-end gap-2 pt-2">
-          <button id="cancelMovementModalBtn" type="button" class="px-4 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold" data-i18n="btn_cancel">إلغاء</button>
-          <button type="submit" id="movementSubmitBtn" class="px-5 py-2.5 rounded-xl kpi-green text-white text-xs font-bold">تأكيد</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- MODAL: TRANSFER BETWEEN BRANCHES -->
-  <div id="transferModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/45 backdrop-blur-sm no-print">
-    <div class="glass-card bg-white/95 w-full max-w-lg rounded-3xl p-6 fade-in">
-      <div class="flex items-center justify-between mb-4">
-        <h3 class="text-lg font-black text-slate-900" data-i18n="transfer_title">نقل سلعة بين الفروع</h3>
-        <button id="closeTransferModalBtn" type="button" class="p-2 rounded-xl bg-slate-100 text-slate-600"><i data-lucide="x" class="w-4 h-4"></i></button>
-      </div>
-      <div class="mb-4 p-3 rounded-2xl bg-purple-50 border border-purple-200 text-xs text-purple-900 font-semibold" data-i18n="transfer_zero_impact">
-        نقل السلع بين الفروع لا يُحسب كشراء جديد ولا يغير إجمالي رأس المال العام.
-      </div>
-      <form id="transferForm" class="space-y-3.5">
-        <div>
-          <label class="block text-xs font-bold text-slate-600 mb-1" data-i18n="field_source_batch">اختر الدفعة والفرع المصدر</label>
-          <select id="transferBatchSelect" required class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-xs font-bold"></select>
-        </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div>
-            <label class="block text-xs font-bold text-slate-600 mb-1" data-i18n="field_dest_branch">الفرع المستلم</label>
-            <select id="transferDestBranch" required class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-sm font-bold"></select>
-          </div>
-          <div>
-            <label class="block text-xs font-bold text-slate-600 mb-1" data-i18n="field_transfer_qty">الكمية المنقولة</label>
-            <input id="transferQty" type="number" min="1" step="1" required value="1"
-              class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-sm font-bold" />
-          </div>
-        </div>
-        <div>
-          <label class="block text-xs font-bold text-slate-600 mb-1" data-i18n="field_notes">ملاحظة (اختياري)</label>
-          <input id="transferNote" type="text" placeholder="اختياري..." class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-sm" />
-        </div>
-        <div id="transferSummaryBox" class="p-3 rounded-2xl bg-slate-50 border border-slate-200 text-xs font-bold text-slate-700 flex items-center justify-between">
-          <span>قيمة المخزون المنقول:</span>
-          <span id="transferValuePreview" class="text-purple-700 font-black">0 DH</span>
-        </div>
-        <div class="flex justify-end gap-2 pt-2">
-          <button id="cancelTransferModalBtn" type="button" class="px-4 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold" data-i18n="btn_cancel">إلغاء</button>
-          <button type="submit" class="px-5 py-2.5 rounded-xl kpi-purple text-white text-xs font-bold" data-i18n="btn_confirm_transfer">تنفيذ النقل الآمن</button>
+          <button id="cancelEditEntryBtn" type="button" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">إلغاء</button>
+          <button type="submit" class="px-5 py-2 rounded-xl kpi-blue text-white text-xs font-bold">حفظ التعديل</button>
         </div>
       </form>
     </div>
@@ -454,14 +177,14 @@
 
   <!-- MODAL: CONFIRM ACTION -->
   <div id="confirmModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm no-print">
-    <div class="glass-card bg-white w-full max-w-sm rounded-3xl p-6 fade-in">
-      <div class="flex items-center gap-3 mb-3">
+    <div class="glass-card bg-white w-full max-w-sm rounded-3xl p-6 fade-in space-y-4">
+      <div class="flex items-center gap-3">
         <div class="w-10 h-10 rounded-2xl bg-red-100 text-red-600 flex items-center justify-center shrink-0">
           <i data-lucide="alert-triangle" class="w-5 h-5"></i>
         </div>
         <h3 id="confirmTitle" class="text-base font-black text-slate-900">تأكيد</h3>
       </div>
-      <p id="confirmMessage" class="text-xs text-slate-600 leading-relaxed mb-5"></p>
+      <p id="confirmMessage" class="text-xs text-slate-600 leading-relaxed"></p>
       <div class="flex justify-end gap-2">
         <button id="confirmCancelBtn" type="button" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">إلغاء</button>
         <button id="confirmOkBtn" type="button" class="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-bold">تأكيد</button>
@@ -475,1660 +198,880 @@
 (function() {
   'use strict';
 
-  const STORAGE_KEY = 'nour_stock_capital_pro_v2';
+  const STORAGE_KEY = 'nour_stock_capital_clean_v3';
 
-  // =================== TRANSLATIONS ===================
-  const I18N = {
-    ar: {
-      dir: 'rtl',
-      nav_dashboard: 'لوحة التحكم',
-      nav_inventory: 'المخزون والدفعات',
-      nav_branches: 'إدارة الفروع',
-      nav_categories: 'الأنواع والفئات',
-      nav_history: 'سجل العمليات',
-      nav_reports: 'التقارير والتصدير',
-      nav_settings: 'الإعدادات، الكود والنت',
-      all_branches: 'جميع الفروع (التقرير الشامل)',
-      wholesale_only_badge: 'تقييم بثمن الجملة فقط (MAD / DH)',
-      btn_add_stock: 'إضافة سلعة بسرعة',
-      btn_transfer: 'نقل بين الفروع',
-      kpi_capital: 'إجمالي رأس المال (ثمن الجملة)',
-      kpi_pieces: 'إجمالي عدد القطع',
-      kpi_batches: 'عدد الدفعات / الأصناف',
-      kpi_alerts: 'تنبيهات انخفاض المخزون',
-      branch_breakdown: 'الفروع (اضغط للدخول)',
-      chart_cat_dist: 'توزيع رأس المال حسب الفئات',
-      chart_branch_cmp: 'مقارنة رأس المال بين الفروع',
-      top_categories: 'أكثر الفئات من حيث القيمة',
-      latest_batches: 'آخر الدفعات المضافة',
-      search_placeholder: 'ابحث بالنوع أو الاسم...',
-      filter_category: 'كل الأنواع',
-      filter_low_stock: 'نقص المخزون فقط',
-      toggle_grouped: 'عرض متوسط ثمن الجملة المرجّح',
-      col_item: 'السلعة / النوع',
-      col_cat: 'الفئة',
-      col_branch: 'الفرع',
-      col_qty: 'العدد',
-      col_price: 'ثمن الجملة',
-      col_total: 'المجموع (DH)',
-      col_actions: 'العمليات',
-      btn_in: 'دخول',
-      btn_out: 'خروج',
-      btn_edit: 'تعديل',
-      btn_delete: 'حذف',
-      btn_cancel: 'إلغاء',
-      btn_save: 'حفظ الآن',
-      btn_confirm_transfer: 'تنفيذ النقل الآمن',
-      batch_hint: 'سجّل بسرعة: اختر الفرع (أو أنشئ فرعاً جديداً)، اختر النوع، ثم اكتب ثمن الجملة والعدد فقط. باقي الخانات اختيارية!',
-      transfer_zero_impact: 'نقل السلع بين الفروع لا يُحسب كشراء جديد ولا يغير إجمالي رأس المال العام.',
-      transfer_title: 'نقل سلعة بين الفروع',
-      field_item_name: 'اسم تفصيلي (اختياري)',
-      field_category: 'النوع / الفئة (مثلاً: أفشورات)',
-      field_branch: 'الفرع',
-      field_qty: 'العدد (الكمية)',
-      field_wholesale: 'ثمن الجملة (DH)',
-      auto_total_label: 'مجموع قيمة الدفعة (للمدير فقط):',
-      field_notes: 'ملاحظة (اختياري)',
-      field_move_qty: 'الكمية',
-      field_source_batch: 'اختر الدفعة والفرع المصدر',
-      field_dest_branch: 'الفرع المستلم',
-      field_transfer_qty: 'الكمية المنقولة',
-      admin_only_err: 'صلاحيات غير كافية: هذا الإجراء مخصص للمدير (Admin) فقط.',
-      login_err: 'اسم المستخدم أو الكود غير صحيح.',
-      currency: 'DH'
-    },
-    fr: {
-      dir: 'ltr',
-      nav_dashboard: 'Tableau de bord',
-      nav_inventory: 'Stock & Lots',
-      nav_branches: 'Branches',
-      nav_categories: 'Types & Catégories',
-      nav_history: 'Historique',
-      nav_reports: 'Rapports & Export',
-      nav_settings: 'Paramètres, Code & Cloud',
-      all_branches: 'Toutes les branches',
-      wholesale_only_badge: 'Prix de Gros Uniquement (MAD / DH)',
-      btn_add_stock: 'Ajout Rapide',
-      btn_transfer: 'Transfert',
-      kpi_capital: 'Capital Total (Gros)',
-      kpi_pieces: 'Total Pièces',
-      kpi_batches: 'Nombre de Lots',
-      kpi_alerts: 'Alertes Stock Bas',
-      branch_breakdown: 'Branches (Cliquer pour ouvrir)',
-      chart_cat_dist: 'Capital par Catégorie',
-      chart_branch_cmp: 'Comparaison Branches',
-      top_categories: 'Top Catégories par Valeur',
-      latest_batches: 'Derniers Ajouts',
-      search_placeholder: 'Rechercher...',
-      filter_category: 'Tous les types',
-      filter_low_stock: 'Stock bas uniquement',
-      toggle_grouped: 'Afficher Prix Moyen Pondéré',
-      col_item: 'Article / Type',
-      col_cat: 'Catégorie',
-      col_branch: 'Branche',
-      col_qty: 'Qté',
-      col_price: 'Prix Gros',
-      col_total: 'Total (DH)',
-      col_actions: 'Actions',
-      btn_in: 'Entrée',
-      btn_out: 'Sortie',
-      btn_edit: 'Modifier',
-      btn_delete: 'Supprimer',
-      btn_cancel: 'Annuler',
-      btn_save: 'Enregistrer',
-      btn_confirm_transfer: 'Confirmer le transfert',
-      batch_hint: 'Saisie rapide : Branche + Type + Prix Gros + Quantité. Les autres champs sont optionnels !',
-      transfer_zero_impact: 'Le transfert entre branches n\'ajoute aucun achat (Impact Capital = 0 DH).',
-      transfer_title: 'Transfert entre Branches',
-      field_item_name: 'Nom détaillé (optionnel)',
-      field_category: 'Type / Catégorie',
-      field_branch: 'Branche',
-      field_qty: 'Quantité',
-      field_wholesale: 'Prix de Gros (DH)',
-      auto_total_label: 'Total du lot (Admin uniquement) :',
-      field_notes: 'Note (optionnel)',
-      field_move_qty: 'Quantité',
-      field_source_batch: 'Lot source',
-      field_dest_branch: 'Branche destination',
-      field_transfer_qty: 'Quantité à transférer',
-      admin_only_err: 'Accès refusé : Réservé à l\'Administrateur.',
-      login_err: 'Identifiant ou code incorrect.',
-      currency: 'DH'
-    }
-  };
-
-  function getDefaultState() {
-    const now = new Date();
-    const daysAgo = (d) => new Date(now.getTime() - d * 86400000).toISOString();
+  function createEmptyState() {
     return {
-      lang: 'ar',
-      activeBranchId: 'ALL',
-      activeView: 'dashboard',
-      activeReportTab: 'branch',
-      showGroupedAvg: false,
-      cloudConfig: {
+      updatedAt: new Date().toISOString(),
+      codes: {
+        admin: '9999',
+        staff: '1111'
+      },
+      cloud: {
         url: '',
+        roomKey: 'nour_main',
         autoSync: true,
         lastSyncAt: null
       },
-      filters: { search: '', categoryId: 'ALL', minPrice: '', maxPrice: '', lowOnly: false },
-      users: [
-        { id: 'u1', username: 'admin', password: 'admin123', fullName: 'نور الدين (المدير)', role: 'ADMIN' },
-        { id: 'u2', username: 'staff', password: 'staff123', fullName: 'موظف المحل', role: 'STAFF' }
-      ],
-      branches: [
-        { id: 'b1', name: 'الفرع الرئيسي', location: 'البروج', manager: 'نور الدين', color: '#2563EB' },
-        { id: 'b2', name: 'الفرع الثاني', location: 'سطات', manager: 'يوسف', color: '#7C3AED' },
-        { id: 'b3', name: 'الفرع الثالث', location: 'السوق', manager: 'كريم', color: '#10B981' }
-      ],
-      categories: [
-        { id: 'c2', name: 'أفشورات', color: '#7C3AED' },
-        { id: 'c1', name: 'شاشات', color: '#2563EB' },
-        { id: 'c3', name: 'شارجورات', color: '#10B981' },
-        { id: 'c4', name: 'كابلات', color: '#F97316' },
-        { id: 'c5', name: 'بطاريات', color: '#0EA5E9' },
-        { id: 'c6', name: 'كونكتورات', color: '#EC4899' },
-        { id: 'c7', name: 'سماعات', color: '#8B5CF6' },
-        { id: 'c8', name: 'حماية', color: '#14B8A6' },
-        { id: 'c9', name: 'قطع الغيار', color: '#F59E0B' },
-        { id: 'c10', name: 'سلع أخرى', color: '#64748B' }
-      ],
-      batches: [
-        { id: 'st1', name: 'أفشورات', categoryId: 'c2', branchId: 'b1', quantity: 10, wholesalePrice: 120, minStock: 5, notes: 'دفعة 1', createdAt: daysAgo(5) },
-        { id: 'st2', name: 'أفشورات', categoryId: 'c2', branchId: 'b1', quantity: 15, wholesalePrice: 140, minStock: 5, notes: 'دفعة 2', createdAt: daysAgo(4) },
-        { id: 'st3', name: 'أفشورات', categoryId: 'c2', branchId: 'b1', quantity: 50, wholesalePrice: 160, minStock: 10, notes: 'دفعة 3', createdAt: daysAgo(3) },
-        { id: 'st4', name: 'شارجورات', categoryId: 'c3', branchId: 'b1', quantity: 50, wholesalePrice: 50, minStock: 10, notes: '', createdAt: daysAgo(2) },
-        { id: 'st5', name: 'كابلات', categoryId: 'c4', branchId: 'b1', quantity: 40, wholesalePrice: 10, minStock: 15, notes: '', createdAt: daysAgo(2) },
-        { id: 'st6', name: 'أفشورات', categoryId: 'c2', branchId: 'b2', quantity: 20, wholesalePrice: 140, minStock: 5, notes: '', createdAt: daysAgo(1) },
-        { id: 'st7', name: 'شاشات', categoryId: 'c1', branchId: 'b3', quantity: 18, wholesalePrice: 195, minStock: 5, notes: '', createdAt: daysAgo(1) }
-      ],
-      history: [
-        { id: 'h1', date: daysAgo(5), user: 'admin', type: 'ADD', branchId: 'b1', itemName: 'أفشورات', qtyDelta: 10, wholesalePrice: 120, capitalDelta: 1200, note: 'دفعة 1' },
-        { id: 'h2', date: daysAgo(4), user: 'admin', type: 'ADD', branchId: 'b1', itemName: 'أفشورات', qtyDelta: 15, wholesalePrice: 140, capitalDelta: 2100, note: 'دفعة 2' },
-        { id: 'h3', date: daysAgo(3), user: 'admin', type: 'ADD', branchId: 'b1', itemName: 'أفشورات', qtyDelta: 50, wholesalePrice: 160, capitalDelta: 8000, note: 'دفعة 3' }
-      ]
+      branches: [], // Starts 100% empty as requested!
+      entries: []   // { id, branchId, price, qty, note, by, createdAt }
     };
   }
 
   let state = loadState();
-  let currentUser = null;
-  let charts = {};
-  let pendingConfirmAction = null;
-  let syncStatus = 'idle'; // idle | syncing | synced | error
+  let currentRole = null; // 'ADMIN' | 'STAFF'
+  let activeTab = 'work'; // 'work' | 'report' | 'settings'
+  let selectedBranchId = '';
+  let syncState = 'idle'; // idle | syncing | synced | offline
+  let syncIntervalId = null;
+  let pendingConfirm = null;
 
   function loadState() {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (raw) {
-        const parsed = JSON.parse(raw);
-        if (parsed && Array.isArray(parsed.branches) && Array.isArray(parsed.batches)) {
-          if (!parsed.cloudConfig) parsed.cloudConfig = { url: '', autoSync: true, lastSyncAt: null };
-          return parsed;
+        const p = JSON.parse(raw);
+        if (p && p.codes && Array.isArray(p.branches) && Array.isArray(p.entries)) {
+          if (!p.cloud) p.cloud = { url: '', roomKey: 'nour_main', autoSync: true, lastSyncAt: null };
+          return p;
         }
       }
     } catch (e) {}
-    return getDefaultState();
+    return createEmptyState();
   }
 
-  function saveState(triggerCloud = true) {
+  function saveState(shouldSyncCloud = true) {
+    state.updatedAt = new Date().toISOString();
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     } catch (e) {}
-    updateSyncIndicators();
-    if (triggerCloud && state.cloudConfig && state.cloudConfig.url && state.cloudConfig.autoSync) {
-      pushToCloud(true);
+    updateCloudBadge();
+    if (shouldSyncCloud && getCloudEndpoint() && state.cloud.autoSync) {
+      pushCloud(true);
     }
   }
 
-  // =================== CLOUD SYNC (FIREBASE REALTIME DB REST HTTPS) ===================
-  function normalizeCloudUrl(url) {
-    const u = (url || '').trim();
-    if (!u || !u.startsWith('https://')) return '';
-    if (u.endsWith('.json')) return u;
-    return u.replace(/\/+$/, '') + '/nour_stock_capital.json';
+  // =================== FAST RELIABLE CLOUD SYNC ===================
+  function getCloudEndpoint() {
+    const rawUrl = (state.cloud && state.cloud.url || '').trim();
+    if (!rawUrl || !rawUrl.startsWith('https://')) return '';
+    if (rawUrl.endsWith('.json')) return rawUrl;
+    const key = ((state.cloud && state.cloud.roomKey) || 'nour_main').replace(/[^a-zA-Z0-9_-]/g, '') || 'nour_main';
+    return rawUrl.replace(/\/+$/, '') + '/' + key + '.json';
   }
 
-  async function pushToCloud(silent = false) {
-    const endpoint = normalizeCloudUrl(state.cloudConfig && state.cloudConfig.url);
+  async function pushCloud(silent = false) {
+    const endpoint = getCloudEndpoint();
     if (!endpoint) {
-      if (!silent) showToast('أدخل رابط قاعدة بيانات Firebase HTTPS أولاً', 'warning');
-      return;
+      if (!silent) showToast('أدخل رابط Firebase Realtime Database أولاً في الإعدادات', 'warning');
+      return false;
     }
-    syncStatus = 'syncing';
-    updateSyncIndicators();
+    syncState = 'syncing';
+    updateCloudBadge();
     try {
       const res = await fetch(endpoint, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          updatedAt: new Date().toISOString(),
-          users: state.users,
+          updatedAt: state.updatedAt,
+          codes: state.codes,
           branches: state.branches,
-          categories: state.categories,
-          batches: state.batches,
-          history: state.history
+          entries: state.entries
         })
       });
       if (!res.ok) throw new Error('HTTP ' + res.status);
-      state.cloudConfig.lastSyncAt = new Date().toISOString();
-      syncStatus = 'synced';
+      state.cloud.lastSyncAt = new Date().toISOString();
+      syncState = 'synced';
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
-      updateSyncIndicators();
-      if (!silent) showToast('تم الحفظ والمزامنة على الإنترنت بنجاح ☁️', 'success');
-    } catch (err) {
-      syncStatus = 'error';
-      updateSyncIndicators();
-      if (!silent) showToast('تعذر الاتصال بالإنترنت، البيانات محفوظة بأمان في الهاتف', 'warning');
+      updateCloudBadge();
+      if (!silent) showToast('تمت المزامنة والرفع للإنترنت بنجاح ☁️', 'success');
+      return true;
+    } catch (e) {
+      syncState = 'offline';
+      updateCloudBadge();
+      if (!silent) showToast('لا يوجد اتصال بالنت — البيانات محفوظة فالهاتف بأمان', 'warning');
+      return false;
     }
   }
 
-  async function pullFromCloud(silent = false) {
-    const endpoint = normalizeCloudUrl(state.cloudConfig && state.cloudConfig.url);
+  async function pullCloud(silent = false, forceReplace = false) {
+    const endpoint = getCloudEndpoint();
     if (!endpoint) {
-      if (!silent) showToast('أدخل رابط قاعدة بيانات Firebase HTTPS أولاً', 'warning');
-      return;
+      if (!silent) showToast('أدخل رابط Firebase Realtime Database أولاً في الإعدادات', 'warning');
+      return false;
     }
-    syncStatus = 'syncing';
-    updateSyncIndicators();
+    syncState = 'syncing';
+    updateCloudBadge();
     try {
-      const res = await fetch(endpoint);
+      const res = await fetch(endpoint, { cache: 'no-store' });
       if (!res.ok) throw new Error('HTTP ' + res.status);
-      const data = await res.json();
-      if (data && Array.isArray(data.branches) && Array.isArray(data.batches)) {
-        state.users = Array.isArray(data.users) ? data.users : state.users;
-        state.branches = data.branches;
-        state.categories = Array.isArray(data.categories) ? data.categories : state.categories;
-        state.batches = data.batches;
-        state.history = Array.isArray(data.history) ? data.history : state.history;
-        state.cloudConfig.lastSyncAt = new Date().toISOString();
-        syncStatus = 'synced';
-        saveState(false);
-        populateGlobalBranchSelect();
-        if (currentUser) renderCurrentView();
-        if (!silent) showToast('تم جلب أحدث البيانات من الإنترنت بنجاح ☁️', 'success');
+      const remote = await res.json();
+      if (remote && Array.isArray(remote.branches) && Array.isArray(remote.entries)) {
+        const localTime = new Date(state.updatedAt || 0).getTime();
+        const remoteTime = new Date(remote.updatedAt || 0).getTime();
+        if (forceReplace || remoteTime > localTime) {
+          state.branches = remote.branches;
+          state.entries = remote.entries;
+          if (remote.codes && remote.codes.admin && remote.codes.staff) state.codes = remote.codes;
+          state.updatedAt = remote.updatedAt || new Date().toISOString();
+          state.cloud.lastSyncAt = new Date().toISOString();
+          try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+          if (currentRole) renderApp();
+          if (!silent) showToast('تم تحديث البيانات من الإنترنت ☁️', 'success');
+        } else {
+          if (!silent) showToast('بياناتك محدّثة بالفعل ✓', 'info');
+        }
+        syncState = 'synced';
       } else {
-        syncStatus = 'synced';
-        updateSyncIndicators();
-        if (!silent) showToast('قاعدة النت فارغة حالياً، اضغط "رفع للنت" لإرسال بياناتك', 'info');
+        // Remote is empty: push local data if we have any
+        syncState = 'synced';
+        if (!silent) showToast('قاعدة النت فارغة حالياً — اضغط "رفع للنت" لإرسال بياناتك', 'info');
       }
-    } catch (err) {
-      syncStatus = 'error';
-      updateSyncIndicators();
-      if (!silent) showToast('تعذر الجلب من النت، يتم العمل ببيانات الهاتف المحلية', 'warning');
+      updateCloudBadge();
+      return true;
+    } catch (e) {
+      syncState = 'offline';
+      updateCloudBadge();
+      if (!silent) showToast('تعذر الاتصال بالنت — يتم العمل ببيانات الهاتف', 'warning');
+      return false;
     }
   }
 
-  function updateSyncIndicators() {
-    const hasUrl = Boolean(normalizeCloudUrl(state.cloudConfig && state.cloudConfig.url));
-    const el = document.getElementById('cloudSyncStateText');
-    const mob = document.getElementById('mobileSyncBadge');
-    if (!el || !mob) return;
-    if (!hasUrl) {
-      el.textContent = 'غير مربوط';
-      el.className = 'text-slate-400';
-      mob.textContent = 'محفوظ فالهاتف ✓';
-    } else if (syncStatus === 'syncing') {
-      el.textContent = 'جاري المزامنة...';
-      el.className = 'text-blue-600';
-      mob.textContent = 'جاري المزامنة ☁️...';
-    } else if (syncStatus === 'synced') {
-      el.textContent = 'متزامن ☁️ ✓';
-      el.className = 'text-emerald-600 font-black';
-      mob.textContent = 'الهاتف + النت ☁️ ✓';
-    } else if (syncStatus === 'error') {
-      el.textContent = 'أوفلاين (محفوظ فالهاتف)';
-      el.className = 'text-orange-600';
-      mob.textContent = 'أوفلاين • محفوظ فالهاتف';
+  function startAutoPoll() {
+    if (syncIntervalId) clearInterval(syncIntervalId);
+    if (!getCloudEndpoint()) return;
+    syncIntervalId = setInterval(() => {
+      if (currentRole && state.cloud.autoSync) pullCloud(true, false);
+    }, 10000);
+  }
+
+  function updateCloudBadge() {
+    const badge = document.getElementById('cloudBadge');
+    const syncBtn = document.getElementById('manualSyncTopBtn');
+    const endpoint = getCloudEndpoint();
+    if (!badge) return;
+    if (!endpoint) {
+      badge.textContent = 'النت: غير مربوط';
+      badge.className = 'text-slate-400';
+      if (syncBtn) syncBtn.classList.add('hidden');
     } else {
-      el.textContent = 'مربوط ☁️';
-      el.className = 'text-blue-600';
-      mob.textContent = 'الهاتف + النت ☁️';
+      if (syncBtn) syncBtn.classList.remove('hidden');
+      if (syncState === 'syncing') {
+        badge.textContent = 'جاري المزامنة...';
+        badge.className = 'text-blue-600';
+      } else if (syncState === 'synced') {
+        badge.textContent = 'النت: متزامن ☁️ ✓';
+        badge.className = 'text-emerald-600 font-black';
+      } else if (syncState === 'offline') {
+        badge.textContent = 'أوفلاين (محفوظ فالهاتف)';
+        badge.className = 'text-orange-600';
+      } else {
+        badge.textContent = 'النت: مربوط ☁️';
+        badge.className = 'text-blue-600';
+      }
     }
   }
 
   // =================== HELPERS ===================
-  function t(key) { return (I18N[state.lang] && I18N[state.lang][key]) || key; }
-  function isAdmin() { return currentUser && currentUser.role === 'ADMIN'; }
-  function fmtMoney(val) {
-    const n = Number(val) || 0;
-    return n.toLocaleString('en-US', { minimumFractionDigits: n % 1 === 0 ? 0 : 2, maximumFractionDigits: 2 }) + ' ' + t('currency');
+  function isAdmin() { return currentRole === 'ADMIN'; }
+  function uid(p) { return p + '_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 6); }
+  function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function fmtNum(n) { return (Number(n) || 0).toLocaleString('en-US'); }
+  function fmtMoney(n) {
+    const v = Number(n) || 0;
+    return v.toLocaleString('en-US', { minimumFractionDigits: v % 1 === 0 ? 0 : 2, maximumFractionDigits: 2 }) + ' DH';
   }
-  function fmtNum(val) { return (Number(val) || 0).toLocaleString('en-US'); }
-  function fmtDate(iso) {
-    try { return new Date(iso).toLocaleDateString(state.lang === 'ar' ? 'ar-MA' : 'fr-FR', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }); }
-    catch (e) { return iso || ''; }
-  }
-  function escHtml(str) {
-    return String(str == null ? '' : str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-  }
-  function uid(prefix) { return prefix + '_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 6); }
-  function getBranchName(id) { const b = state.branches.find(x => x.id === id); return b ? b.name : '—'; }
-  function getCategory(id) { return state.categories.find(x => x.id === id) || { id: '', name: '—', color: '#64748B' }; }
-
   function showToast(msg, type = 'success') {
-    const container = document.getElementById('toastContainer');
-    const colors = { success: 'bg-emerald-600 text-white', error: 'bg-red-600 text-white', info: 'bg-blue-600 text-white', warning: 'bg-orange-500 text-white' };
+    const box = document.getElementById('toastContainer');
+    const cls = { success: 'bg-emerald-600 text-white', error: 'bg-red-600 text-white', info: 'bg-blue-600 text-white', warning: 'bg-orange-500 text-white' };
     const el = document.createElement('div');
-    el.className = `px-4 py-3 rounded-2xl shadow-xl text-xs font-bold flex items-center gap-2 fade-in ${colors[type] || colors.info}`;
+    el.className = `px-4 py-3 rounded-2xl shadow-xl text-xs font-bold fade-in ${cls[type] || cls.info}`;
     el.textContent = msg;
-    container.appendChild(el);
-    setTimeout(() => { el.remove(); }, 3400);
+    box.appendChild(el);
+    setTimeout(() => el.remove(), 3200);
   }
-
-  function openConfirm(title, message, onConfirm) {
+  function openConfirm(title, msg, onOk) {
     document.getElementById('confirmTitle').textContent = title;
-    document.getElementById('confirmMessage').textContent = message;
-    pendingConfirmAction = onConfirm;
+    document.getElementById('confirmMessage').textContent = msg;
+    pendingConfirm = onOk;
     document.getElementById('confirmModal').classList.remove('hidden');
   }
 
-  // =================== CALCULATIONS ===================
-  function getScopedBatches() {
-    if (state.activeBranchId === 'ALL') return state.batches;
-    return state.batches.filter(b => b.branchId === state.activeBranchId);
-  }
+  // =================== AGGREGATION (GROUP BY BRANCH -> PRICE TYPE) ===================
+  function buildBranchReport() {
+    let grandQty = 0;
+    let grandTotal = 0;
+    const branchesReport = state.branches.map(br => {
+      const brEntries = state.entries.filter(e => e.branchId === br.id);
+      const byPrice = new Map();
+      let branchQty = 0;
+      let branchTotal = 0;
 
-  function calcMetrics(batches) {
-    let totalCapital = 0, totalPieces = 0, lowStockCount = 0;
-    const uniqueNames = new Set();
-    batches.forEach(b => {
-      const qty = Number(b.quantity) || 0;
-      const price = Number(b.wholesalePrice) || 0;
-      totalCapital += qty * price;
-      totalPieces += qty;
-      uniqueNames.add((b.name || '').trim().toLowerCase());
-      if (qty <= (Number(b.minStock) || 0)) lowStockCount++;
+      brEntries.forEach(e => {
+        const p = Number(e.price) || 0;
+        const q = Number(e.qty) || 0;
+        const sub = p * q;
+        branchQty += q;
+        branchTotal += sub;
+        const key = String(p);
+        if (!byPrice.has(key)) {
+          byPrice.set(key, { price: p, qty: 0, total: 0, count: 0, notes: [] });
+        }
+        const g = byPrice.get(key);
+        g.qty += q;
+        g.total += sub;
+        g.count += 1;
+        if (e.note) g.notes.push(e.note);
+      });
+
+      grandQty += branchQty;
+      grandTotal += branchTotal;
+
+      const groupedTypes = Array.from(byPrice.values()).sort((a, b) => a.price - b.price);
+      return {
+        ...br,
+        entries: brEntries,
+        groupedTypes,
+        branchQty,
+        branchTotal
+      };
     });
-    return { totalCapital, totalPieces, batchCount: batches.length, uniqueItemsCount: uniqueNames.size, lowStockCount };
-  }
 
-  function calcByBranch() {
-    return state.branches.map(br => ({ ...br, ...calcMetrics(state.batches.filter(b => b.branchId === br.id)) }));
-  }
-
-  function calcByCategory(batches) {
-    return state.categories.map(cat => ({ ...cat, ...calcMetrics(batches.filter(b => b.categoryId === cat.id)) }))
-      .sort((a, b) => b.totalCapital - a.totalCapital);
-  }
-
-  function calcWeightedAverages(batches) {
-    const map = {};
-    batches.forEach(b => {
-      const key = (b.name || '').trim().toLowerCase();
-      if (!map[key]) {
-        map[key] = { name: (b.name || '').trim(), categoryId: b.categoryId, totalQty: 0, totalCapital: 0, batchesCount: 0, minPrice: Number(b.wholesalePrice) || 0, maxPrice: Number(b.wholesalePrice) || 0 };
-      }
-      const g = map[key];
-      const q = Number(b.quantity) || 0;
-      const p = Number(b.wholesalePrice) || 0;
-      g.totalQty += q;
-      g.totalCapital += q * p;
-      g.batchesCount += 1;
-      g.minPrice = Math.min(g.minPrice, p);
-      g.maxPrice = Math.max(g.maxPrice, p);
-    });
-    return Object.values(map).map(g => ({ ...g, avgWholesalePrice: g.totalQty > 0 ? g.totalCapital / g.totalQty : 0 }))
-      .sort((a, b) => b.totalCapital - a.totalCapital);
-  }
-
-  function addBranchQuick(name) {
-    const clean = (name || '').trim();
-    if (!clean) return null;
-    const exists = state.branches.find(b => b.name.toLowerCase() === clean.toLowerCase());
-    if (exists) return exists;
-    const palette = ['#2563EB', '#7C3AED', '#10B981', '#F97316', '#0EA5E9', '#EC4899'];
-    const br = { id: uid('br'), name: clean, location: '', manager: '', color: palette[state.branches.length % palette.length] };
-    state.branches.push(br);
-    saveState();
-    populateGlobalBranchSelect();
-    return br;
-  }
-
-  function addCategoryQuick(name) {
-    const clean = (name || '').trim();
-    if (!clean) return null;
-    const exists = state.categories.find(c => c.name.toLowerCase() === clean.toLowerCase());
-    if (exists) return exists;
-    const palette = ['#7C3AED', '#2563EB', '#10B981', '#F97316', '#0EA5E9', '#EC4899'];
-    const cat = { id: uid('cat'), name: clean, color: palette[state.categories.length % palette.length] };
-    state.categories.push(cat);
-    saveState();
-    return cat;
-  }
-
-  // =================== LANGUAGE & NAVIGATION ===================
-  function applyLanguage() {
-    document.documentElement.lang = state.lang;
-    document.documentElement.dir = I18N[state.lang].dir;
-    const toggleLabel = state.lang === 'ar' ? 'FR' : 'AR';
-    document.getElementById('loginLangBtn').textContent = toggleLabel;
-    document.getElementById('mobileLangBtn').textContent = toggleLabel;
-    document.getElementById('desktopLangBtn').textContent = state.lang === 'ar' ? 'Français (LTR)' : 'العربية (RTL)';
-    document.querySelectorAll('[data-i18n]').forEach(el => {
-      const k = el.getAttribute('data-i18n');
-      if (I18N[state.lang][k]) el.textContent = I18N[state.lang][k];
-    });
-    populateGlobalBranchSelect();
-    if (currentUser) renderCurrentView();
-  }
-
-  function populateGlobalBranchSelect() {
-    const sel = document.getElementById('globalBranchSelect');
-    sel.innerHTML = `<option value="ALL">${escHtml(t('all_branches'))}</option>` +
-      state.branches.map(b => `<option value="${escHtml(b.id)}">${escHtml(b.name)}</option>`).join('');
-    if (state.activeBranchId !== 'ALL' && !state.branches.some(b => b.id === state.activeBranchId)) {
-      state.activeBranchId = 'ALL';
-    }
-    sel.value = state.activeBranchId;
-  }
-
-  function destroyCharts() {
-    Object.values(charts).forEach(ch => { try { ch.destroy(); } catch (e) {} });
-    charts = {};
-  }
-
-  function applyRoleVisibility() {
-    const admin = isAdmin();
-    // Hide Reports & Admin Settings tabs from Staff so Staff never sees capital totals or changes codes
-    document.getElementById('navReportsBtn').classList.toggle('hidden', !admin);
-    document.getElementById('navSettingsBtn').classList.toggle('hidden', !admin);
-    document.getElementById('batchLiveTotalRow').classList.toggle('hidden', !admin);
-    document.getElementById('transferSummaryBox').classList.toggle('hidden', !admin);
-    if (!admin && (state.activeView === 'reports' || state.activeView === 'settings')) {
-      state.activeView = 'dashboard';
-    }
+    return { branchesReport, grandQty, grandTotal };
   }
 
   // =================== RENDER ROUTER ===================
-  function renderCurrentView() {
-    destroyCharts();
-    applyRoleVisibility();
-    updateSyncIndicators();
+  function renderApp() {
+    updateCloudBadge();
+    const admin = isAdmin();
+    document.getElementById('roleBadge').textContent = admin ? 'المدير (Admin)' : 'الموظف';
+    document.getElementById('roleBadge').className = admin
+      ? 'px-2.5 py-0.5 rounded-full text-[10px] font-black bg-blue-100 text-blue-800'
+      : 'px-2.5 py-0.5 rounded-full text-[10px] font-black bg-purple-100 text-purple-800';
 
-    document.querySelectorAll('#mainNav .nav-item').forEach(btn => {
-      btn.classList.toggle('active', btn.dataset.view === state.activeView);
+    document.getElementById('adminNavTabs').classList.toggle('hidden', !admin);
+    if (!admin) activeTab = 'work';
+
+    document.querySelectorAll('#adminNavTabs .tab-btn').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.tab === activeTab);
     });
 
-    const scopeName = state.activeBranchId === 'ALL' ? t('all_branches') : getBranchName(state.activeBranchId);
-    const titleMap = {
-      dashboard: state.lang === 'ar' ? 'لوحة التحكم والتسجيل السريع' : 'Tableau de Bord & Saisie Rapide',
-      inventory: state.lang === 'ar' ? 'المخزون والدفعات' : 'Inventaire & Lots',
-      branches: state.lang === 'ar' ? 'إدارة الفروع' : 'Gestion des Branches',
-      categories: state.lang === 'ar' ? 'الأنواع والفئات' : 'Types & Catégories',
-      history: state.lang === 'ar' ? 'سجل العمليات' : 'Historique',
-      reports: state.lang === 'ar' ? 'التقارير والتصدير' : 'Rapports & Export',
-      settings: state.lang === 'ar' ? 'الإعدادات، تغيير الكود والمزامنة' : 'Paramètres, Codes & Cloud'
-    };
-    document.getElementById('pageTitle').textContent = titleMap[state.activeView] || '';
-    document.getElementById('pageSubtitle').textContent = (state.lang === 'ar' ? 'النطاق الحالي: ' : 'Branche : ') + scopeName;
+    if (state.branches.length > 0 && !state.branches.some(b => b.id === selectedBranchId)) {
+      selectedBranchId = state.branches[0].id;
+    } else if (state.branches.length === 0) {
+      selectedBranchId = '';
+    }
 
-    const container = document.getElementById('viewContainer');
-    if (state.activeView === 'dashboard') renderDashboard(container);
-    else if (state.activeView === 'inventory') renderInventory(container);
-    else if (state.activeView === 'branches') renderBranches(container);
-    else if (state.activeView === 'categories') renderCategories(container);
-    else if (state.activeView === 'history') renderHistory(container);
-    else if (state.activeView === 'reports') renderReports(container);
-    else if (state.activeView === 'settings') renderSettings(container);
+    const container = document.getElementById('mainContent');
+    if (activeTab === 'work') renderWorkView(container);
+    else if (activeTab === 'report') renderReportView(container);
+    else if (activeTab === 'settings') renderSettingsView(container);
 
     if (window.lucide) lucide.createIcons();
   }
 
-  // =================== VIEW 1: DASHBOARD + ULTRA-FAST ENTRY BAR ===================
-  function renderDashboard(container) {
+  // =================== TAB 1: BRANCHES & FAST ENTRY (ADMIN & STAFF) ===================
+  function renderWorkView(container) {
     const admin = isAdmin();
-    const scoped = getScopedBatches();
-    const metrics = calcMetrics(scoped);
-    const branchStats = calcByBranch();
-    const catStats = calcByCategory(scoped).filter(c => c.totalPieces > 0);
-    const latest = [...scoped].sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt)).slice(0, 6);
+    const { branchesReport, grandQty, grandTotal } = buildBranchReport();
+    const activeBr = branchesReport.find(b => b.id === selectedBranchId) || null;
 
     container.innerHTML = `
-      <!-- ULTRA-FAST ENTRY BAR (الفرع + النوع + الثمن + العدد) -->
-      <div class="glass-card rounded-3xl p-4 sm:p-5 border-2 border-blue-200/80">
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-          <h3 class="text-sm font-black text-blue-900 flex items-center gap-2">
-            <i data-lucide="zap" class="w-4 h-4 text-orange-500"></i>
-            <span>${state.lang === 'ar' ? 'تسجيل سريع (الفرع + النوع + الثمن + العدد فقط)' : 'Saisie Express (Branche + Type + Prix + Qté)'}</span>
-          </h3>
-          <button id="quickDashAddBranchBtn" type="button" class="px-3 py-1 rounded-xl bg-blue-100 hover:bg-blue-200 text-blue-800 text-[11px] font-black transition">
-            + ${state.lang === 'ar' ? 'فرع جديد' : 'Nouvelle branche'}
-          </button>
+      ${admin ? `
+        <!-- ADMIN COMPACT TOTALS BAR -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+          <div class="kpi-blue rounded-3xl p-4 sm:p-5 text-white">
+            <div class="text-xs font-bold text-blue-100">الطوطال العام لجميع الفروع (ثمن الجملة)</div>
+            <div class="text-2xl sm:text-3xl font-black mt-1.5">${fmtMoney(grandTotal)}</div>
+          </div>
+          <div class="kpi-purple rounded-3xl p-4 sm:p-5 text-white">
+            <div class="text-xs font-bold text-purple-100">مجموع العدد (جميع الفروع)</div>
+            <div class="text-2xl sm:text-3xl font-black mt-1.5">${fmtNum(grandQty)} <span class="text-sm font-bold">قطعة</span></div>
+          </div>
+          <div class="kpi-green rounded-3xl p-4 sm:p-5 text-white">
+            <div class="text-xs font-bold text-emerald-100">عدد الفروع المسجلة</div>
+            <div class="text-2xl sm:text-3xl font-black mt-1.5">${state.branches.length}</div>
+          </div>
+        </div>
+      ` : `
+        <div class="glass-card rounded-2xl px-4 py-3 flex items-center justify-between border border-purple-200 bg-purple-50/70">
+          <span class="text-xs font-black text-purple-900">صفحة الموظف — أضف الفروع وسجل الأنواع والعدد فقط</span>
+          <span class="text-[11px] font-bold text-purple-600">🔒 المجموع خاص بالمدير</span>
+        </div>
+      `}
+
+      <!-- STEP 1: CREATE / SELECT BRANCH -->
+      <div class="glass-card rounded-3xl p-4 sm:p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-sm font-black text-slate-900 flex items-center gap-2">
+            <i data-lucide="folder-plus" class="w-4 h-4 text-blue-600"></i>
+            <span>الفروع (أضف فرعاً جديداً بالاسم الذي تريد)</span>
+          </h2>
         </div>
 
-        <div id="quickDashBranchRow" class="hidden mb-3 flex gap-2">
-          <input id="quickDashBranchInput" type="text" placeholder="${state.lang === 'ar' ? 'اكتب اسم الفرع الجديد (مثلاً: فرع المحطة)...' : 'Nom de la nouvelle branche...'}" class="flex-1 px-3.5 py-2 rounded-xl bg-white border border-blue-300 text-xs font-bold outline-none" />
-          <button id="quickDashBranchSave" type="button" class="px-4 py-2 rounded-xl kpi-blue text-white text-xs font-bold">${state.lang === 'ar' ? 'حفظ الفرع' : 'Créer'}</button>
-        </div>
-
-        <form id="quickDashForm" class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 items-end">
-          <div>
-            <label class="block text-[11px] font-bold text-slate-600 mb-1">${escHtml(t('col_branch'))}</label>
-            <select id="qdBranch" class="w-full px-3 py-2.5 rounded-xl bg-white border border-slate-200 text-xs font-bold">
-              ${state.branches.map(b => `<option value="${escHtml(b.id)}" ${(state.activeBranchId !== 'ALL' ? state.activeBranchId : state.branches[0].id) === b.id ? 'selected' : ''}>${escHtml(b.name)}</option>`).join('')}
-            </select>
-          </div>
-          <div>
-            <label class="block text-[11px] font-bold text-slate-600 mb-1">${state.lang === 'ar' ? 'النوع (مثلاً: أفشورات)' : 'Type'}</label>
-            <select id="qdCategory" class="w-full px-3 py-2.5 rounded-xl bg-white border border-slate-200 text-xs font-bold">
-              ${state.categories.map(c => `<option value="${escHtml(c.id)}">${escHtml(c.name)}</option>`).join('')}
-            </select>
-          </div>
-          <div>
-            <label class="block text-[11px] font-bold text-slate-600 mb-1">${state.lang === 'ar' ? 'ثمن الجملة (DH)' : 'Prix Gros (DH)'}</label>
-            <input id="qdPrice" type="number" min="0" step="0.01" placeholder="100" class="w-full px-3 py-2.5 rounded-xl bg-white border border-blue-200 text-xs font-black text-blue-800" />
-          </div>
-          <div>
-            <label class="block text-[11px] font-bold text-slate-600 mb-1">${state.lang === 'ar' ? 'العدد' : 'Qté'}</label>
-            <input id="qdQty" type="number" min="1" step="1" placeholder="10" class="w-full px-3 py-2.5 rounded-xl bg-white border border-emerald-200 text-xs font-black text-emerald-800" />
-          </div>
-          <button type="submit" class="col-span-2 sm:col-span-1 py-2.5 px-4 rounded-xl kpi-green text-white text-xs font-black flex items-center justify-center gap-1.5 hover:opacity-95 transition">
-            <i data-lucide="plus" class="w-4 h-4"></i>
-            <span>${state.lang === 'ar' ? 'تقييد وحفظ' : 'Enregistrer'}</span>
+        <form id="newBranchForm" class="flex gap-2">
+          <input id="newBranchNameInput" type="text" required placeholder="مثلاً: فرع أفشورات، فرع الكابل، المحل 1..."
+            class="flex-1 px-4 py-2.5 rounded-2xl bg-white border border-slate-200 focus:border-blue-500 outline-none text-xs sm:text-sm font-bold" />
+          <button type="submit" class="px-4 sm:px-5 py-2.5 rounded-2xl kpi-blue text-white text-xs sm:text-sm font-black shrink-0">
+            + فرع جديد
           </button>
         </form>
-      </div>
 
-      <!-- KPI CARDS (CAPITAL ONLY VISIBLE TO ADMIN!) -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
-        ${admin ? `
-          <div class="kpi-blue rounded-3xl p-5 text-white glass-3d">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-bold text-blue-100">${escHtml(t('kpi_capital'))}</span>
-              <div class="w-9 h-9 rounded-2xl bg-white/20 flex items-center justify-center"><i data-lucide="wallet" class="w-5 h-5"></i></div>
-            </div>
-            <div class="text-2xl sm:text-3xl font-black mt-3">${fmtMoney(metrics.totalCapital)}</div>
-            <div class="text-[11px] text-blue-100 mt-1.5 font-medium">${state.lang === 'ar' ? 'يظهر للمدير فقط • ثمن الجملة' : 'Visible Admin uniquement'}</div>
+        ${branchesReport.length === 0 ? `
+          <div class="p-6 rounded-2xl bg-slate-50 border border-dashed border-slate-300 text-center text-xs font-bold text-slate-500">
+            لا يوجد أي فرع حالياً. اكتب اسم أول فرع في الخانة أعلاه (مثلاً: <b>فرع أفشورات</b>) واضغط "+ فرع جديد".
           </div>
         ` : `
-          <div class="rounded-3xl p-5 bg-slate-800 text-white glass-3d">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-bold text-slate-300">${state.lang === 'ar' ? 'المجموع ورأس المال' : 'Capital Total'}</span>
-              <div class="w-9 h-9 rounded-2xl bg-white/10 flex items-center justify-center"><i data-lucide="lock" class="w-5 h-5 text-orange-400"></i></div>
-            </div>
-            <div class="text-lg font-black mt-3 text-orange-300">${state.lang === 'ar' ? '🔒 يظهر للمدير فقط' : '🔒 Réservé à l\'Admin'}</div>
-            <div class="text-[11px] text-slate-400 mt-1.5 font-medium">${state.lang === 'ar' ? 'يمكنك إدخال السلع والكميات بشكل عادي' : 'Vous pouvez saisir les articles'}</div>
+          <div class="flex flex-wrap gap-2">
+            ${branchesReport.map(br => {
+              const isSel = br.id === selectedBranchId;
+              return `
+                <button type="button" data-select-branch="${esc(br.id)}"
+                  class="px-3.5 py-2 rounded-2xl text-xs font-black border transition flex items-center gap-2 ${isSel ? 'kpi-purple text-white border-transparent' : 'bg-white text-slate-700 border-slate-200 hover:border-purple-300'}">
+                  <span>${esc(br.name)}</span>
+                  <span class="px-1.5 py-0.5 rounded-lg text-[10px] ${isSel ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-600'}">${fmtNum(br.branchQty)}</span>
+                  ${admin ? `<span class="text-[10px] ${isSel ? 'text-purple-100' : 'text-emerald-700'}">(${fmtMoney(br.branchTotal)})</span>` : ''}
+                </button>
+              `;
+            }).join('')}
           </div>
         `}
-
-        <div class="kpi-purple rounded-3xl p-5 text-white glass-3d">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-bold text-purple-100">${escHtml(t('kpi_pieces'))}</span>
-            <div class="w-9 h-9 rounded-2xl bg-white/20 flex items-center justify-center"><i data-lucide="layers" class="w-5 h-5"></i></div>
-          </div>
-          <div class="text-2xl sm:text-3xl font-black mt-3">${fmtNum(metrics.totalPieces)}</div>
-          <div class="text-[11px] text-purple-100 mt-1.5 font-medium">${state.lang === 'ar' ? 'مجموع القطع المتوفرة' : 'Unités en stock'}</div>
-        </div>
-
-        <div class="kpi-green rounded-3xl p-5 text-white glass-3d">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-bold text-emerald-100">${escHtml(t('kpi_batches'))}</span>
-            <div class="w-9 h-9 rounded-2xl bg-white/20 flex items-center justify-center"><i data-lucide="package-check" class="w-5 h-5"></i></div>
-          </div>
-          <div class="text-2xl sm:text-3xl font-black mt-3">${fmtNum(metrics.batchCount)}</div>
-          <div class="text-[11px] text-emerald-100 mt-1.5 font-medium">${state.branches.length} ${state.lang === 'ar' ? 'فروع مسجلة' : 'branches actives'}</div>
-        </div>
-
-        <div class="kpi-orange rounded-3xl p-5 text-white glass-3d">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-bold text-orange-100">${escHtml(t('kpi_alerts'))}</span>
-            <div class="w-9 h-9 rounded-2xl bg-white/20 flex items-center justify-center"><i data-lucide="bell-ring" class="w-5 h-5"></i></div>
-          </div>
-          <div class="text-2xl sm:text-3xl font-black mt-3">${fmtNum(metrics.lowStockCount)}</div>
-          <div class="text-[11px] text-orange-100 mt-1.5 font-medium">${state.lang === 'ar' ? 'دفعات قليلة العدد' : 'Lots stock bas'}</div>
-        </div>
       </div>
 
-      <!-- BRANCHES QUICK CARDS -->
-      <div>
-        <h3 class="text-sm font-black text-slate-800 mb-3 flex items-center gap-2">
-          <i data-lucide="store" class="w-4 h-4 text-blue-600"></i>
-          <span>${escHtml(t('branch_breakdown'))}</span>
-        </h3>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-          ${branchStats.map(br => {
-            const globalCap = calcMetrics(state.batches).totalCapital || 1;
-            const pct = Math.round((br.totalCapital / globalCap) * 100);
-            const activeRing = state.activeBranchId === br.id ? 'ring-2 ring-blue-500' : '';
-            return `
-              <button type="button" data-enter-branch="${escHtml(br.id)}" class="glass-card glass-3d rounded-3xl p-4 text-right w-full ${activeRing}">
-                <div class="flex items-center justify-between mb-2">
-                  <div class="flex items-center gap-2">
-                    <span class="w-3 h-3 rounded-full" style="background:${escHtml(br.color)}"></span>
-                    <span class="font-extrabold text-sm text-slate-900">${escHtml(br.name)}</span>
-                  </div>
-                  ${admin ? `<span class="px-2 py-0.5 rounded-full text-[11px] font-black bg-blue-50 text-blue-700">${pct}%</span>` : ''}
-                </div>
-                ${admin ? `
-                  <div class="text-xl font-black text-slate-900 mb-2">${fmtMoney(br.totalCapital)}</div>
-                  <div class="w-full h-2 rounded-full bg-slate-200/80 overflow-hidden mb-2.5">
-                    <div class="h-full rounded-full" style="width:${pct}%;background:${escHtml(br.color)}"></div>
-                  </div>
-                ` : `
-                  <div class="text-sm font-extrabold text-slate-500 mb-2">🔒 ${state.lang === 'ar' ? 'المجموع للمدير فقط' : 'Capital masqué'}</div>
-                `}
-                <div class="flex items-center justify-between text-[11px] font-bold text-slate-500">
-                  <span>${fmtNum(br.totalPieces)} ${state.lang === 'ar' ? 'قطعة' : 'pcs'}</span>
-                  <span>${fmtNum(br.batchCount)} ${state.lang === 'ar' ? 'دفعة' : 'lots'}</span>
-                </div>
-              </button>
-            `;
-          }).join('')}
-        </div>
-      </div>
-
-      ${admin ? `
-        <!-- CHARTS ROW (ADMIN ONLY) -->
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
-          <div class="glass-card rounded-3xl p-5">
-            <h3 class="text-sm font-black text-slate-800 mb-3">${escHtml(t('chart_cat_dist'))}</h3>
-            <div class="relative h-72"><canvas id="catDoughnutChart"></canvas></div>
-          </div>
-          <div class="glass-card rounded-3xl p-5">
-            <h3 class="text-sm font-black text-slate-800 mb-3">${escHtml(t('chart_branch_cmp'))}</h3>
-            <div class="relative h-72"><canvas id="branchBarChart"></canvas></div>
-          </div>
-        </div>
-      ` : ''}
-
-      <!-- LATEST BATCHES -->
-      <div class="glass-card rounded-3xl p-5">
-        <h3 class="text-sm font-black text-slate-800 mb-3">${escHtml(t('latest_batches'))}</h3>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
-          ${latest.map(b => {
-            const cat = getCategory(b.categoryId);
-            const total = (Number(b.quantity) || 0) * (Number(b.wholesalePrice) || 0);
-            return `
-              <div class="flex items-center justify-between p-3 rounded-2xl bg-white/80 border border-slate-100">
-                <div class="min-w-0">
-                  <div class="text-xs font-black text-slate-900 truncate">${escHtml(b.name)}</div>
-                  <div class="text-[11px] text-slate-500 font-semibold">
-                    ${escHtml(cat.name)} • ${escHtml(getBranchName(b.branchId))} • ${fmtNum(b.quantity)} ${state.lang === 'ar' ? 'قطعة' : 'pcs'} × ${fmtMoney(b.wholesalePrice)}
-                  </div>
-                </div>
-                ${admin ? `<div class="text-xs font-black text-emerald-700 shrink-0">${fmtMoney(total)}</div>` : `<span class="text-[10px] font-bold text-slate-400">✓</span>`}
-              </div>
-            `;
-          }).join('') || `<p class="text-xs text-slate-400">لا توجد دفعات بعد</p>`}
-        </div>
-      </div>
-    `;
-
-    // Quick inline branch toggle on Dashboard
-    document.getElementById('quickDashAddBranchBtn').addEventListener('click', () => {
-      document.getElementById('quickDashBranchRow').classList.toggle('hidden');
-      document.getElementById('quickDashBranchInput').focus();
-    });
-    document.getElementById('quickDashBranchSave').addEventListener('click', () => {
-      const val = document.getElementById('quickDashBranchInput').value.trim();
-      if (!val) return;
-      const br = addBranchQuick(val);
-      if (br) {
-        state.activeBranchId = br.id;
-        saveState();
-        populateGlobalBranchSelect();
-        renderCurrentView();
-        showToast(`تمت إضافة فرع "${br.name}" بنجاح`, 'success');
-      }
-    });
-
-    // Quick Dash Form Submit (NO mandatory extra fields: Branch + Type + Price + Qty)
-    document.getElementById('quickDashForm').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const branchId = document.getElementById('qdBranch').value;
-      const categoryId = document.getElementById('qdCategory').value;
-      const priceVal = parseFloat(document.getElementById('qdPrice').value);
-      const qtyVal = parseInt(document.getElementById('qdQty').value, 10);
-      const wholesalePrice = isNaN(priceVal) || priceVal < 0 ? 0 : priceVal;
-      const quantity = isNaN(qtyVal) || qtyVal < 1 ? 1 : qtyVal;
-      const cat = getCategory(categoryId);
-
-      state.batches.unshift({
-        id: uid('st'),
-        name: cat.name,
-        categoryId,
-        branchId,
-        quantity,
-        wholesalePrice,
-        minStock: 5,
-        notes: '',
-        createdAt: new Date().toISOString()
-      });
-      state.history.unshift({
-        id: uid('h'),
-        date: new Date().toISOString(),
-        user: currentUser.username,
-        type: 'ADD',
-        branchId,
-        itemName: cat.name,
-        qtyDelta: quantity,
-        wholesalePrice,
-        capitalDelta: quantity * wholesalePrice,
-        note: 'تسجيل سريع'
-      });
-      saveState();
-      renderCurrentView();
-      showToast(`تم تسجيل ${quantity} × ${cat.name} (${wholesalePrice} DH) وحفظها بنجاح`, 'success');
-    });
-
-    // Enter branch cards
-    container.querySelectorAll('[data-enter-branch]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        state.activeBranchId = btn.dataset.enterBranch;
-        saveState(false);
-        populateGlobalBranchSelect();
-        renderCurrentView();
-        showToast('تم الدخول إلى: ' + getBranchName(state.activeBranchId), 'info');
-      });
-    });
-
-    // Admin Charts
-    if (admin && window.Chart) {
-      const catCtx = document.getElementById('catDoughnutChart');
-      if (catCtx) {
-        charts.cat = new Chart(catCtx, {
-          type: 'doughnut',
-          data: {
-            labels: catStats.map(c => c.name),
-            datasets: [{ data: catStats.map(c => c.totalCapital), backgroundColor: catStats.map(c => c.color), borderWidth: 2, borderColor: '#fff' }]
-          },
-          options: { responsive: true, maintainAspectRatio: false, cutout: '62%', plugins: { legend: { position: 'bottom', labels: { font: { size: 11, weight: 'bold' } } } } }
-        });
-      }
-      const brCtx = document.getElementById('branchBarChart');
-      if (brCtx) {
-        charts.branch = new Chart(brCtx, {
-          type: 'bar',
-          data: {
-            labels: branchStats.map(b => b.name),
-            datasets: [{ label: t('kpi_capital'), data: branchStats.map(b => b.totalCapital), backgroundColor: branchStats.map(b => b.color), borderRadius: 12, maxBarThickness: 54 }]
-          },
-          options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true }, x: { grid: { display: false } } } }
-        });
-      }
-    }
-  }
-
-  // =================== VIEW 2: INVENTORY ===================
-  function renderInventory(container) {
-    const admin = isAdmin();
-    const scoped = getScopedBatches();
-    const f = state.filters;
-    const filtered = scoped.filter(b => {
-      const q = f.search.trim().toLowerCase();
-      if (q && !(b.name || '').toLowerCase().includes(q) && !(b.notes || '').toLowerCase().includes(q)) return false;
-      if (f.categoryId !== 'ALL' && b.categoryId !== f.categoryId) return false;
-      if (f.minPrice !== '' && Number(b.wholesalePrice) < Number(f.minPrice)) return false;
-      if (f.maxPrice !== '' && Number(b.wholesalePrice) > Number(f.maxPrice)) return false;
-      if (f.lowOnly && Number(b.quantity) > (Number(b.minStock) || 0)) return false;
-      return true;
-    });
-
-    const m = calcMetrics(filtered);
-    const grouped = calcWeightedAverages(filtered);
-
-    container.innerHTML = `
-      <div class="glass-card rounded-3xl p-4 space-y-3">
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
-          <input id="invSearch" type="text" value="${escHtml(f.search)}" placeholder="${escHtml(t('search_placeholder'))}"
-            class="lg:col-span-2 px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-xs font-semibold outline-none focus:border-blue-500" />
-          <select id="invCatFilter" class="px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-xs font-bold">
-            <option value="ALL">${escHtml(t('filter_category'))}</option>
-            ${state.categories.map(c => `<option value="${escHtml(c.id)}" ${f.categoryId === c.id ? 'selected' : ''}>${escHtml(c.name)}</option>`).join('')}
-          </select>
-          <input id="invMinPrice" type="number" value="${escHtml(f.minPrice)}" placeholder="أدنى ثمن (DH)" class="px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-xs font-semibold outline-none" />
-          <input id="invMaxPrice" type="number" value="${escHtml(f.maxPrice)}" placeholder="أعلى ثمن (DH)" class="px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-xs font-semibold outline-none" />
-        </div>
-        <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
-          <div class="flex flex-wrap items-center gap-4">
-            <label class="inline-flex items-center gap-2 text-xs font-bold text-slate-700 cursor-pointer">
-              <input id="invLowOnly" type="checkbox" ${f.lowOnly ? 'checked' : ''} class="rounded text-orange-500" />
-              <span>${escHtml(t('filter_low_stock'))}</span>
-            </label>
+      ${activeBr ? `
+        <!-- STEP 2: ULTRA-FAST ENTRY INSIDE SELECTED BRANCH (ONLY PRICE/TYPE + QTY) -->
+        <div class="glass-card rounded-3xl p-4 sm:p-5 border-2 border-blue-200/80 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-base font-black text-blue-900">تقييد داخل: ${esc(activeBr.name)}</h3>
+              <p class="text-[11px] text-slate-500 font-bold">اكتب فقط الثمن (النوع بـ DH) + العدد واضغط تقييد</p>
+            </div>
             ${admin ? `
-              <label class="inline-flex items-center gap-2 text-xs font-bold text-purple-700 cursor-pointer">
-                <input id="invToggleGrouped" type="checkbox" ${state.showGroupedAvg ? 'checked' : ''} class="rounded text-purple-600" />
-                <span>${escHtml(t('toggle_grouped'))}</span>
-              </label>
+              <button id="deleteActiveBranchBtn" type="button" class="px-3 py-1.5 rounded-xl bg-red-50 hover:bg-red-100 text-red-600 text-[11px] font-black flex items-center gap-1">
+                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                <span>حذف هذا الفرع</span>
+              </button>
             ` : ''}
           </div>
-          <div class="text-xs font-extrabold text-slate-700 bg-blue-50 px-3 py-1.5 rounded-xl border border-blue-100">
-            ${fmtNum(m.batchCount)} دفعة • ${fmtNum(m.totalPieces)} قطعة ${admin ? `• <span class="text-blue-700">${fmtMoney(m.totalCapital)}</span>` : ''}
-          </div>
-        </div>
-      </div>
 
-      ${admin && state.showGroupedAvg ? `
-        <div class="glass-card rounded-3xl p-5 border-2 border-purple-200">
-          <h3 class="text-sm font-black text-purple-800 mb-3">ملخص متوسط ثمن الجملة المرجّح</h3>
-          <div class="overflow-x-auto">
-            <table class="w-full text-xs">
-              <thead>
-                <tr class="border-b border-purple-100 text-slate-500">
-                  <th class="py-2.5 px-3 text-start">السلعة</th>
-                  <th class="py-2.5 px-3 text-start">الدفعات</th>
-                  <th class="py-2.5 px-3 text-start">العدد</th>
-                  <th class="py-2.5 px-3 text-start">متوسط ثمن الجملة</th>
-                  <th class="py-2.5 px-3 text-start">المجموع (DH)</th>
-                </tr>
-              </thead>
-              <tbody class="divide-y divide-slate-100">
-                ${grouped.map(g => `
-                  <tr>
-                    <td class="py-2.5 px-3 font-black">${escHtml(g.name)}</td>
-                    <td class="py-2.5 px-3 font-bold">${g.batchesCount}</td>
-                    <td class="py-2.5 px-3 font-extrabold">${fmtNum(g.totalQty)}</td>
-                    <td class="py-2.5 px-3 font-black text-blue-700">${fmtMoney(g.avgWholesalePrice)}</td>
-                    <td class="py-2.5 px-3 font-black text-emerald-700">${fmtMoney(g.totalCapital)}</td>
-                  </tr>
-                `).join('')}
-              </tbody>
-            </table>
+          <form id="addEntryForm" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 items-end">
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">النوع / الثمن (DH)</label>
+              <input id="entryPriceInput" type="number" min="0" step="0.01" required placeholder="مثلاً: 100"
+                class="w-full px-3.5 py-3 rounded-2xl bg-white border-2 border-blue-200 focus:border-blue-600 outline-none text-base font-black text-blue-800" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">العدد</label>
+              <input id="entryQtyInput" type="number" min="1" step="1" required placeholder="مثلاً: 10"
+                class="w-full px-3.5 py-3 rounded-2xl bg-white border-2 border-emerald-200 focus:border-emerald-600 outline-none text-base font-black text-emerald-800" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-400 mb-1">ملاحظة (اختياري)</label>
+              <input id="entryNoteInput" type="text" placeholder="اختياري..."
+                class="w-full px-3.5 py-3 rounded-2xl bg-slate-50 border border-slate-200 focus:bg-white outline-none text-xs font-semibold" />
+            </div>
+            <button type="submit" class="py-3 px-4 rounded-2xl kpi-green text-white text-sm font-black flex items-center justify-center gap-1.5 hover:opacity-95 transition">
+              <i data-lucide="plus" class="w-4 h-4"></i>
+              <span>تقييد</span>
+            </button>
+          </form>
+
+          <!-- LIST OF RECORDED TYPES IN THIS BRANCH -->
+          <div class="pt-2 border-t border-slate-200/70">
+            <div class="flex items-center justify-between mb-2.5">
+              <span class="text-xs font-black text-slate-700">المسجّل في ${esc(activeBr.name)}</span>
+              <span class="text-xs font-extrabold text-slate-600">
+                العدد: <b class="text-purple-700">${fmtNum(activeBr.branchQty)}</b>
+                ${admin ? ` • الطوطال: <b class="text-emerald-700">${fmtMoney(activeBr.branchTotal)}</b>` : ''}
+              </span>
+            </div>
+
+            ${activeBr.entries.length === 0 ? `
+              <p class="text-xs text-slate-400 font-bold py-4 text-center">لم يتم تسجيل أي نوع في هذا الفرع بعد.</p>
+            ` : `
+              <div class="overflow-x-auto rounded-2xl border border-slate-200/80">
+                <table class="w-full text-xs sm:text-sm">
+                  <thead class="bg-slate-100/80 text-slate-600 text-xs">
+                    <tr>
+                      <th class="py-2.5 px-3 text-start">النوع (الثمن)</th>
+                      <th class="py-2.5 px-3 text-start">العدد</th>
+                      ${admin ? `<th class="py-2.5 px-3 text-start">المجموع (DH)</th>` : ''}
+                      <th class="py-2.5 px-3 text-start">ملاحظة</th>
+                      ${admin ? `<th class="py-2.5 px-3 text-center">إدارة</th>` : ''}
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-100 bg-white/80">
+                    ${activeBr.entries.map(e => `
+                      <tr class="hover:bg-blue-50/40">
+                        <td class="py-2.5 px-3 font-black text-blue-800">نوع ${fmtMoney(e.price)}</td>
+                        <td class="py-2.5 px-3 font-black text-slate-900">${fmtNum(e.qty)}</td>
+                        ${admin ? `<td class="py-2.5 px-3 font-black text-emerald-700">${fmtMoney(e.price * e.qty)}</td>` : ''}
+                        <td class="py-2.5 px-3 text-slate-500 text-xs">${esc(e.note || '—')}</td>
+                        ${admin ? `
+                          <td class="py-2.5 px-3">
+                            <div class="flex items-center justify-center gap-1.5">
+                              <button type="button" data-edit-entry="${esc(e.id)}" class="p-1.5 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-700"><i data-lucide="pencil" class="w-3.5 h-3.5"></i></button>
+                              <button type="button" data-del-entry="${esc(e.id)}" class="p-1.5 rounded-lg bg-red-50 hover:bg-red-100 text-red-600"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+                            </div>
+                          </td>
+                        ` : ''}
+                      </tr>
+                    `).join('')}
+                  </tbody>
+                </table>
+              </div>
+            `}
           </div>
         </div>
       ` : ''}
-
-      <div class="glass-card rounded-3xl overflow-hidden">
-        <div class="overflow-x-auto">
-          <table class="w-full text-xs sm:text-sm">
-            <thead class="bg-slate-900/5 text-slate-600 text-xs">
-              <tr>
-                <th class="py-3.5 px-4 text-start">${escHtml(t('col_item'))}</th>
-                <th class="py-3.5 px-3 text-start">${escHtml(t('col_branch'))}</th>
-                <th class="py-3.5 px-3 text-start">${escHtml(t('col_qty'))}</th>
-                <th class="py-3.5 px-3 text-start">${escHtml(t('col_price'))}</th>
-                ${admin ? `<th class="py-3.5 px-3 text-start">${escHtml(t('col_total'))}</th>` : ''}
-                <th class="py-3.5 px-4 text-center">${escHtml(t('col_actions'))}</th>
-              </tr>
-            </thead>
-            <tbody class="divide-y divide-slate-100 bg-white/60">
-              ${filtered.map(b => {
-                const cat = getCategory(b.categoryId);
-                const total = (Number(b.quantity) || 0) * (Number(b.wholesalePrice) || 0);
-                const isLow = Number(b.quantity) <= (Number(b.minStock) || 0);
-                return `
-                  <tr class="hover:bg-blue-50/40 transition">
-                    <td class="py-3 px-4">
-                      <div class="font-black text-slate-900 flex items-center gap-1.5">
-                        <span class="w-2 h-2 rounded-full shrink-0" style="background:${escHtml(cat.color)}"></span>
-                        <span>${escHtml(b.name)}</span>
-                        ${isLow ? `<span class="px-1.5 py-0.5 rounded-md bg-orange-100 text-orange-700 text-[10px] font-black">قليل</span>` : ''}
-                      </div>
-                      ${b.notes ? `<div class="text-[11px] text-slate-400 font-medium">${escHtml(b.notes)}</div>` : ''}
-                    </td>
-                    <td class="py-3 px-3 text-xs font-bold text-slate-700">${escHtml(getBranchName(b.branchId))}</td>
-                    <td class="py-3 px-3 font-black ${isLow ? 'text-orange-600' : 'text-slate-900'}">${fmtNum(b.quantity)}</td>
-                    <td class="py-3 px-3 font-extrabold text-blue-700">${fmtMoney(b.wholesalePrice)}</td>
-                    ${admin ? `<td class="py-3 px-3 font-black text-emerald-700">${fmtMoney(total)}</td>` : ''}
-                    <td class="py-3 px-4">
-                      <div class="flex items-center justify-center gap-1.5">
-                        <button type="button" data-act="in" data-id="${escHtml(b.id)}" class="px-2.5 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-[11px] font-extrabold">+ ${escHtml(t('btn_in'))}</button>
-                        <button type="button" data-act="out" data-id="${escHtml(b.id)}" class="px-2.5 py-1.5 rounded-xl bg-orange-50 hover:bg-orange-100 text-orange-700 text-[11px] font-extrabold">- ${escHtml(t('btn_out'))}</button>
-                        ${admin ? `
-                          <button type="button" data-act="edit" data-id="${escHtml(b.id)}" class="p-1.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-700"><i data-lucide="pencil" class="w-3.5 h-3.5"></i></button>
-                          <button type="button" data-act="delete" data-id="${escHtml(b.id)}" class="p-1.5 rounded-xl bg-red-50 hover:bg-red-100 text-red-600"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
-                        ` : ''}
-                      </div>
-                    </td>
-                  </tr>
-                `;
-              }).join('') || `<tr><td colspan="${admin ? 6 : 5}" class="py-10 text-center text-slate-400 font-bold">لا توجد سلع مطابقة</td></tr>`}
-            </tbody>
-          </table>
-        </div>
-      </div>
     `;
 
-    document.getElementById('invSearch').addEventListener('input', (e) => { state.filters.search = e.target.value; renderInventory(container); if (window.lucide) lucide.createIcons(); });
-    document.getElementById('invCatFilter').addEventListener('change', (e) => { state.filters.categoryId = e.target.value; renderCurrentView(); });
-    document.getElementById('invMinPrice').addEventListener('input', (e) => { state.filters.minPrice = e.target.value; renderCurrentView(); });
-    document.getElementById('invMaxPrice').addEventListener('input', (e) => { state.filters.maxPrice = e.target.value; renderCurrentView(); });
-    document.getElementById('invLowOnly').addEventListener('change', (e) => { state.filters.lowOnly = e.target.checked; renderCurrentView(); });
-    const grp = document.getElementById('invToggleGrouped');
-    if (grp) grp.addEventListener('change', (e) => { state.showGroupedAvg = e.target.checked; renderCurrentView(); });
-
-    container.querySelectorAll('[data-act]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const act = btn.dataset.act;
-        const id = btn.dataset.id;
-        const batch = state.batches.find(x => x.id === id);
-        if (!batch) return;
-        if (act === 'in') openMovementModal(batch, 'IN');
-        else if (act === 'out') openMovementModal(batch, 'OUT');
-        else if (act === 'edit') {
-          if (!isAdmin()) return showToast(t('admin_only_err'), 'error');
-          openBatchModal(batch);
-        } else if (act === 'delete') {
-          if (!isAdmin()) return showToast(t('admin_only_err'), 'error');
-          openConfirm('تأكيد الحذف', `حذف "${batch.name}" (${batch.quantity} × ${batch.wholesalePrice} DH)؟`, () => {
-            state.batches = state.batches.filter(x => x.id !== id);
-            state.history.unshift({
-              id: uid('h'), date: new Date().toISOString(), user: currentUser.username, type: 'DELETE',
-              branchId: batch.branchId, itemName: batch.name, qtyDelta: -batch.quantity,
-              wholesalePrice: batch.wholesalePrice, capitalDelta: -(batch.quantity * batch.wholesalePrice), note: 'حذف الدفعة'
-            });
-            saveState();
-            renderCurrentView();
-            showToast('تم الحذف بنجاح', 'warning');
-          });
-        }
-      });
-    });
-  }
-
-  // =================== VIEW 3: BRANCHES ===================
-  function renderBranches(container) {
-    const admin = isAdmin();
-    const branchStats = calcByBranch();
-    const totalAll = calcMetrics(state.batches).totalCapital;
-    container.innerHTML = `
-      <div class="glass-card rounded-3xl p-5">
-        <h3 class="text-sm font-black text-slate-800 mb-3">إضافة فرع جديد (يكفي الاسم فقط)</h3>
-        <form id="addBranchForm" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-          <input id="newBranchName" type="text" required placeholder="اسم الفرع الجديد..." class="px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-xs font-bold" />
-          <input id="newBranchLoc" type="text" placeholder="العنوان (اختياري)" class="px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-xs font-semibold" />
-          <button type="submit" class="px-4 py-2.5 rounded-xl kpi-blue text-white text-xs font-bold">+ إنشاء فرع</button>
-        </form>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
-        ${branchStats.map(br => {
-          const share = totalAll > 0 ? ((br.totalCapital / totalAll) * 100).toFixed(1) : '0.0';
-          return `
-            <div class="glass-card glass-3d rounded-3xl p-5 flex flex-col justify-between gap-4">
-              <div>
-                <div class="flex items-center justify-between mb-2">
-                  <div class="flex items-center gap-2">
-                    <span class="w-3.5 h-3.5 rounded-full" style="background:${escHtml(br.color)}"></span>
-                    <h4 class="text-base font-black text-slate-900">${escHtml(br.name)}</h4>
-                  </div>
-                  ${admin ? `<span class="px-2.5 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-black">${share}%</span>` : ''}
-                </div>
-                ${admin ? `
-                  <div class="mt-3 p-3.5 rounded-2xl bg-gradient-to-l from-blue-50 to-purple-50 border border-blue-100">
-                    <div class="text-[11px] font-bold text-slate-500">قيمة المخزون المستقل (ثمن الجملة)</div>
-                    <div class="text-2xl font-black text-slate-900 mt-0.5">${fmtMoney(br.totalCapital)}</div>
-                  </div>
-                ` : ''}
-                <div class="grid grid-cols-2 gap-2 mt-3 text-center">
-                  <div class="p-2 rounded-xl bg-white/80 border border-slate-100">
-                    <div class="text-[10px] text-slate-500 font-bold">الدفعات</div>
-                    <div class="text-sm font-black text-slate-800">${fmtNum(br.batchCount)}</div>
-                  </div>
-                  <div class="p-2 rounded-xl bg-white/80 border border-slate-100">
-                    <div class="text-[10px] text-slate-500 font-bold">القطع</div>
-                    <div class="text-sm font-black text-slate-800">${fmtNum(br.totalPieces)}</div>
-                  </div>
-                </div>
-              </div>
-              <div class="flex items-center gap-2 pt-2 border-t border-slate-100">
-                <button type="button" data-open-br="${escHtml(br.id)}" class="flex-1 py-2 rounded-xl kpi-blue text-white text-xs font-bold">دخول للفرع</button>
-                ${admin ? `<button type="button" data-del-br="${escHtml(br.id)}" class="px-3 py-2 rounded-xl bg-red-50 hover:bg-red-100 text-red-600 text-xs font-bold"><i data-lucide="trash-2" class="w-4 h-4"></i></button>` : ''}
-              </div>
-            </div>
-          `;
-        }).join('')}
-      </div>
-    `;
-
-    document.getElementById('addBranchForm').addEventListener('submit', (e) => {
+    // Bind new branch form
+    document.getElementById('newBranchForm').addEventListener('submit', (e) => {
       e.preventDefault();
-      const name = document.getElementById('newBranchName').value.trim();
-      const loc = document.getElementById('newBranchLoc').value.trim();
+      const name = document.getElementById('newBranchNameInput').value.trim();
       if (!name) return;
-      const br = addBranchQuick(name);
-      if (br) {
-        br.location = loc;
-        saveState();
-        renderCurrentView();
-        showToast(`تمت إضافة "${name}" بنجاح`, 'success');
+      const existing = state.branches.find(b => b.name.toLowerCase() === name.toLowerCase());
+      if (existing) {
+        selectedBranchId = existing.id;
+        renderApp();
+        return showToast('هذا الفرع موجود مسبقاً وتم فتحه', 'info');
       }
+      const br = { id: uid('br'), name, createdAt: new Date().toISOString() };
+      state.branches.push(br);
+      selectedBranchId = br.id;
+      saveState();
+      renderApp();
+      showToast(`تم إنشاء "${name}" بنجاح`, 'success');
     });
 
-    container.querySelectorAll('[data-open-br]').forEach(btn => {
+    // Bind branch selector buttons
+    container.querySelectorAll('[data-select-branch]').forEach(btn => {
       btn.addEventListener('click', () => {
-        state.activeBranchId = btn.dataset.openBr;
-        state.activeView = 'inventory';
-        saveState(false);
-        populateGlobalBranchSelect();
-        renderCurrentView();
+        selectedBranchId = btn.dataset.selectBranch;
+        renderApp();
       });
     });
 
-    container.querySelectorAll('[data-del-br]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        if (!isAdmin()) return showToast(t('admin_only_err'), 'error');
-        const id = btn.dataset.delBr;
-        if (state.branches.length <= 1) return showToast('يجب الاحتفاظ بفرع واحد على الأقل', 'error');
-        if (state.batches.some(b => b.branchId === id)) return showToast('انقل مخزون الفرع أولاً قبل حذفه', 'warning');
-        openConfirm('حذف الفرع', `حذف "${getBranchName(id)}"؟`, () => {
-          state.branches = state.branches.filter(b => b.id !== id);
-          if (state.activeBranchId === id) state.activeBranchId = 'ALL';
+    // Bind add entry form
+    const entryForm = document.getElementById('addEntryForm');
+    if (entryForm && activeBr) {
+      entryForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const price = parseFloat(document.getElementById('entryPriceInput').value);
+        const qty = parseInt(document.getElementById('entryQtyInput').value, 10);
+        const note = document.getElementById('entryNoteInput').value.trim();
+        if (isNaN(price) || price < 0 || isNaN(qty) || qty < 1) return showToast('أدخل الثمن والعدد بشكل صحيح', 'error');
+
+        state.entries.unshift({
+          id: uid('en'),
+          branchId: activeBr.id,
+          price,
+          qty,
+          note,
+          by: currentRole,
+          createdAt: new Date().toISOString()
+        });
+        saveState();
+        renderApp();
+        showToast(`تم تقييد نوع ${price} DH — العدد ${qty}`, 'success');
+      });
+    }
+
+    // Admin edit/delete entry & delete branch
+    const delBrBtn = document.getElementById('deleteActiveBranchBtn');
+    if (delBrBtn && activeBr) {
+      delBrBtn.addEventListener('click', () => {
+        openConfirm('حذف الفرع', `هل تريد حذف "${activeBr.name}" وجميع الأنواع المسجلة بداخله؟`, () => {
+          state.entries = state.entries.filter(x => x.branchId !== activeBr.id);
+          state.branches = state.branches.filter(x => x.id !== activeBr.id);
+          selectedBranchId = state.branches[0] ? state.branches[0].id : '';
           saveState();
-          populateGlobalBranchSelect();
-          renderCurrentView();
-          showToast('تم حذف الفرع', 'info');
+          renderApp();
+          showToast('تم حذف الفرع', 'warning');
+        });
+      });
+    }
+
+    container.querySelectorAll('[data-edit-entry]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const item = state.entries.find(x => x.id === btn.dataset.editEntry);
+        if (!item) return;
+        document.getElementById('editEntryId').value = item.id;
+        document.getElementById('editEntryPrice').value = item.price;
+        document.getElementById('editEntryQty').value = item.qty;
+        document.getElementById('editEntryNote').value = item.note || '';
+        document.getElementById('editEntryModal').classList.remove('hidden');
+      });
+    });
+
+    container.querySelectorAll('[data-del-entry]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const id = btn.dataset.delEntry;
+        openConfirm('حذف السجل', 'هل أنت متأكد من حذف هذا السجل؟', () => {
+          state.entries = state.entries.filter(x => x.id !== id);
+          saveState();
+          renderApp();
+          showToast('تم الحذف', 'warning');
         });
       });
     });
   }
 
-  // =================== VIEW 4: CATEGORIES ===================
-  function renderCategories(container) {
-    const admin = isAdmin();
-    const scoped = getScopedBatches();
-    const catStats = calcByCategory(scoped);
+  // =================== TAB 2: SIMPLE & COMPLETE REPORT + FRENCH EXCEL (ADMIN ONLY) ===================
+  function renderReportView(container) {
+    if (!isAdmin()) return;
+    const { branchesReport, grandQty, grandTotal } = buildBranchReport();
+
     container.innerHTML = `
-      <div class="glass-card rounded-3xl p-5">
-        <h3 class="text-sm font-black text-slate-800 mb-3">إضافة نوع / فئة جديدة</h3>
-        <form id="addCatForm" class="flex flex-wrap gap-3">
-          <input id="newCatName" type="text" required placeholder="اسم النوع الجديد..." class="flex-1 min-w-[200px] px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-xs font-bold" />
-          <input id="newCatColor" type="color" value="#7C3AED" class="w-12 h-10 rounded-xl border border-slate-200 cursor-pointer bg-white p-1" />
-          <button type="submit" class="px-5 py-2.5 rounded-xl kpi-purple text-white text-xs font-bold">+ إضافة</button>
-        </form>
-      </div>
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
-        ${catStats.map(c => `
-          <div class="glass-card glass-3d rounded-3xl p-4 space-y-3">
-            <div class="flex items-center justify-between">
-              <div class="flex items-center gap-2">
-                <span class="w-3.5 h-3.5 rounded-full" style="background:${escHtml(c.color)}"></span>
-                <span class="font-black text-sm text-slate-900">${escHtml(c.name)}</span>
-              </div>
-              ${admin ? `<button type="button" data-del-cat="${escHtml(c.id)}" class="p-1.5 rounded-lg text-slate-400 hover:text-red-600"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>` : ''}
-            </div>
-            ${admin ? `<div class="text-xl font-black text-slate-900">${fmtMoney(c.totalCapital)}</div>` : ''}
-            <div class="flex items-center justify-between text-xs font-bold text-slate-500 pt-2 border-t border-slate-100">
-              <span>${fmtNum(c.totalPieces)} قطعة</span>
-              <span>${fmtNum(c.batchCount)} دفعة</span>
-            </div>
-          </div>
-        `).join('')}
-      </div>
-    `;
-
-    document.getElementById('addCatForm').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const name = document.getElementById('newCatName').value.trim();
-      const color = document.getElementById('newCatColor').value;
-      if (!name) return;
-      state.categories.push({ id: uid('cat'), name, color });
-      saveState();
-      renderCurrentView();
-      showToast(`تمت إضافة "${name}"`, 'success');
-    });
-
-    container.querySelectorAll('[data-del-cat]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        if (!isAdmin()) return showToast(t('admin_only_err'), 'error');
-        const id = btn.dataset.delCat;
-        if (state.batches.some(b => b.categoryId === id)) return showToast('هذا النوع يحتوي على سلع حالياً', 'warning');
-        state.categories = state.categories.filter(c => c.id !== id);
-        saveState();
-        renderCurrentView();
-      });
-    });
-  }
-
-  // =================== VIEW 5: HISTORY ===================
-  function renderHistory(container) {
-    const admin = isAdmin();
-    const logs = state.activeBranchId === 'ALL' ? state.history : state.history.filter(h => h.branchId === state.activeBranchId || h.destBranchId === state.activeBranchId);
-    container.innerHTML = `
-      <div class="glass-card rounded-3xl overflow-hidden">
-        <div class="overflow-x-auto">
-          <table class="w-full text-xs">
-            <thead class="bg-slate-900/5 text-slate-600">
-              <tr>
-                <th class="py-3 px-4 text-start">التاريخ</th>
-                <th class="py-3 px-3 text-start">العملية</th>
-                <th class="py-3 px-3 text-start">السلعة</th>
-                <th class="py-3 px-3 text-start">الفرع</th>
-                <th class="py-3 px-3 text-start">العدد</th>
-                <th class="py-3 px-3 text-start">الثمن</th>
-                ${admin ? `<th class="py-3 px-3 text-start">الأثر المالي</th>` : ''}
-                <th class="py-3 px-3 text-start">المستخدم</th>
-              </tr>
-            </thead>
-            <tbody class="divide-y divide-slate-100 bg-white/70">
-              ${logs.map(h => {
-                const brText = h.type === 'TRANSFER' ? `${getBranchName(h.branchId)} ← ${getBranchName(h.destBranchId)}` : getBranchName(h.branchId);
-                return `
-                  <tr>
-                    <td class="py-2.5 px-4 text-slate-500 whitespace-nowrap">${fmtDate(h.date)}</td>
-                    <td class="py-2.5 px-3 font-black text-blue-700">${escHtml(h.type)}</td>
-                    <td class="py-2.5 px-3 font-black">${escHtml(h.itemName)}</td>
-                    <td class="py-2.5 px-3 font-bold">${escHtml(brText)}</td>
-                    <td class="py-2.5 px-3 font-black">${h.qtyDelta > 0 ? '+' : ''}${fmtNum(h.qtyDelta)}</td>
-                    <td class="py-2.5 px-3 font-bold">${fmtMoney(h.wholesalePrice)}</td>
-                    ${admin ? `<td class="py-2.5 px-3 font-black ${h.capitalDelta >= 0 ? 'text-emerald-700' : 'text-red-600'}">${h.capitalDelta > 0 ? '+' : ''}${fmtMoney(h.capitalDelta)}</td>` : ''}
-                    <td class="py-2.5 px-3 text-slate-600">${escHtml(h.user)}</td>
-                  </tr>
-                `;
-              }).join('')}
-            </tbody>
-          </table>
-        </div>
-      </div>
-    `;
-  }
-
-  // =================== VIEW 6: REPORTS (ADMIN ONLY) ===================
-  function renderReports(container) {
-    if (!isAdmin()) {
-      container.innerHTML = `<div class="glass-card rounded-3xl p-8 text-center font-black text-red-600">🔒 التقارير والمجموع مخصصة للمدير فقط</div>`;
-      return;
-    }
-    const scoped = getScopedBatches();
-    const globalMetrics = calcMetrics(state.batches);
-    const branchStats = calcByBranch();
-    container.innerHTML = `
+      <!-- ACTIONS -->
       <div class="flex flex-wrap items-center justify-between gap-3 no-print">
-        <div class="text-sm font-black text-slate-800">التقرير الشامل لرأس المال (ثمن الجملة فقط)</div>
-        <div class="flex items-center gap-2">
-          <button id="exportExcelBtn" type="button" class="px-4 py-2 rounded-2xl kpi-green text-white text-xs font-bold flex items-center gap-1.5">
-            <i data-lucide="file-spreadsheet" class="w-4 h-4"></i><span>تصدير Excel</span>
+        <h2 class="text-base font-black text-slate-900">التقرير الكامل والمرتب لجميع الفروع</h2>
+        <div class="flex flex-wrap gap-2">
+          <button id="exportExcelFrBtn" type="button" class="px-4 py-2.5 rounded-2xl kpi-green text-white text-xs font-black flex items-center gap-1.5 hover:opacity-95 transition">
+            <i data-lucide="file-spreadsheet" class="w-4 h-4"></i>
+            <span>تصدير Excel بالفرنسية (.xlsx)</span>
           </button>
-          <button id="printPdfBtn" type="button" class="px-4 py-2 rounded-2xl kpi-orange text-white text-xs font-bold flex items-center gap-1.5">
-            <i data-lucide="printer" class="w-4 h-4"></i><span>طباعة / PDF</span>
+          <button id="printReportBtn" type="button" class="px-4 py-2.5 rounded-2xl kpi-orange text-white text-xs font-black flex items-center gap-1.5 hover:opacity-95 transition">
+            <i data-lucide="printer" class="w-4 h-4"></i>
+            <span>طباعة / PDF</span>
           </button>
         </div>
       </div>
 
-      <div class="glass-card rounded-3xl p-5 space-y-4">
-        <div class="p-4 rounded-2xl bg-gradient-to-l from-blue-600 to-purple-600 text-white flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <div class="text-xs font-bold text-blue-100">إجمالي رأس المال في جميع الفروع</div>
-            <div class="text-3xl font-black mt-1">${fmtMoney(globalMetrics.totalCapital)}</div>
-          </div>
-          <div class="text-xs font-bold space-y-1">
-            <div>عدد الفروع: ${state.branches.length}</div>
-            <div>مجموع القطع: ${fmtNum(globalMetrics.totalPieces)}</div>
-            <div>مجموع الدفعات: ${fmtNum(globalMetrics.batchCount)}</div>
-          </div>
+      <!-- GRAND TOTAL HEADER -->
+      <div class="kpi-blue rounded-3xl p-5 text-white flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <div class="text-xs font-bold text-blue-100">المجموع العام لجميع الفروع (ثمن الجملة فقط)</div>
+          <div class="text-3xl sm:text-4xl font-black mt-1">${fmtMoney(grandTotal)}</div>
         </div>
-        <div class="overflow-x-auto">
-          <table class="w-full text-xs sm:text-sm">
-            <thead class="bg-slate-100 text-slate-700">
-              <tr>
-                <th class="py-3 px-4 text-start">الفرع</th>
-                <th class="py-3 px-3 text-start">الدفعات</th>
-                <th class="py-3 px-3 text-start">القطع</th>
-                <th class="py-3 px-3 text-start">رأس المال (DH)</th>
-              </tr>
-            </thead>
-            <tbody class="divide-y divide-slate-100">
-              ${branchStats.map(b => `
-                <tr>
-                  <td class="py-3 px-4 font-black">${escHtml(b.name)}</td>
-                  <td class="py-3 px-3 font-bold">${fmtNum(b.batchCount)}</td>
-                  <td class="py-3 px-3 font-bold">${fmtNum(b.totalPieces)}</td>
-                  <td class="py-3 px-3 font-black text-emerald-700">${fmtMoney(b.totalCapital)}</td>
-                </tr>
-              `).join('')}
-            </tbody>
-          </table>
+        <div class="flex gap-5 text-center">
+          <div>
+            <div class="text-[11px] font-bold text-blue-100">مجموع العدد</div>
+            <div class="text-2xl font-black">${fmtNum(grandQty)}</div>
+          </div>
+          <div>
+            <div class="text-[11px] font-bold text-blue-100">الفروع</div>
+            <div class="text-2xl font-black">${branchesReport.length}</div>
+          </div>
         </div>
       </div>
+
+      ${branchesReport.length === 0 ? `
+        <div class="glass-card rounded-3xl p-8 text-center text-sm font-bold text-slate-400">
+          لا توجد بيانات بعد لإنشاء التقرير. أضف فروعاً وأنواعاً أولاً.
+        </div>
+      ` : `
+        <div class="space-y-4">
+          ${branchesReport.map(br => `
+            <div class="glass-card rounded-3xl overflow-hidden">
+              <div class="px-5 py-3.5 bg-gradient-to-l from-blue-50 to-purple-50 border-b border-slate-200/80 flex flex-wrap items-center justify-between gap-2">
+                <h3 class="text-base font-black text-slate-900">${esc(br.name)}</h3>
+                <div class="flex items-center gap-3 text-xs font-black">
+                  <span class="px-3 py-1 rounded-xl bg-white border border-purple-200 text-purple-800">العدد: ${fmtNum(br.branchQty)}</span>
+                  <span class="px-3 py-1 rounded-xl bg-emerald-600 text-white">الطوطال: ${fmtMoney(br.branchTotal)}</span>
+                </div>
+              </div>
+              <div class="overflow-x-auto">
+                <table class="w-full text-xs sm:text-sm">
+                  <thead class="bg-slate-50 text-slate-500 text-xs">
+                    <tr>
+                      <th class="py-2.5 px-5 text-start">النوع (ثمن الجملة)</th>
+                      <th class="py-2.5 px-4 text-start">مجموع العدد</th>
+                      <th class="py-2.5 px-4 text-start">مجموع الثمن (DH)</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-100 bg-white">
+                    ${br.groupedTypes.map(g => `
+                      <tr>
+                        <td class="py-2.5 px-5 font-black text-blue-800">نوع ${fmtMoney(g.price)}</td>
+                        <td class="py-2.5 px-4 font-black text-slate-900">${fmtNum(g.qty)}</td>
+                        <td class="py-2.5 px-4 font-black text-emerald-700">${fmtMoney(g.total)}</td>
+                      </tr>
+                    `).join('') || `<tr><td colspan="3" class="py-4 text-center text-slate-400 font-bold">فارغ</td></tr>`}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `}
     `;
 
-    document.getElementById('printPdfBtn').addEventListener('click', () => window.print());
-    document.getElementById('exportExcelBtn').addEventListener('click', () => {
-      const headers = ['السلعة', 'النوع', 'الفرع', 'العدد', 'ثمن الجملة (DH)', 'المجموع (DH)'];
-      const rows = scoped.map(b => [b.name, getCategory(b.categoryId).name, getBranchName(b.branchId), b.quantity, b.wholesalePrice, (b.quantity * b.wholesalePrice).toFixed(2)]);
-      const csv = '\uFEFF' + [headers, ...rows].map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
+    document.getElementById('printReportBtn').addEventListener('click', () => window.print());
+    document.getElementById('exportExcelFrBtn').addEventListener('click', exportStructuredFrenchExcel);
+  }
+
+  function exportStructuredFrenchExcel() {
+    const { branchesReport, grandQty, grandTotal } = buildBranchReport();
+    const dateStr = new Date().toISOString().slice(0, 10);
+
+    // Sheet 1: Detailed Report in French
+    const detailRows = [
+      ['NOUR STOCK CAPITAL PRO — RAPPORT COMPLET DU CAPITAL (PRIX DE GROS)'],
+      ['Date d\'exportation', new Date().toLocaleString('fr-FR')],
+      [],
+      ['Branche / Section', 'Type (Prix Gros DH)', 'Quantité Totale', 'Prix Unitaire (DH)', 'Total (DH)']
+    ];
+
+    branchesReport.forEach(br => {
+      if (br.groupedTypes.length === 0) {
+        detailRows.push([br.name, '—', 0, 0, 0]);
+      } else {
+        br.groupedTypes.forEach(g => {
+          detailRows.push([br.name, `Type ${g.price} DH`, g.qty, g.price, Number(g.total.toFixed(2))]);
+        });
+      }
+      detailRows.push([`SOUS-TOTAL : ${br.name}`, '', br.branchQty, '', Number(br.branchTotal.toFixed(2))]);
+      detailRows.push([]);
+    });
+
+    detailRows.push(['TOTAL GÉNÉRAL (TOUTES BRANCHES)', '', grandQty, '', Number(grandTotal.toFixed(2))]);
+
+    // Sheet 2: Summary per Branch in French
+    const summaryRows = [
+      ['RÉSUMÉ PAR BRANCHE — NOUR STOCK CAPITAL PRO'],
+      ['Date', dateStr],
+      [],
+      ['Branche / Section', 'Nombre de Types', 'Quantité Totale', 'Capital Total (DH)']
+    ];
+    branchesReport.forEach(br => {
+      summaryRows.push([br.name, br.groupedTypes.length, br.branchQty, Number(br.branchTotal.toFixed(2))]);
+    });
+    summaryRows.push(['TOTAL GÉNÉRAL', '', grandQty, Number(grandTotal.toFixed(2))]);
+
+    if (window.XLSX) {
+      const wb = XLSX.utils.book_new();
+      const ws1 = XLSX.utils.aoa_to_sheet(detailRows);
+      ws1['!cols'] = [{ wch: 28 }, { wch: 22 }, { wch: 18 }, { wch: 20 }, { wch: 20 }];
+      XLSX.utils.book_append_sheet(wb, ws1, 'Rapport_Complet');
+
+      const ws2 = XLSX.utils.aoa_to_sheet(summaryRows);
+      ws2['!cols'] = [{ wch: 28 }, { wch: 18 }, { wch: 18 }, { wch: 22 }];
+      XLSX.utils.book_append_sheet(wb, ws2, 'Resume_Branches');
+
+      XLSX.writeFile(wb, `Rapport_Capital_Nour_${dateStr}.xlsx`);
+      showToast('تم تصدير ملف Excel بالفرنسية بنجاح (.xlsx)', 'success');
+    } else {
+      // Offline CSV fallback with UTF-8 BOM
+      const csv = '\uFEFF' + detailRows.map(r => r.map(v => `"${String(v == null ? '' : v).replace(/"/g, '""')}"`).join(';')).join('\n');
       const a = document.createElement('a');
       a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
-      a.download = `nour-stock-${new Date().toISOString().slice(0, 10)}.csv`;
+      a.download = `Rapport_Capital_Nour_${dateStr}.csv`;
       a.click();
-      showToast('تم تصدير ملف Excel بنجاح', 'success');
-    });
+      showToast('تم التصدير بصيغة CSV بالفرنسية', 'success');
+    }
   }
 
-  // =================== VIEW 7: SETTINGS (CHANGE PASSWORDS + CLOUD SYNC + BACKUP) ===================
-  function renderSettings(container) {
-    if (!isAdmin()) {
-      container.innerHTML = `<div class="glass-card rounded-3xl p-8 text-center font-black text-red-600">🔒 الإعدادات وتغيير الكود مخصصة للمدير فقط</div>`;
-      return;
-    }
-    const cloudUrl = (state.cloudConfig && state.cloudConfig.url) || '';
-    const autoSync = state.cloudConfig ? state.cloudConfig.autoSync : true;
-
+  // =================== TAB 3: SETTINGS (CHANGE CODES + CLOUD SYNC + BACKUP/RESTORE) ===================
+  function renderSettingsView(container) {
+    if (!isAdmin()) return;
     container.innerHTML = `
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
-        <!-- CLOUD SYNC (FIREBASE REALTIME DB) -->
-        <div class="glass-card rounded-3xl p-5 space-y-4 border-2 border-blue-200">
-          <h3 class="text-sm font-black text-blue-900 flex items-center gap-2">
-            <i data-lucide="cloud" class="w-4 h-4 text-blue-600"></i>
-            <span>الحفظ على الإنترنت (مزامنة الهاتف والكمبيوتر عبر Firebase)</span>
-          </h3>
-          <p class="text-xs text-slate-600 leading-relaxed">
-            التطبيق يحفظ تلقائياً في الهاتف، وللحفظ والمزامنة على الإنترنت بين جميع الهواتف، أنشئ قاعدة <b>Firebase Realtime Database</b> مجانية وألصق رابطها هنا:
-          </p>
-          <form id="cloudConfigForm" class="space-y-3">
-            <input id="cloudUrlInput" type="url" value="${escHtml(cloudUrl)}" placeholder="https://your-project-default-rtdb.firebaseio.com"
-              class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-blue-200 text-xs font-bold dir-ltr" />
-            <label class="inline-flex items-center gap-2 text-xs font-bold text-slate-700 cursor-pointer">
-              <input id="cloudAutoSyncChk" type="checkbox" ${autoSync ? 'checked' : ''} class="rounded text-blue-600" />
-              <span>مزامنة تلقائية للنت بعد كل عملية</span>
-            </label>
-            <div class="flex flex-wrap gap-2">
-              <button type="submit" class="px-4 py-2 rounded-xl kpi-blue text-white text-xs font-bold">حفظ الرابط</button>
-              <button id="btnCloudPush" type="button" class="px-4 py-2 rounded-xl kpi-green text-white text-xs font-bold">رفع للنت الآن ☁️</button>
-              <button id="btnCloudPull" type="button" class="px-4 py-2 rounded-xl kpi-purple text-white text-xs font-bold">جلب من النت ⬇️</button>
-            </div>
-          </form>
-        </div>
-
-        <!-- CHANGE PASSWORDS (ADMIN & STAFF) -->
+        <!-- CHANGE PASSWORDS / CODES -->
         <div class="glass-card rounded-3xl p-5 space-y-4 border-2 border-purple-200">
           <h3 class="text-sm font-black text-purple-900 flex items-center gap-2">
             <i data-lucide="key-round" class="w-4 h-4 text-purple-600"></i>
-            <span>تغيير الكود السري (المدير والموظفين)</span>
+            <span>تغيير كود المدير وكود الموظف</span>
           </h3>
-          <form id="changePasswordForm" class="space-y-3">
+          <form id="codesForm" class="space-y-3">
             <div>
-              <label class="block text-xs font-bold text-slate-600 mb-1">اختر الحساب</label>
-              <select id="cpUserSelect" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-xs font-bold">
-                ${state.users.map(u => `<option value="${escHtml(u.id)}">${escHtml(u.fullName)} (@${escHtml(u.username)} — ${u.role})</option>`).join('')}
-              </select>
-            </div>
-            <div>
-              <label class="block text-xs font-bold text-slate-600 mb-1">الكود / كلمة المرور الجديدة</label>
-              <input id="cpNewPassword" type="text" required minlength="3" placeholder="اكتب الكود الجديد..."
+              <label class="block text-xs font-bold text-slate-600 mb-1">كود المدير (Admin — يرى المجموع والتقارير)</label>
+              <input id="adminCodeInput" type="text" required minlength="2" value="${esc(state.codes.admin)}"
                 class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-purple-200 text-sm font-black" />
             </div>
-            <button type="submit" class="px-5 py-2.5 rounded-xl kpi-purple text-white text-xs font-bold">تغيير وحفظ الكود</button>
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">كود الموظف (Staff — لا يرى المجموع)</label>
+              <input id="staffCodeInput" type="text" required minlength="2" value="${esc(state.codes.staff)}"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-blue-200 text-sm font-black" />
+            </div>
+            <button type="submit" class="w-full py-2.5 rounded-xl kpi-purple text-white text-xs font-black">
+              حفظ الأكواد الجديدة
+            </button>
+          </form>
+        </div>
+
+        <!-- CLOUD SYNC (FAST & RELIABLE FIREBASE REALTIME DB) -->
+        <div class="glass-card rounded-3xl p-5 space-y-4 border-2 border-blue-200">
+          <h3 class="text-sm font-black text-blue-900 flex items-center gap-2">
+            <i data-lucide="cloud" class="w-4 h-4 text-blue-600"></i>
+            <span>المزامنة السريعة عبر الإنترنت (Firebase Realtime DB)</span>
+          </h3>
+          <p class="text-[11px] text-slate-600 leading-relaxed font-semibold">
+            التطبيق يحفظ فالهاتف تلقائياً. لتفعيل المزامنة الفورية بين هاتفك وهاتف الموظف عبر الإنترنت (بالمجان وبسرعة عالية)، الصق رابط <b>Firebase Realtime Database</b> الخاص بك هنا:
+          </p>
+          <form id="cloudForm" class="space-y-3">
+            <input id="cloudUrlInput" type="url" value="${esc(state.cloud.url)}" placeholder="https://your-project-default-rtdb.firebaseio.com"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-blue-200 text-xs font-bold" dir="ltr" />
+            <div class="grid grid-cols-2 gap-2.5 items-center">
+              <input id="cloudRoomInput" type="text" value="${esc(state.cloud.roomKey)}" placeholder="مفتاح المحل (مثلاً: nour_shop)"
+                class="px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs font-bold" dir="ltr" />
+              <label class="inline-flex items-center gap-2 text-xs font-bold text-slate-700 cursor-pointer">
+                <input id="cloudAutoChk" type="checkbox" ${state.cloud.autoSync ? 'checked' : ''} />
+                <span>مزامنة تلقائية فورية</span>
+              </label>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button type="submit" class="px-4 py-2 rounded-xl kpi-blue text-white text-xs font-black">حفظ وتفعيل</button>
+              <button id="pushNowBtn" type="button" class="px-4 py-2 rounded-xl kpi-green text-white text-xs font-black">رفع للنت الآن ☁️</button>
+              <button id="pullNowBtn" type="button" class="px-4 py-2 rounded-xl kpi-purple text-white text-xs font-black">جلب من النت ⬇️</button>
+            </div>
           </form>
         </div>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
-        <!-- ADD NEW STAFF -->
-        <div class="glass-card rounded-3xl p-5 space-y-3">
-          <h3 class="text-sm font-black text-slate-900">إضافة حساب موظف جديد (لا يرى المجموع)</h3>
-          <form id="addUserForm" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-            <input id="newUserFull" type="text" required placeholder="الاسم" class="px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs font-bold" />
-            <input id="newUserName" type="text" required placeholder="اسم الدخول" class="px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs font-bold" />
-            <input id="newUserPass" type="text" required placeholder="الكود" class="px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs font-bold" />
-            <button type="submit" class="sm:col-span-3 py-2.5 rounded-xl kpi-blue text-white text-xs font-bold">+ إنشاء حساب موظف</button>
-          </form>
-        </div>
-
-        <!-- BACKUP & RESTORE -->
-        <div class="glass-card rounded-3xl p-5 space-y-3">
-          <h3 class="text-sm font-black text-slate-900">نسخة احتياطية ملف (JSON)</h3>
-          <div class="flex flex-wrap gap-2">
-            <button id="backupJsonBtn" type="button" class="px-4 py-2.5 rounded-xl kpi-blue text-white text-xs font-bold">تحميل نسخة احتياطية</button>
-            <button id="restoreJsonBtn" type="button" class="px-4 py-2.5 rounded-xl kpi-green text-white text-xs font-bold">استرجاع نسخة</button>
-            <button id="resetDemoBtn" type="button" class="px-4 py-2.5 rounded-xl bg-red-50 text-red-700 text-xs font-bold border border-red-200">تصفير للبيانات التجريبية</button>
-          </div>
+      <!-- BACKUP & RESTORE -->
+      <div class="glass-card rounded-3xl p-5 space-y-4">
+        <h3 class="text-sm font-black text-slate-900 flex items-center gap-2">
+          <i data-lucide="database-backup" class="w-4 h-4 text-emerald-600"></i>
+          <span>النسخ الاحتياطي واسترجاع البيانات</span>
+        </h3>
+        <div class="flex flex-wrap gap-2.5">
+          <button id="backupJsonBtn" type="button" class="px-4 py-2.5 rounded-2xl kpi-blue text-white text-xs font-black flex items-center gap-1.5">
+            <i data-lucide="download" class="w-4 h-4"></i>
+            <span>أخذ نسخة احتياطية (JSON)</span>
+          </button>
+          <button id="restoreJsonBtn" type="button" class="px-4 py-2.5 rounded-2xl kpi-green text-white text-xs font-black flex items-center gap-1.5">
+            <i data-lucide="upload" class="w-4 h-4"></i>
+            <span>استرجاع نسخة احتياطية</span>
+          </button>
+          <button id="wipeAllBtn" type="button" class="px-4 py-2.5 rounded-2xl bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 text-xs font-black flex items-center gap-1.5">
+            <i data-lucide="trash-2" class="w-4 h-4"></i>
+            <span>مسح جميع البيانات والبدء من الصفر</span>
+          </button>
         </div>
       </div>
     `;
 
-    document.getElementById('cloudConfigForm').addEventListener('submit', (e) => {
+    // Save Codes
+    document.getElementById('codesForm').addEventListener('submit', (e) => {
       e.preventDefault();
-      state.cloudConfig.url = document.getElementById('cloudUrlInput').value.trim();
-      state.cloudConfig.autoSync = document.getElementById('cloudAutoSyncChk').checked;
+      const adm = document.getElementById('adminCodeInput').value.trim();
+      const stf = document.getElementById('staffCodeInput').value.trim();
+      if (!adm || !stf) return showToast('أدخل الكودين بشكل صحيح', 'error');
+      if (adm === stf) return showToast('يجب أن يكون كود المدير مختلفاً عن كود الموظف', 'error');
+      state.codes.admin = adm;
+      state.codes.staff = stf;
+      saveState();
+      showToast('تم تغيير الأكواد وحفظها بنجاح ✓', 'success');
+    });
+
+    // Cloud Sync Form
+    document.getElementById('cloudForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      state.cloud.url = document.getElementById('cloudUrlInput').value.trim();
+      state.cloud.roomKey = document.getElementById('cloudRoomInput').value.trim() || 'nour_main';
+      state.cloud.autoSync = document.getElementById('cloudAutoChk').checked;
       saveState(false);
-      showToast('تم حفظ إعدادات المزامنة السحابية', 'success');
+      startAutoPoll();
+      if (getCloudEndpoint()) pushCloud(false);
+      else showToast('تم حفظ الإعدادات', 'info');
     });
-    document.getElementById('btnCloudPush').addEventListener('click', () => {
-      state.cloudConfig.url = document.getElementById('cloudUrlInput').value.trim();
-      pushToCloud(false);
+    document.getElementById('pushNowBtn').addEventListener('click', () => {
+      state.cloud.url = document.getElementById('cloudUrlInput').value.trim();
+      state.cloud.roomKey = document.getElementById('cloudRoomInput').value.trim() || 'nour_main';
+      pushCloud(false);
     });
-    document.getElementById('btnCloudPull').addEventListener('click', () => {
-      state.cloudConfig.url = document.getElementById('cloudUrlInput').value.trim();
-      pullFromCloud(false);
-    });
-
-    document.getElementById('changePasswordForm').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const uidSel = document.getElementById('cpUserSelect').value;
-      const newPass = document.getElementById('cpNewPassword').value.trim();
-      const u = state.users.find(x => x.id === uidSel);
-      if (!u || !newPass) return;
-      u.password = newPass;
-      saveState();
-      document.getElementById('cpNewPassword').value = '';
-      showToast(`تم تغيير كود "${u.fullName}" بنجاح ✓`, 'success');
+    document.getElementById('pullNowBtn').addEventListener('click', () => {
+      state.cloud.url = document.getElementById('cloudUrlInput').value.trim();
+      state.cloud.roomKey = document.getElementById('cloudRoomInput').value.trim() || 'nour_main';
+      pullCloud(false, true);
     });
 
-    document.getElementById('addUserForm').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const fullName = document.getElementById('newUserFull').value.trim();
-      const username = document.getElementById('newUserName').value.trim().toLowerCase();
-      const password = document.getElementById('newUserPass').value.trim();
-      if (state.users.some(u => u.username === username)) return showToast('اسم المستخدم موجود مسبقاً', 'error');
-      state.users.push({ id: uid('u'), fullName, username, password, role: 'STAFF' });
-      saveState();
-      renderCurrentView();
-      showToast('تم إنشاء حساب الموظف (بدون رؤية المجموع)', 'success');
-    });
-
+    // Backup & Restore
     document.getElementById('backupJsonBtn').addEventListener('click', () => {
       const a = document.createElement('a');
       a.href = URL.createObjectURL(new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' }));
       a.download = `nour-stock-backup-${new Date().toISOString().slice(0, 10)}.json`;
       a.click();
-      showToast('تم تحميل النسخة الاحتياطية', 'success');
+      showToast('تم تحميل النسخة الاحتياطية بنجاح ✓', 'success');
     });
     document.getElementById('restoreJsonBtn').addEventListener('click', () => document.getElementById('restoreFileInput').click());
-    document.getElementById('resetDemoBtn').addEventListener('click', () => {
-      openConfirm('تصفير البيانات', 'هل تريد استرجاع البيانات التجريبية الافتراضية؟', () => {
-        const cloud = state.cloudConfig;
-        state = getDefaultState();
-        state.cloudConfig = cloud;
+    document.getElementById('wipeAllBtn').addEventListener('click', () => {
+      openConfirm('مسح جميع البيانات', 'سيتم مسح جميع الفروع والأنواع المسجلة والبدء من الصفر. هل أنت متأكد؟', () => {
+        state.branches = [];
+        state.entries = [];
+        selectedBranchId = '';
         saveState();
-        populateGlobalBranchSelect();
-        renderCurrentView();
-        showToast('تمت إعادة البيانات التجريبية', 'info');
+        renderApp();
+        showToast('تم مسح جميع البيانات', 'warning');
       });
     });
   }
 
-  // =================== MODALS ===================
-  function updateLiveBatchTotal() {
-    const q = Number(document.getElementById('batchQty').value) || 0;
-    const p = Number(document.getElementById('batchPrice').value) || 0;
-    document.getElementById('batchLiveTotal').textContent = fmtMoney(q * p);
-  }
-
-  function refreshModalSelects(selectedBranchId, selectedCatId) {
-    const brSel = document.getElementById('batchBranch');
-    brSel.innerHTML = state.branches.map(b => `<option value="${escHtml(b.id)}">${escHtml(b.name)}</option>`).join('');
-    if (selectedBranchId) brSel.value = selectedBranchId;
-
-    const catSel = document.getElementById('batchCategory');
-    catSel.innerHTML = state.categories.map(c => `<option value="${escHtml(c.id)}">${escHtml(c.name)}</option>`).join('');
-    if (selectedCatId) catSel.value = selectedCatId;
-  }
-
-  function openBatchModal(editBatch = null) {
-    document.getElementById('inlineNewBranchBox').classList.add('hidden');
-    document.getElementById('inlineNewCatBox').classList.add('hidden');
-    if (editBatch) {
-      document.getElementById('batchModalTitle').textContent = 'تعديل الدفعة';
-      document.getElementById('batchEditId').value = editBatch.id;
-      refreshModalSelects(editBatch.branchId, editBatch.categoryId);
-      document.getElementById('batchName').value = editBatch.name;
-      document.getElementById('batchQty').value = editBatch.quantity;
-      document.getElementById('batchPrice').value = editBatch.wholesalePrice;
-      document.getElementById('batchNotes').value = editBatch.notes || '';
+  // =================== GLOBAL EVENTS ===================
+  document.getElementById('codeLoginForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const code = document.getElementById('accessCodeInput').value.trim();
+    if (code === state.codes.admin) {
+      currentRole = 'ADMIN';
+      activeTab = 'work';
+    } else if (code === state.codes.staff) {
+      currentRole = 'STAFF';
+      activeTab = 'work';
     } else {
-      document.getElementById('batchModalTitle').textContent = 'تسجيل سريع: النوع + الثمن + العدد';
-      document.getElementById('batchEditId').value = '';
-      const defBr = state.activeBranchId !== 'ALL' ? state.activeBranchId : state.branches[0].id;
-      refreshModalSelects(defBr, state.categories[0] ? state.categories[0].id : '');
-      document.getElementById('batchName').value = '';
-      document.getElementById('batchQty').value = '';
-      document.getElementById('batchPrice').value = '';
-      document.getElementById('batchNotes').value = '';
+      showToast('الكود غير صحيح، حاول مرة أخرى', 'error');
+      document.getElementById('accessCodeInput').value = '';
+      return;
     }
-    updateLiveBatchTotal();
-    document.getElementById('batchModal').classList.remove('hidden');
-  }
-
-  function openMovementModal(batch, type) {
-    document.getElementById('movementBatchId').value = batch.id;
-    document.getElementById('movementType').value = type;
-    document.getElementById('movementQty').value = 1;
-    document.getElementById('movementNote').value = '';
-    document.getElementById('movementModalTitle').textContent = type === 'IN' ? 'دخول كمية إضافية' : 'خروج كمية من المخزون';
-    document.getElementById('movementBatchInfo').innerHTML = `
-      <div class="font-black text-slate-900">${escHtml(batch.name)} — ${escHtml(getBranchName(batch.branchId))}</div>
-      <div class="text-slate-600 font-bold">المتوفر حالياً: ${fmtNum(batch.quantity)} • الثمن: ${fmtMoney(batch.wholesalePrice)}</div>
-    `;
-    document.getElementById('movementSubmitBtn').className = `px-5 py-2.5 rounded-xl text-white text-xs font-bold ${type === 'IN' ? 'kpi-green' : 'kpi-orange'}`;
-    document.getElementById('movementModal').classList.remove('hidden');
-  }
-
-  function openTransferModal() {
-    if (state.branches.length < 2) return showToast('أضف فرعاً ثانياً أولاً لتنفيذ النقل', 'warning');
-    const available = state.batches.filter(b => b.quantity > 0);
-    if (!available.length) return showToast('لا توجد سلع للنقل', 'warning');
-    document.getElementById('transferBatchSelect').innerHTML = available.map(b => `<option value="${escHtml(b.id)}">${escHtml(b.name)} | ${escHtml(getBranchName(b.branchId))} | ${b.quantity} × ${b.wholesalePrice} DH</option>`).join('');
-    const dest = document.getElementById('transferDestBranch');
-    dest.innerHTML = state.branches.map(b => `<option value="${escHtml(b.id)}">${escHtml(b.name)}</option>`).join('');
-    if (state.branches.length > 1) dest.value = state.branches[1].id;
-    document.getElementById('transferQty').value = 1;
-    document.getElementById('transferNote').value = '';
-    updateTransferPreview();
-    document.getElementById('transferModal').classList.remove('hidden');
-  }
-
-  function updateTransferPreview() {
-    const id = document.getElementById('transferBatchSelect').value;
-    const qty = Number(document.getElementById('transferQty').value) || 0;
-    const b = state.batches.find(x => x.id === id);
-    document.getElementById('transferValuePreview').textContent = fmtMoney(b ? qty * (Number(b.wholesalePrice) || 0) : 0) + ' (الأثر الإجمالي: 0 DH)';
-  }
-
-  // =================== AUTH ===================
-  function performLogin(username, password) {
-    const u = state.users.find(x => x.username.toLowerCase() === username.toLowerCase() && x.password === password);
-    if (!u) return showToast(t('login_err'), 'error');
-    currentUser = u;
+    document.getElementById('accessCodeInput').value = '';
     document.getElementById('loginScreen').classList.add('hidden');
     document.getElementById('appShell').classList.remove('hidden');
-    document.getElementById('fabQuickAdd').classList.remove('hidden');
-    document.getElementById('userDisplayName').textContent = u.fullName;
-    document.getElementById('userRoleBadge').textContent = u.role === 'ADMIN' ? 'ADMIN (كامل الصلاحيات)' : 'STAFF (بدون المجموع)';
-    document.getElementById('userAvatar').textContent = u.fullName.charAt(0).toUpperCase();
-    populateGlobalBranchSelect();
-    renderCurrentView();
-    if (state.cloudConfig && state.cloudConfig.url) pullFromCloud(true);
-    showToast('مرحباً بك، ' + u.fullName, 'success');
-  }
-
-  // =================== EVENTS ===================
-  document.getElementById('loginForm').addEventListener('submit', (e) => {
-    e.preventDefault();
-    performLogin(document.getElementById('loginUsername').value.trim(), document.getElementById('loginPassword').value);
-  });
-  document.getElementById('demoAdminBtn').addEventListener('click', () => {
-    const adm = state.users.find(u => u.role === 'ADMIN');
-    if (adm) performLogin(adm.username, adm.password);
-  });
-  document.getElementById('demoStaffBtn').addEventListener('click', () => {
-    const stf = state.users.find(u => u.role === 'STAFF');
-    if (stf) performLogin(stf.username, stf.password);
+    renderApp();
+    startAutoPoll();
+    if (getCloudEndpoint()) pullCloud(true, false);
+    showToast(currentRole === 'ADMIN' ? 'مرحباً بك في صفحة المدير' : 'مرحباً بك في صفحة الموظف', 'success');
   });
 
   document.getElementById('logoutBtn').addEventListener('click', () => {
-    currentUser = null;
+    currentRole = null;
+    if (syncIntervalId) clearInterval(syncIntervalId);
     document.getElementById('appShell').classList.add('hidden');
-    document.getElementById('fabQuickAdd').classList.add('hidden');
     document.getElementById('loginScreen').classList.remove('hidden');
   });
 
-  ['loginLangBtn', 'mobileLangBtn', 'desktopLangBtn'].forEach(id => {
-    document.getElementById(id).addEventListener('click', () => {
-      state.lang = state.lang === 'ar' ? 'fr' : 'ar';
-      saveState(false);
-      applyLanguage();
-    });
+  document.getElementById('manualSyncTopBtn').addEventListener('click', async () => {
+    await pushCloud(true);
+    await pullCloud(false, false);
   });
 
-  document.getElementById('globalBranchSelect').addEventListener('change', (e) => {
-    state.activeBranchId = e.target.value;
-    saveState(false);
-    renderCurrentView();
-  });
-
-  document.querySelectorAll('#mainNav .nav-item').forEach(btn => {
+  document.querySelectorAll('#adminNavTabs .tab-btn').forEach(btn => {
     btn.addEventListener('click', () => {
-      state.activeView = btn.dataset.view;
-      document.getElementById('sidebar').classList.add('translate-x-full');
-      document.getElementById('sidebarBackdrop').classList.add('hidden');
-      renderCurrentView();
+      activeTab = btn.dataset.tab;
+      renderApp();
     });
   });
 
-  document.getElementById('mobileMenuBtn').addEventListener('click', () => {
-    document.getElementById('sidebar').classList.remove('translate-x-full');
-    document.getElementById('sidebarBackdrop').classList.remove('hidden');
+  // Edit Entry Modal
+  ['closeEditEntryBtn', 'cancelEditEntryBtn'].forEach(id => {
+    document.getElementById(id).addEventListener('click', () => document.getElementById('editEntryModal').classList.add('hidden'));
   });
-  ['closeSidebarBtn', 'sidebarBackdrop'].forEach(id => {
-    document.getElementById(id).addEventListener('click', () => {
-      document.getElementById('sidebar').classList.add('translate-x-full');
-      document.getElementById('sidebarBackdrop').classList.add('hidden');
-    });
-  });
-
-  ['openAddBatchBtn', 'mobileQuickAddBtn', 'fabQuickAdd'].forEach(id => {
-    document.getElementById(id).addEventListener('click', () => openBatchModal(null));
-  });
-  document.getElementById('openTransferBtn').addEventListener('click', openTransferModal);
-
-  // Inline New Branch / Category inside Modal
-  document.getElementById('toggleInlineBranchBtn').addEventListener('click', () => {
-    document.getElementById('inlineNewBranchBox').classList.toggle('hidden');
-    document.getElementById('inlineNewBranchInput').focus();
-  });
-  document.getElementById('saveInlineBranchBtn').addEventListener('click', () => {
-    const val = document.getElementById('inlineNewBranchInput').value.trim();
-    if (!val) return;
-    const br = addBranchQuick(val);
-    if (br) {
-      refreshModalSelects(br.id, document.getElementById('batchCategory').value);
-      document.getElementById('inlineNewBranchInput').value = '';
-      document.getElementById('inlineNewBranchBox').classList.add('hidden');
-      showToast(`تمت إضافة الفرع "${br.name}"`, 'success');
-    }
-  });
-  document.getElementById('toggleInlineCatBtn').addEventListener('click', () => {
-    document.getElementById('inlineNewCatBox').classList.toggle('hidden');
-    document.getElementById('inlineNewCatInput').focus();
-  });
-  document.getElementById('saveInlineCatBtn').addEventListener('click', () => {
-    const val = document.getElementById('inlineNewCatInput').value.trim();
-    if (!val) return;
-    const cat = addCategoryQuick(val);
-    if (cat) {
-      refreshModalSelects(document.getElementById('batchBranch').value, cat.id);
-      document.getElementById('inlineNewCatInput').value = '';
-      document.getElementById('inlineNewCatBox').classList.add('hidden');
-      showToast(`تمت إضافة النوع "${cat.name}"`, 'success');
-    }
+  document.getElementById('editEntryForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const id = document.getElementById('editEntryId').value;
+    const item = state.entries.find(x => x.id === id);
+    if (!item) return;
+    item.price = Math.max(0, parseFloat(document.getElementById('editEntryPrice').value) || 0);
+    item.qty = Math.max(1, parseInt(document.getElementById('editEntryQty').value, 10) || 1);
+    item.note = document.getElementById('editEntryNote').value.trim();
+    saveState();
+    document.getElementById('editEntryModal').classList.add('hidden');
+    renderApp();
+    showToast('تم حفظ التعديل', 'success');
   });
 
-  // Close Modals
-  ['closeBatchModalBtn', 'cancelBatchModalBtn'].forEach(id => document.getElementById(id).addEventListener('click', () => document.getElementById('batchModal').classList.add('hidden')));
-  ['closeMovementModalBtn', 'cancelMovementModalBtn'].forEach(id => document.getElementById(id).addEventListener('click', () => document.getElementById('movementModal').classList.add('hidden')));
-  ['closeTransferModalBtn', 'cancelTransferModalBtn'].forEach(id => document.getElementById(id).addEventListener('click', () => document.getElementById('transferModal').classList.add('hidden')));
-  document.getElementById('confirmCancelBtn').addEventListener('click', () => { pendingConfirmAction = null; document.getElementById('confirmModal').classList.add('hidden'); });
+  // Confirm Modal
+  document.getElementById('confirmCancelBtn').addEventListener('click', () => {
+    pendingConfirm = null;
+    document.getElementById('confirmModal').classList.add('hidden');
+  });
   document.getElementById('confirmOkBtn').addEventListener('click', () => {
     document.getElementById('confirmModal').classList.add('hidden');
-    if (typeof pendingConfirmAction === 'function') pendingConfirmAction();
-    pendingConfirmAction = null;
+    if (typeof pendingConfirm === 'function') pendingConfirm();
+    pendingConfirm = null;
   });
 
-  // Batch Submit (No mandatory item name! Defaults to Category name)
-  document.getElementById('batchQty').addEventListener('input', updateLiveBatchTotal);
-  document.getElementById('batchPrice').addEventListener('input', updateLiveBatchTotal);
-  document.getElementById('batchForm').addEventListener('submit', (e) => {
-    e.preventDefault();
-    const editId = document.getElementById('batchEditId').value;
-    const categoryId = document.getElementById('batchCategory').value;
-    const branchId = document.getElementById('batchBranch').value;
-    const cat = getCategory(categoryId);
-    const name = document.getElementById('batchName').value.trim() || cat.name;
-    const qtyParsed = parseInt(document.getElementById('batchQty').value, 10);
-    const priceParsed = parseFloat(document.getElementById('batchPrice').value);
-    const quantity = isNaN(qtyParsed) || qtyParsed < 1 ? 1 : qtyParsed;
-    const wholesalePrice = isNaN(priceParsed) || priceParsed < 0 ? 0 : priceParsed;
-    const minStock = parseInt(document.getElementById('batchMinStock').value, 10) || 5;
-    const notes = document.getElementById('batchNotes').value.trim();
-
-    if (editId) {
-      const idx = state.batches.findIndex(x => x.id === editId);
-      if (idx === -1) return;
-      const old = state.batches[idx];
-      state.batches[idx] = { ...old, name, categoryId, branchId, quantity, wholesalePrice, minStock, notes };
-      state.history.unshift({
-        id: uid('h'), date: new Date().toISOString(), user: currentUser.username, type: 'EDIT',
-        branchId, itemName: name, qtyDelta: quantity - old.quantity, wholesalePrice,
-        capitalDelta: (quantity * wholesalePrice) - (old.quantity * old.wholesalePrice), note: notes || 'تعديل'
-      });
-      showToast('تم تعديل الدفعة بنجاح', 'success');
-    } else {
-      state.batches.unshift({ id: uid('st'), name, categoryId, branchId, quantity, wholesalePrice, minStock, notes, createdAt: new Date().toISOString() });
-      state.history.unshift({
-        id: uid('h'), date: new Date().toISOString(), user: currentUser.username, type: 'ADD',
-        branchId, itemName: name, qtyDelta: quantity, wholesalePrice, capitalDelta: quantity * wholesalePrice, note: notes || 'إضافة'
-      });
-      showToast(`تم تسجيل ${quantity} × ${name} (${wholesalePrice} DH)`, 'success');
-    }
-    saveState();
-    document.getElementById('batchModal').classList.add('hidden');
-    renderCurrentView();
-  });
-
-  // Movement Submit
-  document.getElementById('movementForm').addEventListener('submit', (e) => {
-    e.preventDefault();
-    const id = document.getElementById('movementBatchId').value;
-    const type = document.getElementById('movementType').value;
-    const qty = Math.max(1, parseInt(document.getElementById('movementQty').value, 10) || 1);
-    const note = document.getElementById('movementNote').value.trim();
-    const batch = state.batches.find(x => x.id === id);
-    if (!batch) return;
-    if (type === 'OUT' && qty > batch.quantity) return showToast('الكمية أكبر من المتوفر', 'error');
-    const delta = type === 'IN' ? qty : -qty;
-    batch.quantity += delta;
-    state.history.unshift({
-      id: uid('h'), date: new Date().toISOString(), user: currentUser.username, type,
-      branchId: batch.branchId, itemName: batch.name, qtyDelta: delta,
-      wholesalePrice: batch.wholesalePrice, capitalDelta: delta * batch.wholesalePrice, note: note || type
-    });
-    saveState();
-    document.getElementById('movementModal').classList.add('hidden');
-    renderCurrentView();
-    showToast('تم تحديث المخزون', 'success');
-  });
-
-  // Transfer Submit
-  document.getElementById('transferBatchSelect').addEventListener('change', updateTransferPreview);
-  document.getElementById('transferQty').addEventListener('input', updateTransferPreview);
-  document.getElementById('transferForm').addEventListener('submit', (e) => {
-    e.preventDefault();
-    const batchId = document.getElementById('transferBatchSelect').value;
-    const destBranchId = document.getElementById('transferDestBranch').value;
-    const qty = Math.max(1, parseInt(document.getElementById('transferQty').value, 10) || 1);
-    const note = document.getElementById('transferNote').value.trim();
-    const src = state.batches.find(x => x.id === batchId);
-    if (!src) return;
-    if (src.branchId === destBranchId) return showToast('اختر فرعاً مختلفاً', 'error');
-    if (qty > src.quantity) return showToast('الكمية أكبر من المتوفر', 'error');
-
-    src.quantity -= qty;
-    const existingDest = state.batches.find(x =>
-      x.branchId === destBranchId && x.name.trim().toLowerCase() === src.name.trim().toLowerCase() &&
-      Number(x.wholesalePrice) === Number(src.wholesalePrice) && x.categoryId === src.categoryId
-    );
-    if (existingDest) existingDest.quantity += qty;
-    else {
-      state.batches.unshift({
-        id: uid('st'), name: src.name, categoryId: src.categoryId, branchId: destBranchId,
-        quantity: qty, wholesalePrice: src.wholesalePrice, minStock: src.minStock,
-        notes: `منقول من ${getBranchName(src.branchId)}`, createdAt: new Date().toISOString()
-      });
-    }
-    if (src.quantity === 0) state.batches = state.batches.filter(x => x.id !== src.id);
-    state.history.unshift({
-      id: uid('h'), date: new Date().toISOString(), user: currentUser.username, type: 'TRANSFER',
-      branchId: src.branchId, destBranchId, itemName: src.name, qtyDelta: qty,
-      wholesalePrice: src.wholesalePrice, capitalDelta: 0, note: note || 'نقل بين الفروع'
-    });
-    saveState();
-    document.getElementById('transferModal').classList.add('hidden');
-    renderCurrentView();
-    showToast('تم النقل بنجاح', 'success');
-  });
-
-  // Restore File
+  // Restore JSON Backup
   document.getElementById('restoreFileInput').addEventListener('change', (e) => {
     const file = e.target.files[0];
     if (!file) return;
@@ -2136,22 +1079,27 @@
     reader.onload = () => {
       try {
         const parsed = JSON.parse(reader.result);
-        if (!Array.isArray(parsed.branches) || !Array.isArray(parsed.batches)) throw new Error('Invalid');
-        state = parsed;
+        if (!Array.isArray(parsed.branches) || !Array.isArray(parsed.entries)) throw new Error('Invalid');
+        state.branches = parsed.branches;
+        state.entries = parsed.entries;
+        if (parsed.codes && parsed.codes.admin && parsed.codes.staff) state.codes = parsed.codes;
         saveState();
-        populateGlobalBranchSelect();
-        renderCurrentView();
-        showToast('تم استرجاع النسخة الاحتياطية بنجاح', 'success');
+        renderApp();
+        showToast('تم استرجاع النسخة الاحتياطية بنجاح ✓', 'success');
       } catch (err) {
-        showToast('ملف غير صالح', 'error');
+        showToast('ملف النسخة الاحتياطية غير صالح', 'error');
       }
     };
     reader.readAsText(file);
     e.target.value = '';
   });
 
-  applyLanguage();
-  updateSyncIndicators();
+  // Auto pull when returning to tab
+  window.addEventListener('focus', () => {
+    if (currentRole && getCloudEndpoint() && state.cloud.autoSync) pullCloud(true, false);
+  });
+
+  updateCloudBadge();
   if (window.lucide) lucide.createIcons();
 })();
 </script>
