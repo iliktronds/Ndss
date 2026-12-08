@@ -208,7 +208,7 @@
         staff: '1111'
       },
       cloud: {
-        url: '',
+        url: 'https://ndsjmla-default-rtdb.firebaseio.com',
         roomKey: 'nour_main',
         autoSync: true,
         lastSyncAt: null
@@ -232,7 +232,8 @@
       if (raw) {
         const p = JSON.parse(raw);
         if (p && p.codes && Array.isArray(p.branches) && Array.isArray(p.entries)) {
-          if (!p.cloud) p.cloud = { url: '', roomKey: 'nour_main', autoSync: true, lastSyncAt: null };
+          if (!p.cloud) p.cloud = { url: 'https://ndsjmla-default-rtdb.firebaseio.com', roomKey: 'nour_main', autoSync: true, lastSyncAt: null };
+          if (!p.cloud.url) p.cloud.url = 'https://ndsjmla-default-rtdb.firebaseio.com';
           return p;
         }
       }
@@ -1100,6 +1101,7 @@
   });
 
   updateCloudBadge();
+  if (getCloudEndpoint()) { pullCloud(true, false); }
   if (window.lucide) lucide.createIcons();
 })();
 </script>
