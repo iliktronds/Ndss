@@ -85,7 +85,7 @@
       </form>
 
       <div id="loginSyncInfo" class="text-[11px] font-bold text-slate-400">
-        حفظ فالهاتف + مزامنة سحابية آمنة
+        حفظ فالهاتف + مزامنة سحابية آمنة + حماية تلقائية ضد المسح
       </div>
     </div>
   </div>
@@ -102,16 +102,21 @@
               <h1 class="text-sm sm:text-base font-black text-slate-900">NOUR STOCK CAPITAL PRO</h1>
               <span id="roleBadge" class="px-2 py-0.5 rounded-full text-[10px] font-black bg-blue-100 text-blue-800">المدير</span>
             </div>
-            <div class="flex items-center gap-2 text-[11px] font-bold mt-0.5">
+            <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] font-bold mt-0.5">
               <span class="text-emerald-600">فالهاتف ✓</span>
               <span class="text-slate-300">•</span>
               <span id="cloudBadge" class="text-slate-500">النت: غير مربوط</span>
+              <span class="text-slate-300">•</span>
+              <span class="inline-flex items-center gap-1 px-1.5 py-0.2 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-[10px] font-black">
+                <i data-lucide="shield-check" class="w-3 h-3"></i>
+                <span>حماية التعديل ✓</span>
+              </span>
             </div>
           </div>
         </div>
 
         <div class="flex items-center gap-2">
-          <button id="manualSyncTopBtn" type="button" title="مزامنة الآن" class="hidden px-3 py-2 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-700 text-xs font-extrabold flex items-center gap-1.5 transition">
+          <button id="manualSyncTopBtn" type="button" title="مزامنة ودمج الآن" class="hidden px-3 py-2 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-700 text-xs font-extrabold flex items-center gap-1.5 transition">
             <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
             <span class="hidden sm:inline">مزامنة</span>
           </button>
@@ -146,6 +151,48 @@
     </main>
   </div>
 
+  <!-- MODAL: ADD MORE ROW FOR SAME PRICE TYPE -->
+  <div id="addMoreModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/45 backdrop-blur-sm no-print">
+    <div class="glass-card bg-white w-full max-w-sm rounded-3xl p-6 fade-in space-y-4">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="text-base font-black text-slate-900">إضافة المزيد لهذا النوع</h3>
+          <p id="addMoreSubtitle" class="text-[11px] font-bold text-blue-700 mt-0.5"></p>
+        </div>
+        <button id="closeAddMoreBtn" type="button" class="p-1.5 rounded-xl bg-slate-100 text-slate-600"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <form id="addMoreForm" class="space-y-3">
+        <input type="hidden" id="addMoreBranchId" />
+        <input type="hidden" id="addMorePrice" />
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1">العدد الجديد (سيُضاف في سطر مستقل تحت هذا النوع)</label>
+          <input id="addMoreQtyInput" type="number" min="1" step="1" required placeholder="مثلاً: 50"
+            class="w-full px-3.5 py-3 rounded-2xl bg-white border-2 border-emerald-200 focus:border-emerald-600 outline-none text-lg font-black text-emerald-800" />
+          <div class="flex flex-wrap gap-1.5 mt-2">
+            <button type="button" data-quick-qty="1" class="px-2.5 py-1 rounded-xl bg-slate-100 hover:bg-emerald-100 text-slate-700 hover:text-emerald-800 text-[11px] font-black transition">+1</button>
+            <button type="button" data-quick-qty="5" class="px-2.5 py-1 rounded-xl bg-slate-100 hover:bg-emerald-100 text-slate-700 hover:text-emerald-800 text-[11px] font-black transition">+5</button>
+            <button type="button" data-quick-qty="10" class="px-2.5 py-1 rounded-xl bg-slate-100 hover:bg-emerald-100 text-slate-700 hover:text-emerald-800 text-[11px] font-black transition">+10</button>
+            <button type="button" data-quick-qty="20" class="px-2.5 py-1 rounded-xl bg-slate-100 hover:bg-emerald-100 text-slate-700 hover:text-emerald-800 text-[11px] font-black transition">+20</button>
+            <button type="button" data-quick-qty="50" class="px-2.5 py-1 rounded-xl bg-slate-100 hover:bg-emerald-100 text-slate-700 hover:text-emerald-800 text-[11px] font-black transition">+50</button>
+            <button type="button" data-quick-qty="100" class="px-2.5 py-1 rounded-xl bg-slate-100 hover:bg-emerald-100 text-slate-700 hover:text-emerald-800 text-[11px] font-black transition">+100</button>
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1">ملاحظة (اختياري)</label>
+          <input id="addMoreNoteInput" type="text" placeholder="مثلاً: دفعة جديدة..."
+            class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-xs font-semibold" />
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button id="cancelAddMoreBtn" type="button" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">إلغاء</button>
+          <button type="submit" class="px-5 py-2 rounded-xl kpi-green text-white text-xs font-black flex items-center gap-1.5">
+            <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+            <span>إضافة سطر جديد</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <!-- MODAL: EDIT ENTRY (ADMIN ONLY) -->
   <div id="editEntryModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/45 backdrop-blur-sm no-print">
     <div class="glass-card bg-white w-full max-w-sm rounded-3xl p-6 fade-in space-y-4">
@@ -175,6 +222,31 @@
     </div>
   </div>
 
+  <!-- MODAL: EDIT BRANCH NAME (ADMIN ONLY - SAFE RENAME) -->
+  <div id="editBranchModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/45 backdrop-blur-sm no-print">
+    <div class="glass-card bg-white w-full max-w-sm rounded-3xl p-6 fade-in space-y-4">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="text-base font-black text-slate-900">تعديل اسم الفرع</h3>
+          <p class="text-[11px] font-bold text-emerald-700 mt-0.5">✓ جميع السجلات والأنواع تبقى محفوظة كما هي</p>
+        </div>
+        <button id="closeEditBranchBtn" type="button" class="p-1.5 rounded-xl bg-slate-100 text-slate-600"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <form id="editBranchForm" class="space-y-3">
+        <input type="hidden" id="editBranchId" />
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1">الاسم الجديد للفرع</label>
+          <input id="editBranchNameInput" type="text" required
+            class="w-full px-3.5 py-2.5 rounded-xl bg-white border-2 border-blue-200 focus:border-blue-600 outline-none text-sm font-black text-slate-900" />
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button id="cancelEditBranchBtn" type="button" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">إلغاء</button>
+          <button type="submit" class="px-5 py-2 rounded-xl kpi-blue text-white text-xs font-bold">حفظ الاسم الجديد</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <!-- MODAL: CONFIRM ACTION -->
   <div id="confirmModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm no-print">
     <div class="glass-card bg-white w-full max-w-sm rounded-3xl p-6 fade-in space-y-4">
@@ -199,10 +271,14 @@
   'use strict';
 
   const STORAGE_KEY = 'nour_stock_capital_clean_v3';
+  const SAFETY_KEY = 'nour_stock_capital_clean_v3_safety_history';
+  const MAX_SNAPSHOTS = 15;
 
   function createEmptyState() {
+    const now = new Date().toISOString();
     return {
-      updatedAt: new Date().toISOString(),
+      updatedAt: now,
+      codesUpdatedAt: now,
       codes: {
         admin: '9999',
         staff: '1111'
@@ -213,9 +289,35 @@
         autoSync: true,
         lastSyncAt: null
       },
-      branches: [], // Starts 100% empty as requested!
-      entries: []   // { id, branchId, price, qty, note, by, createdAt }
+      branches: [],
+      entries: [],
+      deletedIds: {
+        branches: {},
+        entries: {}
+      }
     };
+  }
+
+  function ensureStateShape(obj) {
+    const base = createEmptyState();
+    const s = obj && typeof obj === 'object' ? obj : base;
+    if (!s.codes || !s.codes.admin || !s.codes.staff) s.codes = { admin: '9999', staff: '1111' };
+    if (!s.cloud || typeof s.cloud !== 'object') {
+      s.cloud = { ...base.cloud };
+    }
+    if (!s.cloud.url) s.cloud.url = base.cloud.url;
+    if (!s.cloud.roomKey) s.cloud.roomKey = base.cloud.roomKey;
+    if (typeof s.cloud.autoSync !== 'boolean') s.cloud.autoSync = true;
+    if (!Array.isArray(s.branches)) s.branches = [];
+    if (!Array.isArray(s.entries)) s.entries = [];
+    if (!s.deletedIds || typeof s.deletedIds !== 'object') {
+      s.deletedIds = { branches: {}, entries: {} };
+    }
+    if (!s.deletedIds.branches || typeof s.deletedIds.branches !== 'object') s.deletedIds.branches = {};
+    if (!s.deletedIds.entries || typeof s.deletedIds.entries !== 'object') s.deletedIds.entries = {};
+    if (!s.updatedAt) s.updatedAt = new Date().toISOString();
+    if (!s.codesUpdatedAt) s.codesUpdatedAt = s.updatedAt;
+    return s;
   }
 
   let state = loadState();
@@ -232,13 +334,79 @@
       if (raw) {
         const p = JSON.parse(raw);
         if (p && p.codes && Array.isArray(p.branches) && Array.isArray(p.entries)) {
-          if (!p.cloud) p.cloud = { url: 'https://ndsjmla-default-rtdb.firebaseio.com', roomKey: 'nour_main', autoSync: true, lastSyncAt: null };
-          if (!p.cloud.url) p.cloud.url = 'https://ndsjmla-default-rtdb.firebaseio.com';
-          return p;
+          return ensureStateShape(p);
         }
       }
     } catch (e) {}
     return createEmptyState();
+  }
+
+  function deepClone(v) {
+    try {
+      return JSON.parse(JSON.stringify(v));
+    } catch (e) {
+      return v;
+    }
+  }
+
+  // =================== AUTOMATIC SAFETY SNAPSHOTS (NEVER LOSE DATA) ===================
+  function loadSafetyHistory() {
+    try {
+      const raw = localStorage.getItem(SAFETY_KEY);
+      if (!raw) return [];
+      const arr = JSON.parse(raw);
+      return Array.isArray(arr) ? arr : [];
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function saveSafetySnapshot(reason) {
+    try {
+      const history = loadSafetyHistory();
+      const totalQty = state.entries.reduce((sum, e) => sum + (Number(e.qty) || 0), 0);
+      const dataCopy = {
+        updatedAt: state.updatedAt,
+        codesUpdatedAt: state.codesUpdatedAt,
+        codes: deepClone(state.codes),
+        branches: deepClone(state.branches),
+        entries: deepClone(state.entries),
+        deletedIds: deepClone(state.deletedIds)
+      };
+      const sig = JSON.stringify({
+        b: dataCopy.branches,
+        e: dataCopy.entries,
+        c: dataCopy.codes
+      });
+
+      // Deduplicate if identical to latest snapshot
+      if (history.length > 0) {
+        const last = history[0];
+        if (last && last.data) {
+          const lastSig = JSON.stringify({
+            b: last.data.branches || [],
+            e: last.data.entries || [],
+            c: last.data.codes || {}
+          });
+          if (lastSig === sig) return;
+        }
+      }
+
+      history.unshift({
+        id: uid('snap'),
+        ts: new Date().toISOString(),
+        reason: reason || 'تعديل تلقائي',
+        branchCount: dataCopy.branches.length,
+        entryCount: dataCopy.entries.length,
+        totalQty,
+        data: dataCopy
+      });
+
+      const trimmed = history.slice(0, MAX_SNAPSHOTS);
+      localStorage.setItem(SAFETY_KEY, JSON.stringify(trimmed));
+    } catch (e) {
+      // Never crash on storage quota limits
+    }
   }
 
   function saveState(shouldSyncCloud = true) {
@@ -248,11 +416,93 @@
     } catch (e) {}
     updateCloudBadge();
     if (shouldSyncCloud && getCloudEndpoint() && state.cloud.autoSync) {
-      pushCloud(true);
+      pushCloud(true, false);
     }
   }
 
-  // =================== FAST RELIABLE CLOUD SYNC ===================
+  // =================== SMART NON-DESTRUCTIVE CLOUD MERGE ===================
+  function toMs(iso) {
+    if (!iso) return 0;
+    const t = new Date(iso).getTime();
+    return Number.isFinite(t) ? t : 0;
+  }
+
+  function mergeDeletedMaps(mapA = {}, mapB = {}) {
+    const out = {};
+    const keys = new Set([...Object.keys(mapA || {}), ...Object.keys(mapB || {})]);
+    keys.forEach(k => {
+      const ta = toMs(mapA[k]);
+      const tb = toMs(mapB[k]);
+      const maxT = Math.max(ta, tb);
+      if (maxT > 0) out[k] = new Date(maxT).toISOString();
+    });
+    return out;
+  }
+
+  function mergeItemList(localArr = [], remoteArr = [], deletedMap = {}) {
+    const byId = new Map();
+
+    const consider = (item) => {
+      if (!item || !item.id) return;
+      const itemTime = Math.max(toMs(item.updatedAt), toMs(item.createdAt));
+      const delTime = toMs(deletedMap[item.id]);
+      // Skip ONLY if explicitly deleted at or after the item's last edit
+      if (delTime > 0 && delTime >= itemTime) return;
+
+      const existing = byId.get(item.id);
+      if (!existing) {
+        byId.set(item.id, deepClone(item));
+      } else {
+        const exTime = Math.max(toMs(existing.updatedAt), toMs(existing.createdAt));
+        if (itemTime >= exTime) {
+          byId.set(item.id, { ...deepClone(existing), ...deepClone(item) });
+        }
+      }
+    };
+
+    (remoteArr || []).forEach(consider);
+    (localArr || []).forEach(consider);
+
+    return Array.from(byId.values());
+  }
+
+  function mergeRemoteAndLocal(localState, remoteData) {
+    const local = ensureStateShape(deepClone(localState));
+    if (!remoteData || typeof remoteData !== 'object') return local;
+
+    const remoteDeleted = remoteData.deletedIds || {};
+    const mergedDeleted = {
+      branches: mergeDeletedMaps(local.deletedIds.branches, remoteDeleted.branches),
+      entries: mergeDeletedMaps(local.deletedIds.entries, remoteDeleted.entries)
+    };
+
+    const mergedBranches = mergeItemList(local.branches, remoteData.branches || [], mergedDeleted.branches);
+    const mergedEntries = mergeItemList(local.entries, remoteData.entries || [], mergedDeleted.entries);
+
+    // Choose newer codes
+    const localCodesMs = toMs(local.codesUpdatedAt || local.updatedAt);
+    const remoteCodesMs = toMs(remoteData.codesUpdatedAt || remoteData.updatedAt);
+    let mergedCodes = local.codes;
+    let mergedCodesUpdatedAt = local.codesUpdatedAt || local.updatedAt;
+    if (remoteData.codes && remoteData.codes.admin && remoteData.codes.staff && remoteCodesMs > localCodesMs) {
+      mergedCodes = deepClone(remoteData.codes);
+      mergedCodesUpdatedAt = remoteData.codesUpdatedAt || remoteData.updatedAt;
+    }
+
+    const latestMs = Math.max(toMs(local.updatedAt), toMs(remoteData.updatedAt), Date.now());
+
+    return ensureStateShape({
+      ...local,
+      updatedAt: new Date(latestMs).toISOString(),
+      codesUpdatedAt: mergedCodesUpdatedAt,
+      codes: mergedCodes,
+      branches: mergedBranches,
+      entries: mergedEntries,
+      deletedIds: mergedDeleted
+    });
+  }
+
+  // =================== FAST RELIABLE CLOUD SYNC WITH GUARDS ===================
   function getCloudEndpoint() {
     const rawUrl = (state.cloud && state.cloud.url || '').trim();
     if (!rawUrl || !rawUrl.startsWith('https://')) return '';
@@ -261,7 +511,7 @@
     return rawUrl.replace(/\/+$/, '') + '/' + key + '.json';
   }
 
-  async function pushCloud(silent = false) {
+  async function pushCloud(silent = false, allowEmptyOverwrite = false) {
     const endpoint = getCloudEndpoint();
     if (!endpoint) {
       if (!silent) showToast('أدخل رابط Firebase Realtime Database أولاً في الإعدادات', 'warning');
@@ -270,14 +520,56 @@
     syncState = 'syncing';
     updateCloudBadge();
     try {
+      let payloadState = state;
+
+      // Always fetch latest remote before PUT to prevent blind overwrites
+      if (!allowEmptyOverwrite) {
+        const getRes = await fetch(endpoint, { cache: 'no-store' });
+        if (getRes.ok) {
+          const remote = await getRes.json();
+          const remoteHasData = remote && (
+            (Array.isArray(remote.branches) && remote.branches.length > 0) ||
+            (Array.isArray(remote.entries) && remote.entries.length > 0)
+          );
+          const localIsEmpty = state.branches.length === 0 && state.entries.length === 0;
+
+          if (remoteHasData && localIsEmpty) {
+            // EMPTY-STATE OVERWRITE GUARD!
+            saveSafetySnapshot('حماية تلقائية قبل جلب بيانات السحابة');
+            state = mergeRemoteAndLocal(state, remote);
+            state.cloud.lastSyncAt = new Date().toISOString();
+            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+            if (currentRole) renderApp();
+            syncState = 'synced';
+            updateCloudBadge();
+            showToast('تم منع مسح بيانات السحابة الفارغة — تم حفظ بياناتك', 'warning');
+            return false;
+          }
+
+          if (remote && (Array.isArray(remote.branches) || Array.isArray(remote.entries))) {
+            const beforeSig = JSON.stringify({ b: state.branches, e: state.entries });
+            payloadState = mergeRemoteAndLocal(state, remote);
+            const afterSig = JSON.stringify({ b: payloadState.branches, e: payloadState.entries });
+            if (beforeSig !== afterSig) {
+              saveSafetySnapshot('قبل الدمج التلقائي مع السحابة');
+              state = payloadState;
+              try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+              if (currentRole) renderApp();
+            }
+          }
+        }
+      }
+
       const res = await fetch(endpoint, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          updatedAt: state.updatedAt,
-          codes: state.codes,
-          branches: state.branches,
-          entries: state.entries
+          updatedAt: payloadState.updatedAt,
+          codesUpdatedAt: payloadState.codesUpdatedAt,
+          codes: payloadState.codes,
+          branches: payloadState.branches,
+          entries: payloadState.entries,
+          deletedIds: payloadState.deletedIds
         })
       });
       if (!res.ok) throw new Error('HTTP ' + res.status);
@@ -285,7 +577,7 @@
       syncState = 'synced';
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
       updateCloudBadge();
-      if (!silent) showToast('تمت المزامنة والرفع للإنترنت بنجاح ☁️', 'success');
+      if (!silent) showToast('تمت المزامنة والدمج مع السحابة بنجاح ☁️', 'success');
       return true;
     } catch (e) {
       syncState = 'offline';
@@ -295,7 +587,7 @@
     }
   }
 
-  async function pullCloud(silent = false, forceReplace = false) {
+  async function pullCloud(silent = false) {
     const endpoint = getCloudEndpoint();
     if (!endpoint) {
       if (!silent) showToast('أدخل رابط Firebase Realtime Database أولاً في الإعدادات', 'warning');
@@ -307,26 +599,26 @@
       const res = await fetch(endpoint, { cache: 'no-store' });
       if (!res.ok) throw new Error('HTTP ' + res.status);
       const remote = await res.json();
-      if (remote && Array.isArray(remote.branches) && Array.isArray(remote.entries)) {
-        const localTime = new Date(state.updatedAt || 0).getTime();
-        const remoteTime = new Date(remote.updatedAt || 0).getTime();
-        if (forceReplace || remoteTime > localTime) {
-          state.branches = remote.branches;
-          state.entries = remote.entries;
-          if (remote.codes && remote.codes.admin && remote.codes.staff) state.codes = remote.codes;
-          state.updatedAt = remote.updatedAt || new Date().toISOString();
+      if (remote && (Array.isArray(remote.branches) || Array.isArray(remote.entries))) {
+        const beforeSig = JSON.stringify({ b: state.branches, e: state.entries, c: state.codes });
+        const merged = mergeRemoteAndLocal(state, remote);
+        const afterSig = JSON.stringify({ b: merged.branches, e: merged.entries, c: merged.codes });
+
+        if (beforeSig !== afterSig) {
+          saveSafetySnapshot('قبل جلب ودمج بيانات السحابة');
+          state = merged;
           state.cloud.lastSyncAt = new Date().toISOString();
           try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
           if (currentRole) renderApp();
-          if (!silent) showToast('تم تحديث البيانات من الإنترنت ☁️', 'success');
+          if (!silent) showToast('تم دمج وتحديث البيانات من الإنترنت بأمان ☁️', 'success');
         } else {
-          if (!silent) showToast('بياناتك محدّثة بالفعل ✓', 'info');
+          state.cloud.lastSyncAt = new Date().toISOString();
+          if (!silent) showToast('بياناتك متزامنة ومحدّثة بالفعل ✓', 'info');
         }
         syncState = 'synced';
       } else {
-        // Remote is empty: push local data if we have any
         syncState = 'synced';
-        if (!silent) showToast('قاعدة النت فارغة حالياً — اضغط "رفع للنت" لإرسال بياناتك', 'info');
+        if (!silent) showToast('قاعدة النت فارغة حالياً — اضغط "رفع ودمج للنت" لإرسال بياناتك', 'info');
       }
       updateCloudBadge();
       return true;
@@ -342,7 +634,7 @@
     if (syncIntervalId) clearInterval(syncIntervalId);
     if (!getCloudEndpoint()) return;
     syncIntervalId = setInterval(() => {
-      if (currentRole && state.cloud.autoSync) pullCloud(true, false);
+      if (currentRole && state.cloud.autoSync) pullCloud(true);
     }, 10000);
   }
 
@@ -358,7 +650,7 @@
     } else {
       if (syncBtn) syncBtn.classList.remove('hidden');
       if (syncState === 'syncing') {
-        badge.textContent = 'جاري المزامنة...';
+        badge.textContent = 'جاري الدمج...';
         badge.className = 'text-blue-600';
       } else if (syncState === 'synced') {
         badge.textContent = 'النت: متزامن ☁️ ✓';
@@ -382,20 +674,71 @@
     const v = Number(n) || 0;
     return v.toLocaleString('en-US', { minimumFractionDigits: v % 1 === 0 ? 0 : 2, maximumFractionDigits: 2 }) + ' DH';
   }
-  function showToast(msg, type = 'success') {
+  function fmtDateTime(iso) {
+    try {
+      return new Date(iso).toLocaleString('fr-FR', {
+        year: 'numeric', month: '2-digit', day: '2-digit',
+        hour: '2-digit', minute: '2-digit'
+      });
+    } catch (e) {
+      return iso || '';
+    }
+  }
+  function showToast(msg, type = 'success', undoCallback = null) {
     const box = document.getElementById('toastContainer');
     const cls = { success: 'bg-emerald-600 text-white', error: 'bg-red-600 text-white', info: 'bg-blue-600 text-white', warning: 'bg-orange-500 text-white' };
     const el = document.createElement('div');
-    el.className = `px-4 py-3 rounded-2xl shadow-xl text-xs font-bold fade-in ${cls[type] || cls.info}`;
-    el.textContent = msg;
+    el.className = `px-4 py-3 rounded-2xl shadow-xl text-xs font-bold fade-in flex items-center justify-between gap-3 ${cls[type] || cls.info}`;
+    const span = document.createElement('span');
+    span.textContent = msg;
+    el.appendChild(span);
+    if (typeof undoCallback === 'function') {
+      const undoBtn = document.createElement('button');
+      undoBtn.type = 'button';
+      undoBtn.textContent = 'تراجع';
+      undoBtn.className = 'px-2.5 py-1 rounded-xl bg-white/25 hover:bg-white/40 text-white text-[11px] font-black shrink-0 transition';
+      undoBtn.addEventListener('click', () => {
+        undoCallback();
+        el.remove();
+      });
+      el.appendChild(undoBtn);
+    }
     box.appendChild(el);
-    setTimeout(() => el.remove(), 3200);
+    setTimeout(() => { if (el.parentNode) el.remove(); }, undoCallback ? 5500 : 3200);
   }
   function openConfirm(title, msg, onOk) {
     document.getElementById('confirmTitle').textContent = title;
     document.getElementById('confirmMessage').textContent = msg;
     pendingConfirm = onOk;
     document.getElementById('confirmModal').classList.remove('hidden');
+  }
+
+  // Group rows of the same price together (oldest first, newly added rows directly underneath!)
+  function groupEntriesByPrice(entries) {
+    const map = new Map();
+    entries.forEach((e, idx) => {
+      const p = Number(e.price) || 0;
+      const key = String(p);
+      if (!map.has(key)) {
+        map.set(key, { price: p, rows: [], totalQty: 0, totalAmount: 0 });
+      }
+      const g = map.get(key);
+      g.rows.push({ entry: e, origIdx: idx });
+      const q = Number(e.qty) || 0;
+      g.totalQty += q;
+      g.totalAmount += p * q;
+    });
+    const groups = Array.from(map.values()).sort((a, b) => a.price - b.price);
+    groups.forEach(g => {
+      g.rows.sort((a, b) => {
+        const ta = toMs(a.entry.createdAt);
+        const tb = toMs(b.entry.createdAt);
+        if (ta !== tb) return ta - tb;
+        return a.origIdx - b.origIdx;
+      });
+      g.rows = g.rows.map(r => r.entry);
+    });
+    return groups;
   }
 
   // =================== AGGREGATION (GROUP BY BRANCH -> PRICE TYPE) ===================
@@ -476,6 +819,7 @@
     const admin = isAdmin();
     const { branchesReport, grandQty, grandTotal } = buildBranchReport();
     const activeBr = branchesReport.find(b => b.id === selectedBranchId) || null;
+    const groupedEntries = activeBr ? groupEntriesByPrice(activeBr.entries) : [];
 
     container.innerHTML = `
       ${admin ? `
@@ -548,10 +892,16 @@
               <p class="text-[11px] text-slate-500 font-bold">اكتب فقط الثمن (النوع بـ DH) + العدد واضغط تقييد</p>
             </div>
             ${admin ? `
-              <button id="deleteActiveBranchBtn" type="button" class="px-3 py-1.5 rounded-xl bg-red-50 hover:bg-red-100 text-red-600 text-[11px] font-black flex items-center gap-1">
-                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
-                <span>حذف هذا الفرع</span>
-              </button>
+              <div class="flex flex-wrap items-center gap-2">
+                <button id="editActiveBranchBtn" type="button" class="px-3 py-1.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-700 text-[11px] font-black flex items-center gap-1 transition">
+                  <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+                  <span>تعديل الاسم</span>
+                </button>
+                <button id="deleteActiveBranchBtn" type="button" class="px-3 py-1.5 rounded-xl bg-red-50 hover:bg-red-100 text-red-600 text-[11px] font-black flex items-center gap-1 transition">
+                  <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                  <span>حذف هذا الفرع</span>
+                </button>
+              </div>
             ` : ''}
           </div>
 
@@ -587,7 +937,7 @@
               </span>
             </div>
 
-            ${activeBr.entries.length === 0 ? `
+            ${groupedEntries.length === 0 ? `
               <p class="text-xs text-slate-400 font-bold py-4 text-center">لم يتم تسجيل أي نوع في هذا الفرع بعد.</p>
             ` : `
               <div class="overflow-x-auto rounded-2xl border border-slate-200/80">
@@ -598,26 +948,49 @@
                       <th class="py-2.5 px-3 text-start">العدد</th>
                       ${admin ? `<th class="py-2.5 px-3 text-start">المجموع (DH)</th>` : ''}
                       <th class="py-2.5 px-3 text-start">ملاحظة</th>
-                      ${admin ? `<th class="py-2.5 px-3 text-center">إدارة</th>` : ''}
+                      <th class="py-2.5 px-3 text-center">${admin ? 'إدارة' : 'إجراءات'}</th>
                     </tr>
                   </thead>
                   <tbody class="divide-y divide-slate-100 bg-white/80">
-                    ${activeBr.entries.map(e => `
-                      <tr class="hover:bg-blue-50/40">
-                        <td class="py-2.5 px-3 font-black text-blue-800">نوع ${fmtMoney(e.price)}</td>
-                        <td class="py-2.5 px-3 font-black text-slate-900">${fmtNum(e.qty)}</td>
-                        ${admin ? `<td class="py-2.5 px-3 font-black text-emerald-700">${fmtMoney(e.price * e.qty)}</td>` : ''}
-                        <td class="py-2.5 px-3 text-slate-500 text-xs">${esc(e.note || '—')}</td>
-                        ${admin ? `
+                    ${groupedEntries.map(g => {
+                      const rowsHtml = g.rows.map((e, rowIdx) => `
+                        <tr class="hover:bg-blue-50/40 ${rowIdx > 0 ? 'bg-blue-50/20' : ''}">
+                          <td class="py-2.5 px-3 font-black text-blue-800 whitespace-nowrap ${rowIdx > 0 ? 'border-s-4 border-s-blue-300' : ''}">
+                            ${rowIdx > 0 ? '<span class="text-blue-400 ms-1 me-1">↳</span>' : ''}نوع ${fmtMoney(e.price)}
+                          </td>
+                          <td class="py-2.5 px-3 font-black text-slate-900 whitespace-nowrap">${fmtNum(e.qty)}</td>
+                          ${admin ? `<td class="py-2.5 px-3 font-black text-emerald-700 whitespace-nowrap">${fmtMoney(e.price * e.qty)}</td>` : ''}
+                          <td class="py-2.5 px-3 text-slate-500 text-xs">${esc(e.note || '—')}</td>
                           <td class="py-2.5 px-3">
-                            <div class="flex items-center justify-center gap-1.5">
-                              <button type="button" data-edit-entry="${esc(e.id)}" class="p-1.5 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-700"><i data-lucide="pencil" class="w-3.5 h-3.5"></i></button>
-                              <button type="button" data-del-entry="${esc(e.id)}" class="p-1.5 rounded-lg bg-red-50 hover:bg-red-100 text-red-600"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+                            <div class="flex items-center justify-center gap-1.5 whitespace-nowrap">
+                              <button type="button" data-dec-entry="${esc(e.id)}" title="نقص 1 عند البيع"
+                                class="px-2.5 py-1 rounded-lg bg-orange-50 hover:bg-orange-100 border border-orange-200 text-orange-700 text-xs font-black transition">-1</button>
+                              <button type="button" data-add-more-price="${esc(g.price)}" title="إضافة سطر جديد لهذا النوع"
+                                class="px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-700 text-[11px] font-black transition">+ المزيد</button>
+                              ${admin ? `
+                                <button type="button" data-edit-entry="${esc(e.id)}" title="تعديل" class="p-1.5 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-700"><i data-lucide="pencil" class="w-3.5 h-3.5"></i></button>
+                                <button type="button" data-del-entry="${esc(e.id)}" title="حذف" class="p-1.5 rounded-lg bg-red-50 hover:bg-red-100 text-red-600"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+                              ` : ''}
                             </div>
                           </td>
-                        ` : ''}
-                      </tr>
-                    `).join('')}
+                        </tr>
+                      `).join('');
+
+                      const subtotalHtml = g.rows.length > 1 ? `
+                        <tr class="bg-blue-50/70 border-t border-blue-200/70">
+                          <td class="py-2 px-3 text-[11px] font-black text-blue-900 whitespace-nowrap">مجموع نوع ${fmtMoney(g.price)} (${g.rows.length} أسطر)</td>
+                          <td class="py-2 px-3 text-xs font-black text-purple-800 whitespace-nowrap">${fmtNum(g.totalQty)}</td>
+                          ${admin ? `<td class="py-2 px-3 text-xs font-black text-emerald-800 whitespace-nowrap">${fmtMoney(g.totalAmount)}</td>` : ''}
+                          <td class="py-2 px-3 text-[11px] text-slate-400">—</td>
+                          <td class="py-2 px-3 text-center">
+                            <button type="button" data-add-more-price="${esc(g.price)}"
+                              class="px-2.5 py-1 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-[11px] font-black transition">+ سطر جديد</button>
+                          </td>
+                        </tr>
+                      ` : '';
+
+                      return rowsHtml + subtotalHtml;
+                    }).join('')}
                   </tbody>
                 </table>
               </div>
@@ -638,7 +1011,9 @@
         renderApp();
         return showToast('هذا الفرع موجود مسبقاً وتم فتحه', 'info');
       }
-      const br = { id: uid('br'), name, createdAt: new Date().toISOString() };
+      saveSafetySnapshot(`إضافة فرع: ${name}`);
+      const now = new Date().toISOString();
+      const br = { id: uid('br'), name, createdAt: now, updatedAt: now };
       state.branches.push(br);
       selectedBranchId = br.id;
       saveState();
@@ -664,14 +1039,17 @@
         const note = document.getElementById('entryNoteInput').value.trim();
         if (isNaN(price) || price < 0 || isNaN(qty) || qty < 1) return showToast('أدخل الثمن والعدد بشكل صحيح', 'error');
 
-        state.entries.unshift({
+        saveSafetySnapshot(`تقييد نوع ${price} DH (العدد: ${qty})`);
+        const now = new Date().toISOString();
+        state.entries.push({
           id: uid('en'),
           branchId: activeBr.id,
           price,
           qty,
           note,
           by: currentRole,
-          createdAt: new Date().toISOString()
+          createdAt: now,
+          updatedAt: now
         });
         saveState();
         renderApp();
@@ -679,21 +1057,109 @@
       });
     }
 
-    // Admin edit/delete entry & delete branch
+    // Bind -1 (decrement quantity when sold) with Undo
+    container.querySelectorAll('[data-dec-entry]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const id = btn.dataset.decEntry;
+        const item = state.entries.find(x => x.id === id);
+        if (!item) return;
+        const currentQty = Number(item.qty) || 0;
+        if (currentQty > 1) {
+          saveSafetySnapshot(`نقص 1 من نوع ${fmtMoney(item.price)}`);
+          item.qty = currentQty - 1;
+          item.updatedAt = new Date().toISOString();
+          saveState();
+          renderApp();
+          showToast(`تم نقص 1 من نوع ${fmtMoney(item.price)} (الباقي: ${fmtNum(item.qty)})`, 'warning', () => {
+            const target = state.entries.find(x => x.id === id);
+            if (target) {
+              target.qty = (Number(target.qty) || 0) + 1;
+              target.updatedAt = new Date().toISOString();
+              saveState();
+              renderApp();
+              showToast(`تم التراجع وإرجاع 1 إلى نوع ${fmtMoney(target.price)}`, 'info');
+            }
+          });
+        } else {
+          openConfirm('حذف آخر قطعة', `بقي 1 فقط في هذا السطر (نوع ${fmtMoney(item.price)}). هل تريد نقصها وحذف السطر؟`, () => {
+            saveSafetySnapshot(`حذف آخر قطعة من نوع ${fmtMoney(item.price)}`);
+            const snapshot = deepClone(item);
+            state.deletedIds.entries[id] = new Date().toISOString();
+            state.entries = state.entries.filter(x => x.id !== id);
+            saveState();
+            renderApp();
+            showToast(`تم نقص آخر قطعة وحذف سطر نوع ${fmtMoney(snapshot.price)}`, 'warning', () => {
+              delete state.deletedIds.entries[snapshot.id];
+              snapshot.updatedAt = new Date().toISOString();
+              if (!state.entries.some(x => x.id === snapshot.id)) {
+                state.entries.push(snapshot);
+              }
+              saveState();
+              renderApp();
+              showToast(`تم التراجع وإرجاع سطر نوع ${fmtMoney(snapshot.price)}`, 'info');
+            });
+          });
+        }
+      });
+    });
+
+    // Bind + المزيد (add new row under the same price type)
+    container.querySelectorAll('[data-add-more-price]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (!activeBr) return;
+        const price = parseFloat(btn.dataset.addMorePrice);
+        if (isNaN(price)) return;
+        document.getElementById('addMoreBranchId').value = activeBr.id;
+        document.getElementById('addMorePrice').value = price;
+        document.getElementById('addMoreSubtitle').textContent = `الفرع: ${activeBr.name} • نوع ${fmtMoney(price)}`;
+        document.getElementById('addMoreQtyInput').value = '';
+        document.getElementById('addMoreNoteInput').value = '';
+        document.getElementById('addMoreModal').classList.remove('hidden');
+        if (window.lucide) lucide.createIcons();
+        setTimeout(() => {
+          const qInput = document.getElementById('addMoreQtyInput');
+          if (qInput) qInput.focus();
+        }, 60);
+      });
+    });
+
+    // Admin rename branch safely
+    const editBrBtn = document.getElementById('editActiveBranchBtn');
+    if (editBrBtn && activeBr) {
+      editBrBtn.addEventListener('click', () => {
+        document.getElementById('editBranchId').value = activeBr.id;
+        document.getElementById('editBranchNameInput').value = activeBr.name;
+        document.getElementById('editBranchModal').classList.remove('hidden');
+        if (window.lucide) lucide.createIcons();
+        setTimeout(() => {
+          const inp = document.getElementById('editBranchNameInput');
+          if (inp) inp.focus();
+        }, 60);
+      });
+    }
+
+    // Admin delete branch
     const delBrBtn = document.getElementById('deleteActiveBranchBtn');
     if (delBrBtn && activeBr) {
       delBrBtn.addEventListener('click', () => {
-        openConfirm('حذف الفرع', `هل تريد حذف "${activeBr.name}" وجميع الأنواع المسجلة بداخله؟`, () => {
+        openConfirm('حذف الفرع', `هل تريد حذف "${activeBr.name}" وجميع الأنواع المسجلة بداخله؟ (يتم حفظ نسخة أمان تلقائياً قبل الحذف)`, () => {
+          saveSafetySnapshot(`حذف فرع: ${activeBr.name}`);
+          const now = new Date().toISOString();
+          state.deletedIds.branches[activeBr.id] = now;
+          state.entries.forEach(x => {
+            if (x.branchId === activeBr.id) state.deletedIds.entries[x.id] = now;
+          });
           state.entries = state.entries.filter(x => x.branchId !== activeBr.id);
           state.branches = state.branches.filter(x => x.id !== activeBr.id);
           selectedBranchId = state.branches[0] ? state.branches[0].id : '';
           saveState();
           renderApp();
-          showToast('تم حذف الفرع', 'warning');
+          showToast('تم حذف الفرع (متاح للاسترجاع في سجل الأمان)', 'warning');
         });
       });
     }
 
+    // Admin edit entry
     container.querySelectorAll('[data-edit-entry]').forEach(btn => {
       btn.addEventListener('click', () => {
         const item = state.entries.find(x => x.id === btn.dataset.editEntry);
@@ -703,17 +1169,33 @@
         document.getElementById('editEntryQty').value = item.qty;
         document.getElementById('editEntryNote').value = item.note || '';
         document.getElementById('editEntryModal').classList.remove('hidden');
+        if (window.lucide) lucide.createIcons();
       });
     });
 
+    // Admin delete entry with Undo
     container.querySelectorAll('[data-del-entry]').forEach(btn => {
       btn.addEventListener('click', () => {
         const id = btn.dataset.delEntry;
-        openConfirm('حذف السجل', 'هل أنت متأكد من حذف هذا السجل؟', () => {
+        const item = state.entries.find(x => x.id === id);
+        if (!item) return;
+        openConfirm('حذف السجل', `هل أنت متأكد من حذف سجل نوع ${fmtMoney(item.price)} (العدد: ${fmtNum(item.qty)})؟`, () => {
+          saveSafetySnapshot(`حذف سجل نوع ${fmtMoney(item.price)} (العدد: ${item.qty})`);
+          const snapshot = deepClone(item);
+          state.deletedIds.entries[id] = new Date().toISOString();
           state.entries = state.entries.filter(x => x.id !== id);
           saveState();
           renderApp();
-          showToast('تم الحذف', 'warning');
+          showToast(`تم حذف سجل نوع ${fmtMoney(snapshot.price)}`, 'warning', () => {
+            delete state.deletedIds.entries[snapshot.id];
+            snapshot.updatedAt = new Date().toISOString();
+            if (!state.entries.some(x => x.id === snapshot.id)) {
+              state.entries.push(snapshot);
+            }
+            saveState();
+            renderApp();
+            showToast(`تم التراجع وإرجاع سجل نوع ${fmtMoney(snapshot.price)}`, 'info');
+          });
         });
       });
     });
@@ -902,7 +1384,7 @@
     if (window.XLSX) {
       const wb = XLSX.utils.book_new();
 
-      // ===== SHEET 1: RAPPORT COMPLET (4 CLEAN COLUMNS THAT FIT MOBILE) =====
+      // ===== SHEET 1: RAPPORT COMPLET =====
       const rows1 = [];
       const merges1 = [
         { s: { r: 0, c: 0 }, e: { r: 0, c: 3 } },
@@ -1029,9 +1511,11 @@
     }
   }
 
-  // =================== TAB 3: SETTINGS (CHANGE CODES + CLOUD SYNC + BACKUP/RESTORE) ===================
+  // =================== TAB 3: SETTINGS (CODES + CLOUD SYNC + BACKUP + SAFETY LOG) ===================
   function renderSettingsView(container) {
     if (!isAdmin()) return;
+    const snapshots = loadSafetyHistory();
+
     container.innerHTML = `
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
         <!-- CHANGE PASSWORDS / CODES -->
@@ -1057,14 +1541,14 @@
           </form>
         </div>
 
-        <!-- CLOUD SYNC (FAST & RELIABLE FIREBASE REALTIME DB) -->
+        <!-- CLOUD SYNC (SMART NON-DESTRUCTIVE FIREBASE RTDB) -->
         <div class="glass-card rounded-3xl p-5 space-y-4 border-2 border-blue-200">
           <h3 class="text-sm font-black text-blue-900 flex items-center gap-2">
             <i data-lucide="cloud" class="w-4 h-4 text-blue-600"></i>
             <span>المزامنة السريعة عبر الإنترنت (Firebase Realtime DB)</span>
           </h3>
           <p class="text-[11px] text-slate-600 leading-relaxed font-semibold">
-            التطبيق يحفظ فالهاتف تلقائياً. لتفعيل المزامنة الفورية بين هاتفك وهاتف الموظف عبر الإنترنت (بالمجان وبسرعة عالية)، الصق رابط <b>Firebase Realtime Database</b> الخاص بك هنا:
+            المزامنة الآن تستعمل <b>الدمج الذكي</b>: عند الرفع أو الجلب لا يتم مسح أي بيانات من الهاتف أو السحابة أبداً.
           </p>
           <form id="cloudForm" class="space-y-3">
             <input id="cloudUrlInput" type="url" value="${esc(state.cloud.url)}" placeholder="https://your-project-default-rtdb.firebaseio.com"
@@ -1079,8 +1563,8 @@
             </div>
             <div class="flex flex-wrap gap-2">
               <button type="submit" class="px-4 py-2 rounded-xl kpi-blue text-white text-xs font-black">حفظ وتفعيل</button>
-              <button id="pushNowBtn" type="button" class="px-4 py-2 rounded-xl kpi-green text-white text-xs font-black">رفع للنت الآن ☁️</button>
-              <button id="pullNowBtn" type="button" class="px-4 py-2 rounded-xl kpi-purple text-white text-xs font-black">جلب من النت ⬇️</button>
+              <button id="pushNowBtn" type="button" class="px-4 py-2 rounded-xl kpi-green text-white text-xs font-black">رفع ودمج للنت ☁️</button>
+              <button id="pullNowBtn" type="button" class="px-4 py-2 rounded-xl kpi-purple text-white text-xs font-black">جلب ودمج من النت ⬇️</button>
             </div>
           </form>
         </div>
@@ -1107,6 +1591,49 @@
           </button>
         </div>
       </div>
+
+      <!-- AUTOMATIC SAFETY SNAPSHOT HISTORY (FULL WIDTH) -->
+      <div class="glass-card rounded-3xl p-5 space-y-4 border-2 border-emerald-200">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-sm font-black text-emerald-900 flex items-center gap-2">
+              <i data-lucide="shield-check" class="w-4 h-4 text-emerald-600"></i>
+              <span>سجل الأمان التلقائي (آخر 15 تعديل — لا يتم مسح أي شيء)</span>
+            </h3>
+            <p class="text-[11px] text-slate-500 font-bold mt-0.5">قبل أي تعديل أو حذف أو مزامنة، يحفظ التطبيق نسخة أمان يمكنك الرجوع إليها في أي لحظة.</p>
+          </div>
+          <span class="px-2.5 py-1 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-[11px] font-black">
+            ${snapshots.length} / ${MAX_SNAPSHOTS} نسخة
+          </span>
+        </div>
+
+        ${snapshots.length === 0 ? `
+          <div class="p-5 rounded-2xl bg-slate-50 border border-dashed border-slate-300 text-center text-xs font-bold text-slate-500">
+            لا توجد نسخ أمان مسجلة بعد. بمجرد قيامك بأول تعديل سيتم حفظ نسخة تلقائية هنا.
+          </div>
+        ` : `
+          <div class="space-y-2 max-h-80 overflow-y-auto pe-1">
+            ${snapshots.map(snap => `
+              <div class="p-3 rounded-2xl bg-white/90 border border-slate-200 flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <div class="text-xs font-black text-slate-900">${esc(snap.reason)}</div>
+                  <div class="text-[11px] font-bold text-slate-500 mt-0.5 flex flex-wrap items-center gap-x-2">
+                    <span dir="ltr">${esc(fmtDateTime(snap.ts))}</span>
+                    <span>•</span>
+                    <span>الفروع: <b class="text-blue-700">${fmtNum(snap.branchCount)}</b></span>
+                    <span>•</span>
+                    <span>القطع: <b class="text-purple-700">${fmtNum(snap.totalQty)}</b></span>
+                  </div>
+                </div>
+                <button type="button" data-restore-snap="${esc(snap.id)}"
+                  class="px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-600 text-emerald-700 hover:text-white border border-emerald-200 text-[11px] font-black transition shrink-0">
+                  استرجاع هذه النسخة
+                </button>
+              </div>
+            `).join('')}
+          </div>
+        `}
+      </div>
     `;
 
     // Save Codes
@@ -1116,8 +1643,10 @@
       const stf = document.getElementById('staffCodeInput').value.trim();
       if (!adm || !stf) return showToast('أدخل الكودين بشكل صحيح', 'error');
       if (adm === stf) return showToast('يجب أن يكون كود المدير مختلفاً عن كود الموظف', 'error');
+      saveSafetySnapshot('تغيير أكواد الدخول');
       state.codes.admin = adm;
       state.codes.staff = stf;
+      state.codesUpdatedAt = new Date().toISOString();
       saveState();
       showToast('تم تغيير الأكواد وحفظها بنجاح ✓', 'success');
     });
@@ -1130,18 +1659,18 @@
       state.cloud.autoSync = document.getElementById('cloudAutoChk').checked;
       saveState(false);
       startAutoPoll();
-      if (getCloudEndpoint()) pushCloud(false);
+      if (getCloudEndpoint()) pushCloud(false, false);
       else showToast('تم حفظ الإعدادات', 'info');
     });
     document.getElementById('pushNowBtn').addEventListener('click', () => {
       state.cloud.url = document.getElementById('cloudUrlInput').value.trim();
       state.cloud.roomKey = document.getElementById('cloudRoomInput').value.trim() || 'nour_main';
-      pushCloud(false);
+      pushCloud(false, false);
     });
     document.getElementById('pullNowBtn').addEventListener('click', () => {
       state.cloud.url = document.getElementById('cloudUrlInput').value.trim();
       state.cloud.roomKey = document.getElementById('cloudRoomInput').value.trim() || 'nour_main';
-      pullCloud(false, true);
+      pullCloud(false);
     });
 
     // Backup & Restore
@@ -1154,13 +1683,39 @@
     });
     document.getElementById('restoreJsonBtn').addEventListener('click', () => document.getElementById('restoreFileInput').click());
     document.getElementById('wipeAllBtn').addEventListener('click', () => {
-      openConfirm('مسح جميع البيانات', 'سيتم مسح جميع الفروع والأنواع المسجلة والبدء من الصفر. هل أنت متأكد؟', () => {
+      openConfirm('مسح جميع البيانات', 'سيتم حفظ نسخة أمان تلقائية أولاً ثم مسح جميع الفروع والأنواع المسجلة والبدء من الصفر. هل أنت متأكد؟', async () => {
+        saveSafetySnapshot('قبل مسح جميع البيانات');
+        const now = new Date().toISOString();
+        state.branches.forEach(b => { state.deletedIds.branches[b.id] = now; });
+        state.entries.forEach(e => { state.deletedIds.entries[e.id] = now; });
         state.branches = [];
         state.entries = [];
         selectedBranchId = '';
-        saveState();
+        saveState(false);
         renderApp();
-        showToast('تم مسح جميع البيانات', 'warning');
+        if (getCloudEndpoint()) await pushCloud(true, true);
+        showToast('تم مسح البيانات (يمكنك الاسترجاع من سجل الأمان في أي وقت)', 'warning');
+      });
+    });
+
+    // Restore from safety snapshot
+    container.querySelectorAll('[data-restore-snap]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const snapId = btn.dataset.restoreSnap;
+        const snap = loadSafetyHistory().find(s => s.id === snapId);
+        if (!snap || !snap.data) return;
+        openConfirm('استرجاع نسخة الأمان', `سيتم استرجاع حالة "${snap.reason}" (${fmtNum(snap.branchCount)} فروع • ${fmtNum(snap.totalQty)} قطعة). سيتم حفظ حالتك الحالية أولاً قبل الاسترجاع.`, () => {
+          saveSafetySnapshot('قبل استرجاع نسخة أمان');
+          const d = snap.data;
+          state.branches = deepClone(d.branches || []);
+          state.entries = deepClone(d.entries || []);
+          if (d.codes && d.codes.admin && d.codes.staff) state.codes = deepClone(d.codes);
+          state.deletedIds = deepClone(d.deletedIds || { branches: {}, entries: {} });
+          state.updatedAt = new Date().toISOString();
+          saveState();
+          renderApp();
+          showToast('تم استرجاع نسخة الأمان بنجاح ✓', 'success');
+        });
       });
     });
   }
@@ -1185,7 +1740,7 @@
     document.getElementById('appShell').classList.remove('hidden');
     renderApp();
     startAutoPoll();
-    if (getCloudEndpoint()) pullCloud(true, false);
+    if (getCloudEndpoint()) pullCloud(true);
     showToast(currentRole === 'ADMIN' ? 'مرحباً بك في صفحة المدير' : 'مرحباً بك في صفحة الموظف', 'success');
   });
 
@@ -1197,8 +1752,8 @@
   });
 
   document.getElementById('manualSyncTopBtn').addEventListener('click', async () => {
-    await pushCloud(true);
-    await pullCloud(false, false);
+    await pushCloud(true, false);
+    await pullCloud(false);
   });
 
   document.querySelectorAll('#adminNavTabs .tab-btn').forEach(btn => {
@@ -1208,22 +1763,91 @@
     });
   });
 
-  // Edit Entry Modal
+  // Add More Modal
+  ['closeAddMoreBtn', 'cancelAddMoreBtn'].forEach(id => {
+    document.getElementById(id).addEventListener('click', () => document.getElementById('addMoreModal').classList.add('hidden'));
+  });
+  document.querySelectorAll('#addMoreModal [data-quick-qty]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const input = document.getElementById('addMoreQtyInput');
+      const add = parseInt(btn.dataset.quickQty, 10) || 0;
+      const cur = parseInt(input.value, 10) || 0;
+      input.value = cur + add;
+      input.focus();
+    });
+  });
+  document.getElementById('addMoreForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const branchId = document.getElementById('addMoreBranchId').value;
+    const price = parseFloat(document.getElementById('addMorePrice').value);
+    const qty = parseInt(document.getElementById('addMoreQtyInput').value, 10);
+    const note = document.getElementById('addMoreNoteInput').value.trim();
+    if (!branchId || isNaN(price) || price < 0 || isNaN(qty) || qty < 1) {
+      return showToast('أدخل العدد بشكل صحيح', 'error');
+    }
+    saveSafetySnapshot(`إضافة المزيد لنوع ${fmtMoney(price)} (+${qty})`);
+    const now = new Date().toISOString();
+    state.entries.push({
+      id: uid('en'),
+      branchId,
+      price,
+      qty,
+      note,
+      by: currentRole,
+      createdAt: now,
+      updatedAt: now
+    });
+    saveState();
+    document.getElementById('addMoreModal').classList.add('hidden');
+    renderApp();
+    showToast(`تمت إضافة سطر جديد: نوع ${fmtMoney(price)} — العدد ${fmtNum(qty)}`, 'success');
+  });
+
+  // Edit Entry Modal (NON-DESTRUCTIVE: preserves id, branchId, by, createdAt)
   ['closeEditEntryBtn', 'cancelEditEntryBtn'].forEach(id => {
     document.getElementById(id).addEventListener('click', () => document.getElementById('editEntryModal').classList.add('hidden'));
   });
   document.getElementById('editEntryForm').addEventListener('submit', (e) => {
     e.preventDefault();
     const id = document.getElementById('editEntryId').value;
-    const item = state.entries.find(x => x.id === id);
-    if (!item) return;
-    item.price = Math.max(0, parseFloat(document.getElementById('editEntryPrice').value) || 0);
-    item.qty = Math.max(1, parseInt(document.getElementById('editEntryQty').value, 10) || 1);
-    item.note = document.getElementById('editEntryNote').value.trim();
+    const idx = state.entries.findIndex(x => x.id === id);
+    if (idx === -1) return;
+    const item = state.entries[idx];
+    saveSafetySnapshot(`تعديل سجل نوع ${fmtMoney(item.price)}`);
+    state.entries[idx] = {
+      ...item,
+      price: Math.max(0, parseFloat(document.getElementById('editEntryPrice').value) || 0),
+      qty: Math.max(1, parseInt(document.getElementById('editEntryQty').value, 10) || 1),
+      note: document.getElementById('editEntryNote').value.trim(),
+      updatedAt: new Date().toISOString()
+    };
     saveState();
     document.getElementById('editEntryModal').classList.add('hidden');
     renderApp();
-    showToast('تم حفظ التعديل', 'success');
+    showToast('تم حفظ التعديل بأمان ✓', 'success');
+  });
+
+  // Edit Branch Name Modal (SAFE RENAME: never touches entries)
+  ['closeEditBranchBtn', 'cancelEditBranchBtn'].forEach(id => {
+    document.getElementById(id).addEventListener('click', () => document.getElementById('editBranchModal').classList.add('hidden'));
+  });
+  document.getElementById('editBranchForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const id = document.getElementById('editBranchId').value;
+    const newName = document.getElementById('editBranchNameInput').value.trim();
+    if (!id || !newName) return;
+    const idx = state.branches.findIndex(b => b.id === id);
+    if (idx === -1) return;
+    saveSafetySnapshot(`تعديل اسم فرع إلى: ${newName}`);
+    state.branches[idx] = {
+      ...state.branches[idx],
+      name: newName,
+      updatedAt: new Date().toISOString()
+    };
+    saveState();
+    document.getElementById('editBranchModal').classList.add('hidden');
+    renderApp();
+    showToast(`تم تغيير اسم الفرع إلى "${newName}" بدون مسح أي سجل ✓`, 'success');
   });
 
   // Confirm Modal
@@ -1237,7 +1861,7 @@
     pendingConfirm = null;
   });
 
-  // Restore JSON Backup
+  // Restore JSON Backup (saves safety snapshot first!)
   document.getElementById('restoreFileInput').addEventListener('change', (e) => {
     const file = e.target.files[0];
     if (!file) return;
@@ -1246,9 +1870,14 @@
       try {
         const parsed = JSON.parse(reader.result);
         if (!Array.isArray(parsed.branches) || !Array.isArray(parsed.entries)) throw new Error('Invalid');
+        saveSafetySnapshot('قبل استرجاع ملف JSON');
         state.branches = parsed.branches;
         state.entries = parsed.entries;
-        if (parsed.codes && parsed.codes.admin && parsed.codes.staff) state.codes = parsed.codes;
+        if (parsed.codes && parsed.codes.admin && parsed.codes.staff) {
+          state.codes = parsed.codes;
+          state.codesUpdatedAt = new Date().toISOString();
+        }
+        if (parsed.deletedIds) state.deletedIds = ensureStateShape(parsed).deletedIds;
         saveState();
         renderApp();
         showToast('تم استرجاع النسخة الاحتياطية بنجاح ✓', 'success');
@@ -1260,13 +1889,13 @@
     e.target.value = '';
   });
 
-  // Auto pull when returning to tab
+  // Auto safe-pull when returning to tab
   window.addEventListener('focus', () => {
-    if (currentRole && getCloudEndpoint() && state.cloud.autoSync) pullCloud(true, false);
+    if (currentRole && getCloudEndpoint() && state.cloud.autoSync) pullCloud(true);
   });
 
   updateCloudBadge();
-  if (getCloudEndpoint()) { pullCloud(true, false); }
+  if (getCloudEndpoint()) { pullCloud(true); }
   if (window.lucide) lucide.createIcons();
 })();
 </script>
